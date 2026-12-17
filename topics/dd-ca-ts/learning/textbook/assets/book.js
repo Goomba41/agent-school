@@ -369,7 +369,8 @@
       </div>
       <div class="search-panel" id="book-search-results" role="listbox" aria-label="Результаты поиска" hidden></div>
     `;
-    sidebar.insertBefore(search, nav);
+    const searchAnchor = sidebar.querySelector(".ref-grid") || nav;
+    sidebar.insertBefore(search, searchAnchor);
 
     const input = search.querySelector(".search-input");
     const panel = search.querySelector(".search-panel");
@@ -862,6 +863,296 @@
   };
 
   setupSmoothScroll();
+
+  /* --- Локальные отметки чтения и «продолжить чтение» -------------------- */
+
+  const readingScript = Array.from(document.scripts).find((script) =>
+    /assets\/book\.js(?:\?|$)/.test(script.getAttribute("src") || ""),
+  );
+  const readingSrc = readingScript ? readingScript.getAttribute("src") : "assets/book.js";
+  const readingRoot = readingSrc.replace(/assets\/book\.js(?:\?.*)?$/, "");
+
+  const normalizeReading = (value) => ({
+    read: value && typeof value === "object" && value.read && typeof value.read === "object" ? value.read : {},
+    last: value && typeof value === "object" && value.last && typeof value.last === "object" ? value.last : null,
+  });
+
+  const readLocalReading = () => {
+    try {
+      const raw = readPref("book-reading");
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed) return normalizeReading(parsed);
+    } catch (error) {
+      // повреждённое локальное состояние — начинаем заново
+    }
+    return { read: {}, last: null };
+  };
+
+  const writeLocalReading = (state) => {
+    writePref("book-reading", JSON.stringify(state));
+  };
+
+  const loadEffectiveReading = (local = readLocalReading()) => {
+    const fromFile = normalizeReading(window.BOOK_READING);
+    const read = { ...fromFile.read };
+    Object.keys(local.read).forEach((id) => {
+      read[id] = Boolean(local.read[id]);
+    });
+    return {
+      read,
+      last: local.last || fromFile.last,
+    };
+  };
+
+  const buildReadingPayload = () => {
+    const effective = loadEffectiveReading();
+    const readList = Object.keys(effective.read).filter((id) => effective.read[id]);
+    return {
+      updated: new Date().toISOString().slice(0, 10),
+      read: readList,
+      last: effective.last
+        ? { id: effective.last.id, title: effective.last.title, url: effective.last.url }
+        : null,
+    };
+  };
+
+  const exportReading = () => {
+    const payload = buildReadingPayload();
+    const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "reading.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const readingFileDbName = "book-reading-files";
+  const readingFileStore = "handles";
+  const readingHandleKey = "reading-json";
+
+  const openReadingDb = () =>
+    new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) {
+        reject(new Error("no-indexeddb"));
+        return;
+      }
+      const request = window.indexedDB.open(readingFileDbName, 1);
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains(readingFileStore)) {
+          request.result.createObjectStore(readingFileStore);
+        }
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error("indexeddb-error"));
+    });
+
+  const getStoredReadingHandle = async () => {
+    try {
+      const db = await openReadingDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(readingFileStore, "readonly");
+        const req = tx.objectStore(readingFileStore).get(readingHandleKey);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const storeReadingHandle = async (handle) => {
+    try {
+      const db = await openReadingDb();
+      await new Promise((resolve) => {
+        const tx = db.transaction(readingFileStore, "readwrite");
+        tx.objectStore(readingFileStore).put(handle, readingHandleKey);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+        tx.onabort = () => resolve();
+      });
+    } catch (error) {
+      // без IndexedDB handle не переживёт перезагрузку, но запись сработает
+    }
+  };
+
+  const ensureReadingHandlePermission = async (handle) => {
+    try {
+      if (!handle || typeof handle.queryPermission !== "function") return false;
+      if ((await handle.queryPermission({ mode: "readwrite" })) === "granted") return true;
+      if (typeof handle.requestPermission !== "function") return false;
+      return (await handle.requestPermission({ mode: "readwrite" })) === "granted";
+    } catch (error) {
+      return false;
+    }
+  };
+
+  const writeReadingToHandle = async (handle, payload) => {
+    const writable = await handle.createWritable();
+    await writable.write(`${JSON.stringify(payload, null, 2)}\n`);
+    await writable.close();
+  };
+
+  const setReadingStatus = (button, text) => {
+    const markerEl = button ? button.closest(".read-marker") : null;
+    const statusEl = markerEl
+      ? markerEl.querySelector("[data-reading-status]")
+      : document.querySelector("[data-reading-status]");
+    if (statusEl) statusEl.textContent = text;
+  };
+
+  const persistReadingToFile = async ({ button = null, silent = false } = {}) => {
+    try {
+      let handle = await getStoredReadingHandle();
+      if (handle && !(await ensureReadingHandlePermission(handle))) handle = null;
+
+      if (!handle) {
+        if (typeof window.showOpenFilePicker !== "function") {
+          setReadingStatus(button, "Браузер не поддерживает прямую запись — используй «Скачать».");
+          return false;
+        }
+        const handles = await window.showOpenFilePicker({
+          multiple: false,
+          types: [
+            {
+              description: "reading.json",
+              accept: { "application/json": [".json"] },
+            },
+          ],
+        });
+        handle = handles[0];
+        if (!handle) return false;
+        await storeReadingHandle(handle);
+      }
+
+      await writeReadingToHandle(handle, buildReadingPayload());
+      setReadingStatus(button, "Сохранено в reading.json. Пересобери справочник, чтобы обновить страницы.");
+      if (button) button.classList.add("is-saved");
+      return true;
+    } catch (error) {
+      if (error && error.name === "AbortError") {
+        if (!silent) setReadingStatus(button, "Файл не выбран — отметка пока только в браузере.");
+        return "aborted";
+      }
+      setReadingStatus(button, "Не удалось записать файл — сохрани через «Скачать».");
+      return false;
+    }
+  };
+
+  const updateReadingUi = (state) => {
+    document.querySelectorAll(".sidebar .nav-link .nav-read-mark").forEach((mark) => mark.remove());
+    document.querySelectorAll(".sidebar .nav-link").forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      const match = href.match(/(m\d{2})\/(l\d{2})-[^/?#]+\.html/i);
+      if (!match) return;
+      const id = `${match[1].toUpperCase()}.${match[2].toUpperCase()}`;
+      if (state.read[id]) {
+        const mark = document.createElement("span");
+        mark.className = "nav-read-mark";
+        mark.setAttribute("aria-label", "прочитано");
+        mark.textContent = "✓";
+        link.appendChild(mark);
+      }
+    });
+
+    document.querySelectorAll("[data-chapter-read]").forEach((element) => {
+      const id = element.getAttribute("data-chapter-read");
+      const isRead = Boolean(state.read[id]);
+      element.textContent = isRead ? "Прочитано" : "Не отмечено";
+      element.classList.toggle("is-read", isRead);
+      element.classList.toggle("is-muted", !isRead);
+    });
+
+    document.querySelectorAll("[data-continue-reading]").forEach((box) => {
+      if (!state.last || !state.last.url || !state.last.title) return;
+      box.innerHTML = "";
+      const link = document.createElement("a");
+      link.href = `${readingRoot}${state.last.url}`;
+      link.textContent = `Продолжить: ${state.last.title}`;
+      box.appendChild(link);
+    });
+
+    document.querySelectorAll("[data-export-reading]").forEach((button) => {
+      if (button.dataset.exportBound === "true") return;
+      button.dataset.exportBound = "true";
+      button.addEventListener("click", exportReading);
+    });
+
+    document.querySelectorAll("[data-save-reading]").forEach((button) => {
+      if (button.dataset.saveBound === "true") return;
+      button.dataset.saveBound = "true";
+      button.addEventListener("click", () => {
+        persistReadingToFile({ button });
+      });
+    });
+
+    syncLinks();
+  };
+
+  const chapterArticle = document.querySelector("article.chapter");
+  if (chapterArticle) {
+    const match = window.location.pathname.match(/\/?(m\d{2})\/(l\d{2})-([^/]+)\.html$/i);
+    if (match) {
+      const lessonId = `${match[1].toUpperCase()}.${match[2].toUpperCase()}`;
+      const h1 = chapterArticle.querySelector("h1");
+      const title = h1 ? h1.textContent.trim() : lessonId;
+      const relativeUrl = `${match[1].toLowerCase()}/${match[2].toLowerCase()}-${match[3]}.html`;
+      const localState = readLocalReading();
+      localState.last = { id: lessonId, title, url: relativeUrl };
+      writeLocalReading(localState);
+      let effective = loadEffectiveReading(localState);
+
+      const marker = document.createElement("div");
+      marker.className = "read-marker";
+      marker.innerHTML = `
+        <button type="button" class="read-toggle" aria-pressed="false">
+          <span class="read-toggle-icon" aria-hidden="true">○</span>
+          <span class="read-toggle-text">Отметить главу прочитанной</span>
+        </button>
+        <button type="button" class="read-export" data-save-reading title="Записать отметки напрямую в learning/reading.json">Сохранить в файл</button>
+        <button type="button" class="read-export" data-export-reading title="Скачать reading.json, если прямая запись недоступна">Скачать</button>
+        <span class="read-marker-status" data-reading-status aria-live="polite"></span>
+        <span class="read-marker-note">Отметка локальная до сохранения в <code>learning/reading.json</code>.</span>
+      `;
+      const nav = chapterArticle.querySelector(".chapter-nav");
+      if (nav) nav.parentElement.insertBefore(marker, nav);
+      else chapterArticle.appendChild(marker);
+
+      const button = marker.querySelector(".read-toggle");
+      const icon = marker.querySelector(".read-toggle-icon");
+      const text = marker.querySelector(".read-toggle-text");
+      const syncButton = () => {
+        const isRead = Boolean(effective.read[lessonId]);
+        button.setAttribute("aria-pressed", String(isRead));
+        icon.textContent = isRead ? "✓" : "○";
+        text.textContent = isRead ? "Глава прочитана" : "Отметить главу прочитанной";
+      };
+      syncButton();
+      button.addEventListener("click", async () => {
+        const next = !Boolean(effective.read[lessonId]);
+        localState.read[lessonId] = next;
+        writeLocalReading(localState);
+        effective = loadEffectiveReading(localState);
+        syncButton();
+        updateReadingUi(effective);
+        if (!localState.noAutoFile) {
+          const result = await persistReadingToFile({ silent: true });
+          if (result === "aborted") {
+            localState.noAutoFile = true;
+            writeLocalReading(localState);
+            setReadingStatus(button, "Файл не выбран — отметка пока только в браузере; можно нажать «Сохранить в файл».");
+          }
+        }
+      });
+      updateReadingUi(effective);
+    } else {
+      updateReadingUi(loadEffectiveReading());
+    }
+  } else {
+    updateReadingUi(loadEffectiveReading());
+  }
 
   /* --- Полоса прогресса чтения ------------------------------------------ */
 

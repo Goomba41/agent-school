@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Повторение — Учебник</title>
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/book.css">
+  <link rel="stylesheet" href="assets/brutalist.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+
+  <header class="mobile-bar">
+    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
+      <span aria-hidden="true">☰</span> Оглавление
+    </button>
+    <span class="mobile-bar-title">Повторение</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Оглавление учебника">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">DDD</span>
+        <span>
+          <span class="brand-title">DDD + Clean Architecture</span>
+          <span class="brand-sub">Учебник · TypeScript</span>
+        </span>
+      </a>
+        <div class="ref-grid" role="group" aria-label="Справочник и прогресс">
+          <a class="ref-tile" href="progress.html" title="Обзор обучения" aria-label="Обзор обучения"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg><span>Обзор</span></a>
+          <a class="ref-tile" href="course.html" title="Курс и главы" aria-label="Курс и главы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span>Курс</span></a>
+          <a class="ref-tile" href="grades.html" title="Дневник успеваемости" aria-label="Дневник успеваемости"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 12 2 2 4-4"/></svg><span>Дневник</span></a>
+          <a class="ref-tile" href="journal.html" title="Журнал занятий" aria-label="Журнал занятий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Журнал</span></a>
+          <a class="ref-tile is-active" aria-current="page" href="review.html" title="Повторение" aria-label="Повторение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Повторение</span></a>
+          <a class="ref-tile" href="glossary.html" title="Глоссарий терминов" aria-label="Глоссарий терминов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h12"/><path d="M9 8h6M9 12h6"/></svg><span>Глоссарий</span></a>
+        </div>
+
+      <nav>
+<div class="nav-module">
+          <p class="nav-module-label">Введение</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m00/intro.html"><span class="nav-id">M00</span><span>Как устроен курс</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <p class="nav-module-label">M01 · Стратегический DDD</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и архитектура</span></span></li>
+          </ul>
+        </div>
+      </nav>
+
+      <p class="sidebar-foot">
+        Главы добавляются по мере прохождения уроков. Предыдущие главы сохраняются.
+      </p>
+    </aside>
+
+    <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
+
+    <main class="content" id="content">
+      <div class="book-page dashboard">
+        <header class="book-hero">
+          <p class="eyebrow">Справочник</p>
+          <h1>Повторение</h1>
+          <p class="lede">Темы для интервального повторения: что уже пора спросить и когда вернуться к остальным.</p>
+          <ul class="meta-row">
+            <li class="meta-pill">Обновлено: 2026-12-17 16:43</li>
+            <li class="meta-pill">4 тем</li>
+          </ul>
+        </header>
+
+<section class="dash-section" aria-label="Очередь повторения">
+        <div class="review-list">
+          <article class="review-item">
+            <div class="review-head">
+              <h2 class="review-title">TypeScript: сужение <code>unknown</code>, <code>never</code>, exhaustive-проверка</h2>
+              <span class="status-badge is-progress">ожидает</span>
+            </div>
+            <div class="review-meta">
+              <span>M00.L02</span>
+              <span>Следующее: 2026-12-18</span>
+              <span>Интервал: 1 дн.</span>
+              
+            </div>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-17: неверно (<code>instanceof</code> назван, <code>as</code> ошибочно; нет <code>typeof</code>/<code>in</code>/type guard)</p>
+            <p class="dash-note">возврат: &lt;80%, интервал не растёт; спросить снова</p>
+          </article>
+          <article class="review-item">
+            <div class="review-head">
+              <h2 class="review-title">DDD: VO vs сущность, защита инвариантов, тесты VO</h2>
+              <span class="status-badge is-progress">ожидает</span>
+            </div>
+            <div class="review-meta">
+              <span>M00.L03</span>
+              <span>Следующее: 2026-12-18</span>
+              <span>Интервал: 1 дн.</span>
+              
+            </div>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-17: частично (инварианты/фабрика — верно, тесты VO не проверялись)</p>
+            <p class="dash-note">повторить тесты VO и равенство</p>
+          </article>
+          <article class="review-item">
+            <div class="review-head">
+              <h2 class="review-title">DDD/CA: агрегат, доменные события, порт репозитория, bounded context</h2>
+              <span class="status-badge is-progress">ожидает</span>
+            </div>
+            <div class="review-meta">
+              <span>M00.L03</span>
+              <span>Следующее: 2026-12-19</span>
+              <span>Интервал: 2 дн.</span>
+              
+            </div>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-17: репозиторий — верно; агрегат — в целом верно, но неуверенно; события/контекст не проверялись</p>
+            <p class="dash-note">закрепить в M01/M03/M04</p>
+          </article>
+          <article class="review-item">
+            <div class="review-head">
+              <h2 class="review-title">TypeScript: branded types, <code>as const</code>, <code>private constructor</code>/фабрики</h2>
+              <span class="status-badge is-progress">ожидает</span>
+            </div>
+            <div class="review-meta">
+              <span>M00.L02</span>
+              <span>Следующее: 2026-12-20</span>
+              <span>Интервал: 3 дн.</span>
+              
+            </div>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-17: верно (2/2), мелкая неточность про branded-тип</p>
+            <p class="dash-note">интервал увеличен 1→3</p>
+          </article>
+        </div>
+        <p class="dash-note">Повторение — формирующая проверка в начале занятия, а не оценка в дневнике.</p>
+      </section>
+
+        <footer class="book-footer">
+          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-17 16:43. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/reading-state.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/book.js"></script>
+</body>
+</html>

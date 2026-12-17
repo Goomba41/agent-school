@@ -57,7 +57,8 @@ topics/<slug>/
     state/teacher-notes.md
     state/review-queue.md
     lessons/
-    textbook/             # HTML-учебник темы (главы и общие ассеты), пишет textbook-writer
+    textbook/             # HTML-учебник темы: главы, справочник, прогресс, глоссарий (textbook-writer)
+    reading.json          # локальные/файловые отметки чтения (ученик), читает build-dashboard
     submissions/
     assessments/
   practice/               # артефакты учебного проекта (пишет ученик)
@@ -90,7 +91,7 @@ topics/<slug>/
 | `teacher` | `topics/*/learning/state/progress.md`, `teacher-notes.md`, `review-queue.md`, `topics/*/learning/lessons/**`; текст учебника передаёт `textbook-writer` через субагента | не пишет `diary.md`, `assessments/**`, `curriculum/**`, `sources/**`, `TOPIC.md`, `registry.md`, работы ученика, `learning/textbook/**`; не читает `sealed/**` |
 | `textbook-writer` | только `topics/*/learning/textbook/**` | не пишет `learning/lessons/**`, state, `curriculum/**`, `sources/**`, `practice/**`, `submissions/**`, `assessments/**`, `TOPIC.md`, `registry.md`; не читает `sealed/**` |
 | `examiner` | `topics/*/learning/state/diary.md`, `topics/*/learning/assessments/**` | не пишет работы ученика, `practice/**`, curriculum, `progress.md`, `teacher-notes.md`, `review-queue.md`, `lessons/**`, `textbook/**`; **не читает** `teacher-notes.md`, `progress.md`, `review-queue.md`, `lessons/**`, `textbook/**`, `TOPIC.md` |
-| ученик | `topics/*/learning/submissions/**`, `topics/*/practice/**` | `sealed/**` — по честному слову не читает |
+| ученик | `topics/*/learning/submissions/**`, `topics/*/practice/**`, `topics/*/learning/reading.json` | `sealed/**` — по честному слову не читает |
 
 Права дополнительно ограничены в `permissions` файлов `.opencode/agents/*.md`;
 если файл или инструкция противоречат матрице, действует матрица.

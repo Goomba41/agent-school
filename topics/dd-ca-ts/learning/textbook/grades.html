@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Дневник успеваемости — Учебник</title>
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/book.css">
+  <link rel="stylesheet" href="assets/brutalist.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+
+  <header class="mobile-bar">
+    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
+      <span aria-hidden="true">☰</span> Оглавление
+    </button>
+    <span class="mobile-bar-title">Дневник успеваемости</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Оглавление учебника">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">DDD</span>
+        <span>
+          <span class="brand-title">DDD + Clean Architecture</span>
+          <span class="brand-sub">Учебник · TypeScript</span>
+        </span>
+      </a>
+        <div class="ref-grid" role="group" aria-label="Справочник и прогресс">
+          <a class="ref-tile" href="progress.html" title="Обзор обучения" aria-label="Обзор обучения"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg><span>Обзор</span></a>
+          <a class="ref-tile" href="course.html" title="Курс и главы" aria-label="Курс и главы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span>Курс</span></a>
+          <a class="ref-tile is-active" aria-current="page" href="grades.html" title="Дневник успеваемости" aria-label="Дневник успеваемости"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 12 2 2 4-4"/></svg><span>Дневник</span></a>
+          <a class="ref-tile" href="journal.html" title="Журнал занятий" aria-label="Журнал занятий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Журнал</span></a>
+          <a class="ref-tile" href="review.html" title="Повторение" aria-label="Повторение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Повторение</span></a>
+          <a class="ref-tile" href="glossary.html" title="Глоссарий терминов" aria-label="Глоссарий терминов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h12"/><path d="M9 8h6M9 12h6"/></svg><span>Глоссарий</span></a>
+        </div>
+
+      <nav>
+<div class="nav-module">
+          <p class="nav-module-label">Введение</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m00/intro.html"><span class="nav-id">M00</span><span>Как устроен курс</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <p class="nav-module-label">M01 · Стратегический DDD</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и архитектура</span></span></li>
+          </ul>
+        </div>
+      </nav>
+
+      <p class="sidebar-foot">
+        Главы добавляются по мере прохождения уроков. Предыдущие главы сохраняются.
+      </p>
+    </aside>
+
+    <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
+
+    <main class="content" id="content">
+      <div class="book-page dashboard">
+        <header class="book-hero">
+          <p class="eyebrow">Справочник</p>
+          <h1>Дневник успеваемости</h1>
+          <p class="lede">Официальные оценки, попытки и зачёты из зачётной книжки. Только оцениваемые работы, без оценок за уроки.</p>
+          <ul class="meta-row">
+            <li class="meta-pill">Обновлено: 2026-12-17 16:43</li>
+            <li class="meta-pill">0 попыток</li>
+          </ul>
+        </header>
+
+<p class="dash-note">Оценки выставляет только экзаменатор за оцениваемые работы (<code>PROJ</code>, <code>TEST</code>, <code>EXAM</code>). Уроки и формирующие проверки не оцениваются и в дневник не попадают.</p>
+
+      <section class="dash-section" aria-labelledby="attempts-title">
+        <div class="dash-section-head">
+          <h2 id="attempts-title">Оценки и попытки</h2>
+          <span class="dash-count">пока пусто</span>
+        </div>
+        <div class="empty-state"><p><strong>Оценок пока нет.</strong> Оценки ставит только экзаменатор за оцениваемые работы (<code>PROJ</code>, <code>TEST</code>, <code>EXAM</code>); уроки и формирующие проверки не оцениваются.</p><p>Оцениваемые работы текущего модуля M01:</p><ul class="task-list"><li class="task-item"><span class="task-id">M01-PROJ01</span> <span class="status-badge is-muted">PROJ · порог 75</span> <span class="task-comment">Стратегическая карта, глоссарий, ADR границ</span></li><li class="task-item"><span class="task-id">M01-EXAM</span> <span class="status-badge is-muted">EXAM · порог 80</span> <span class="task-comment">Экзамен по стратегическому DDD</span></li></ul></div>
+      </section>
+
+      <section class="dash-section" aria-labelledby="credits-title">
+        <div class="dash-section-head">
+          <h2 id="credits-title">Зачёты по модулям</h2>
+        </div>
+        <p class="empty-state">Зачётов пока нет. Зачёт модуля фиксирует экзаменатор после всех обязательных работ и сдачи экзамена; уроки и проверки понимания в зачёт не входят.</p>
+      </section>
+
+      <section class="dash-section" aria-labelledby="works-title">
+        <div class="dash-section-head">
+          <h2 id="works-title">Оцениваемые работы</h2>
+          <span class="dash-count">модуль M01</span>
+        </div>
+        <ul class="task-list"><li class="task-item">
+          <span class="task-id">M01-PROJ01</span>
+          <span class="status-badge is-muted">не оценивалось</span>
+          <span class="task-comment">PROJ · Стратегическая карта, глоссарий, ADR границ · порог 75</span>
+        </li><li class="task-item">
+          <span class="task-id">M01-EXAM</span>
+          <span class="status-badge is-muted">не оценивалось</span>
+          <span class="task-comment">EXAM · Экзамен по стратегическому DDD · порог 80</span>
+        </li></ul>
+        <details class="assessment-all">
+          <summary>Все оцениваемые работы курса (18)</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Модуль</th><th>Тип</th><th>Название</th><th>Порог</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><code>M00-DIAG01</code></td>
+                  <td>M00</td>
+                  <td>DIAG</td>
+                  <td>Диагностика TypeScript, DDD/CA и привычек</td>
+                  <td>без оценки</td>
+                  <td><span class="status-badge is-done">зачтено</span></td>
+                </tr>
+                <tr>
+                  <td><code>M01-PROJ01</code></td>
+                  <td>M01</td>
+                  <td>PROJ</td>
+                  <td>Стратегическая карта, глоссарий, ADR границ</td>
+                  <td>75</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M01-EXAM</code></td>
+                  <td>M01</td>
+                  <td>EXAM</td>
+                  <td>Экзамен по стратегическому DDD</td>
+                  <td>80</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M02-PROJ02</code></td>
+                  <td>M02</td>
+                  <td>PROJ</td>
+                  <td>Ядро домена: Value Objects и сущности</td>
+                  <td>75</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M02-EXAM</code></td>
+                  <td>M02</td>
+                  <td>EXAM</td>
+                  <td>Экзамен по VO и сущностям</td>
+                  <td>80</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M03-PROJ03</code></td>
+                  <td>M03</td>
+                  <td>PROJ</td>
+                  <td>Агрегаты, события, сервисы, порты репозиториев</td>
+                  <td>75</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M03-EXAM</code></td>
+                  <td>M03</td>
+                  <td>EXAM</td>
+                  <td>Экзамен по агрегатам/событиям/репозиториям</td>
+                  <td>80</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M04-PROJ04</code></td>
+                  <td>M04</td>
+                  <td>PROJ</td>
+                  <td>Use cases, порты/адаптеры, границы пакетов</td>
+                  <td>75</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M04-TEST01</code></td>
+                  <td>M04</td>
+                  <td>TEST</td>
+                  <td>Аудит чужого кода</td>
+                  <td>80</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M04-EXAM</code></td>
+                  <td>M04</td>
+                  <td>EXAM</td>
+                  <td>Экзамен по Clean Architecture</td>
+                  <td>80</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M05-PROJ05</code></td>
+                  <td>M05</td>
+                  <td>PROJ</td>
+                  <td>Тестовый контур, контрактные тесты, покрытие</td>
+                  <td>75</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M05-EXAM</code></td>
+                  <td>M05</td>
+                  <td>EXAM</td>
+                  <td>Экзамен по тестированию</td>
+                  <td>80</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M06-PROJ06</code></td>
+                  <td>M06</td>
+                  <td>PROJ</td>
+                  <td>Fastify + PocketBase, аутентификация/пользователи/семьи/роли, Nuxt SPA, заменяемость</td>
+                  <td>75</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M06-EXAM</code></td>
+                  <td>M06</td>
+                  <td>EXAM</td>
+                  <td>Экзамен по адаптерам, аутентификации/пользователям/семьям/ролям и заменяемости</td>
+                  <td>80</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M07-PROJ07</code></td>
+                  <td>M07</td>
+                  <td>PROJ</td>
+                  <td>CQRS и Event Sourcing в выбранном контексте</td>
+                  <td>75</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M07-EXAM</code></td>
+                  <td>M07</td>
+                  <td>EXAM</td>
+                  <td>Экзамен по CQRS и Event Sourcing</td>
+                  <td>80</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M08-PROJ08</code></td>
+                  <td>M08</td>
+                  <td>PROJ</td>
+                  <td>Финальный шаблон, аудит, доказательства заменяемости</td>
+                  <td>75</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+                <tr>
+                  <td><code>M08-EXAM</code></td>
+                  <td>M08</td>
+                  <td>EXAM</td>
+                  <td>Итоговый экзамен и защита архитектуры</td>
+                  <td>80</td>
+                  <td><span class="status-badge is-muted">не оценивалось</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+        <footer class="book-footer">
+          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-17 16:43. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/reading-state.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/book.js"></script>
+</body>
+</html>

@@ -1125,3 +1125,192 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-sourc
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
 }
+
+/* --- Справочник, прогресс и чтение в необрутализме ---------------------- */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-tile {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-tile svg {
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-tile:hover,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-tile.is-active {
+  background: var(--accent);
+  border-color: var(--ink);
+  color: #111;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-tile:hover svg,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-tile.is-active svg {
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .dash-card,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .module-row,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-row,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .timeline-item,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .review-item,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .read-marker,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) details.assessment-all {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .module-row.is-current,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .review-item.is-due {
+  box-shadow: 4px 4px 0 var(--ink), 0 0 0 3px var(--accent);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .status-badge {
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .status-badge.is-progress,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .status-badge.is-done,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .status-badge.is-read {
+  background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .status-badge.is-warn {
+  background: var(--warm-soft);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .status-badge.is-danger {
+  background: var(--danger-soft);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .module-id {
+  border: 2px solid var(--ink);
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .module-row.is-current .module-id {
+  background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .empty-state {
+  border: 2px dashed var(--ink);
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .read-toggle {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .read-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .timeline {
+  border-left: 3px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .timeline-item::before {
+  background: var(--accent);
+  border-color: var(--paper);
+  border-width: 2px;
+  border-style: solid;
+  width: 12px;
+  height: 12px;
+  left: -30px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .dash-section-head h2 {
+  border-bottom: 2px solid var(--ink);
+}
+
+html[data-style="soft-brutalist"] .ref-tile {
+  border-radius: 13px;
+}
+
+html[data-style="soft-brutalist"] .read-toggle {
+  border-radius: 999px;
+}
+
+/* --- Справочники и степпер журнала в необрутализме ---------------------- */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .dashboard .meta-pill,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .dashboard .status-badge {
+  min-height: 24px;
+  padding: 2px 10px;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .journal-step-card {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .journal-step-dot {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .journal-step:first-child .journal-step-dot {
+  background: var(--accent);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .journal-step:not(:last-child) .journal-step-marker::after {
+  height: 3px;
+  background: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .journal-stepper::-webkit-scrollbar-thumb {
+  background: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .read-export {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .read-export:hover {
+  background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .dashboard .review-title,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .dashboard .journal-step-title {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}

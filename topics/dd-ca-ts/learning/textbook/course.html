@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Курс и главы — Учебник</title>
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/book.css">
+  <link rel="stylesheet" href="assets/brutalist.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+
+  <header class="mobile-bar">
+    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
+      <span aria-hidden="true">☰</span> Оглавление
+    </button>
+    <span class="mobile-bar-title">Курс и главы</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Оглавление учебника">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">DDD</span>
+        <span>
+          <span class="brand-title">DDD + Clean Architecture</span>
+          <span class="brand-sub">Учебник · TypeScript</span>
+        </span>
+      </a>
+        <div class="ref-grid" role="group" aria-label="Справочник и прогресс">
+          <a class="ref-tile" href="progress.html" title="Обзор обучения" aria-label="Обзор обучения"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg><span>Обзор</span></a>
+          <a class="ref-tile is-active" aria-current="page" href="course.html" title="Курс и главы" aria-label="Курс и главы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span>Курс</span></a>
+          <a class="ref-tile" href="grades.html" title="Дневник успеваемости" aria-label="Дневник успеваемости"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 12 2 2 4-4"/></svg><span>Дневник</span></a>
+          <a class="ref-tile" href="journal.html" title="Журнал занятий" aria-label="Журнал занятий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Журнал</span></a>
+          <a class="ref-tile" href="review.html" title="Повторение" aria-label="Повторение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Повторение</span></a>
+          <a class="ref-tile" href="glossary.html" title="Глоссарий терминов" aria-label="Глоссарий терминов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h12"/><path d="M9 8h6M9 12h6"/></svg><span>Глоссарий</span></a>
+        </div>
+
+      <nav>
+<div class="nav-module">
+          <p class="nav-module-label">Введение</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m00/intro.html"><span class="nav-id">M00</span><span>Как устроен курс</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <p class="nav-module-label">M01 · Стратегический DDD</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и архитектура</span></span></li>
+          </ul>
+        </div>
+      </nav>
+
+      <p class="sidebar-foot">
+        Главы добавляются по мере прохождения уроков. Предыдущие главы сохраняются.
+      </p>
+    </aside>
+
+    <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
+
+    <main class="content" id="content">
+      <div class="book-page dashboard">
+        <header class="book-hero">
+          <p class="eyebrow">Справочник</p>
+          <h1>Курс и главы</h1>
+          <p class="lede">Модули, требования для зачёта и главы учебника с локальными отметками чтения.</p>
+          <ul class="meta-row">
+            <li class="meta-pill">Обновлено: 2026-12-17 16:43</li>
+            
+          </ul>
+        </header>
+
+<section class="dash-section" aria-labelledby="modules-title">
+        <div class="dash-section-head">
+          <h2 id="modules-title">Модули курса</h2>
+          <span class="dash-count">9 модулей</span>
+        </div>
+        <ul class="module-list">
+          <li class="module-row">
+            <span class="module-id">M00</span>
+            <div>
+              <p class="module-title">Диагностика и введение</p>
+              <div class="module-meta">
+                <span><code>M00-DIAG01 · без оценки</code></span>
+                <span>2–4 ч (1 сессия)</span>
+              </div>
+              
+            </div>
+            <span class="status-badge is-done">завершён</span>
+          </li>
+          <li class="module-row is-current">
+            <span class="module-id">M01</span>
+            <div>
+              <p class="module-title">Стратегический DDD и границы предметной области</p>
+              <div class="module-meta">
+                <span><code>M01-PROJ01 · порог 75 · M01-EXAM · порог 80</code></span>
+                <span>12–14 ч (4 сессии)</span>
+              </div>
+              
+            </div>
+            <span class="status-badge is-progress">в работе</span>
+          </li>
+          <li class="module-row">
+            <span class="module-id">M02</span>
+            <div>
+              <p class="module-title">Тактический DDD: Value Objects и сущности</p>
+              <div class="module-meta">
+                <span><code>M02-PROJ02 · порог 75 · M02-EXAM · порог 80</code></span>
+                <span>14–16 ч (5 сессий)</span>
+              </div>
+              
+            </div>
+            <span class="status-badge is-muted">не начат</span>
+          </li>
+          <li class="module-row">
+            <span class="module-id">M03</span>
+            <div>
+              <p class="module-title">Агрегаты, доменные события, сервисы, репозитории</p>
+              <div class="module-meta">
+                <span><code>M03-PROJ03 · порог 75 · M03-EXAM · порог 80</code></span>
+                <span>16–18 ч (5–6 сессий)</span>
+              </div>
+              
+            </div>
+            <span class="status-badge is-muted">не начат</span>
+          </li>
+          <li class="module-row">
+            <span class="module-id">M04</span>
+            <div>
+              <p class="module-title">Clean Architecture: слои, порты, адаптеры, пакеты</p>
+              <div class="module-meta">
+                <span><code>M04-PROJ04 · порог 75 · M04-TEST01 · порог 80 · M04-EXAM · порог 80</code></span>
+                <span>16–18 ч (5–6 сессий)</span>
+              </div>
+              
+            </div>
+            <span class="status-badge is-muted">не начат</span>
+          </li>
+          <li class="module-row">
+            <span class="module-id">M05</span>
+            <div>
+              <p class="module-title">Тестирование доменной части и приложения</p>
+              <div class="module-meta">
+                <span><code>M05-PROJ05 · порог 75 · M05-EXAM · порог 80</code></span>
+                <span>12–14 ч (4–5 сессий)</span>
+              </div>
+              
+            </div>
+            <span class="status-badge is-muted">не начат</span>
+          </li>
+          <li class="module-row">
+            <span class="module-id">M06</span>
+            <div>
+              <p class="module-title">Адаптеры, аутентификация/пользователи/семьи/роли и заменяемость окружения</p>
+              <div class="module-meta">
+                <span><code>M06-PROJ06 · порог 75 · M06-EXAM · порог 80</code></span>
+                <span>24–28 ч (8 сессий)</span>
+              </div>
+              
+            </div>
+            <span class="status-badge is-muted">не начат</span>
+          </li>
+          <li class="module-row">
+            <span class="module-id">M07</span>
+            <div>
+              <p class="module-title">CQRS и Event Sourcing (этапное включение)</p>
+              <div class="module-meta">
+                <span><code>M07-PROJ07 · порог 75 · M07-EXAM · порог 80</code></span>
+                <span>14–16 ч (5 сессий)</span>
+              </div>
+              
+            </div>
+            <span class="status-badge is-muted">не начат</span>
+          </li>
+          <li class="module-row">
+            <span class="module-id">M08</span>
+            <div>
+              <p class="module-title">Итоговый шаблон и архитектурная защита</p>
+              <div class="module-meta">
+                <span><code>M08-PROJ08 · порог 75 · M08-EXAM · порог 80</code></span>
+                <span>14–16 ч (5 сессий)</span>
+              </div>
+              
+            </div>
+            <span class="status-badge is-muted">не начат</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="dash-section" aria-labelledby="chapters-title">
+        <div class="dash-section-head">
+          <h2 id="chapters-title">Главы учебника</h2>
+          <span class="dash-count">1 глав</span>
+        </div>
+        <p class="dash-note">«Прочитано» — отметка из браузера или файла <code>learning/reading.json</code>. «Занятие» — дата из конспекта занятия; это не оценка. <button type="button" class="read-export" data-save-reading>Сохранить в файл</button> <button type="button" class="read-export" data-export-reading>Скачать</button></p>
+        <p class="read-marker-status" data-reading-status aria-live="polite"></p>
+        <ul class="chapter-list">
+          <li class="chapter-row">
+            <div>
+              <p class="chapter-row-title"><a href="m01/l01-subdomains-contexts-language.html">M01 · Урок 1 · Субдомены, ограниченные контексты, единый язык</a></p>
+              <div class="chapter-row-meta">
+                <span>M01.L01</span>
+                <span><span class="status-badge is-progress">Занятие: 2026-12-17</span></span>
+              </div>
+            </div>
+            <div class="chapter-row-status">
+              <span class="status-badge is-muted" data-chapter-read="M01.L01">Не отмечено</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+        <footer class="book-footer">
+          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-17 16:43. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/reading-state.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/book.js"></script>
+</body>
+</html>
