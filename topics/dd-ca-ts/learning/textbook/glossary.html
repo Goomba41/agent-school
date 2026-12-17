@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Глоссарий терминов — Учебник</title>
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/book.css">
+  <link rel="stylesheet" href="assets/brutalist.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+
+  <header class="mobile-bar">
+    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
+      <span aria-hidden="true">☰</span> Оглавление
+    </button>
+    <span class="mobile-bar-title">Глоссарий терминов</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Оглавление учебника">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">DDD</span>
+        <span>
+          <span class="brand-title">DDD + Clean Architecture</span>
+          <span class="brand-sub">Учебник · TypeScript</span>
+        </span>
+      </a>
+
+      <nav>
+        <div class="nav-module">
+          <p class="nav-module-label">Введение</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m00/intro.html"><span class="nav-id">M00</span><span>Как устроен курс</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <p class="nav-module-label">Справочник</p>
+          <ul class="nav-list">
+            <li><a class="nav-link is-active" aria-current="page" href="glossary.html"><span class="nav-id">A–Я</span><span>Глоссарий терминов</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <p class="nav-module-label">M01 · Стратегический DDD</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и архитектура</span></span></li>
+          </ul>
+        </div>
+      </nav>
+
+      <p class="sidebar-foot">
+        Главы добавляются по мере прохождения уроков. Предыдущие главы сохраняются.
+      </p>
+    </aside>
+
+    <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
+
+    <main class="content" id="content">
+      <div class="book-page">
+        <header class="book-hero glossary-hero">
+          <p class="eyebrow">Справочник</p>
+          <h1>Глоссарий терминов</h1>
+          <p class="lede">
+            Короткие определения понятий из курса. Каждая ссылка ведёт к тому месту
+            главы, где термин введён и разобран в контексте.
+          </p>
+        </header>
+
+        <!-- GLOSSARY:START -->
+        <p class="glossary-summary">Терминов в глоссарии: 4</p>
+        <nav class="glossary-index" aria-label="Перейти к букве"><a href="#letter-е">Е</a><a href="#letter-о">О</a><a href="#letter-п">П</a><a href="#letter-с">С</a></nav>
+        <div class="glossary-list">
+      <section class="glossary-group" aria-label="Буква Е">
+        <h2 class="glossary-letter" id="letter-е">Е</h2>
+        <div class="glossary-entries">
+        <article class="glossary-entry" id="term-ubiquitous-language">
+          <h3 class="glossary-term"><a href="m01/l01-subdomains-contexts-language.html#term-ubiquitous-language">Единый язык</a> <span class="glossary-term-en">ubiquitous language</span></h3>
+          <p class="glossary-def">Общий язык предметной области внутри одного ограниченного контекста: одинаковые термины в разговоре, документации, коде и именах классов, причём каждый термин имеет один смысл именно в этом контексте.</p>
+          <p class="glossary-source">Глава: <a href="m01/l01-subdomains-contexts-language.html#term-ubiquitous-language">M01 · Урок 1 · Субдомены, ограниченные контексты, единый язык</a></p>
+        </article>
+        </div>
+      </section>
+      <section class="glossary-group" aria-label="Буква О">
+        <h2 class="glossary-letter" id="letter-о">О</h2>
+        <div class="glossary-entries">
+        <article class="glossary-entry" id="term-bounded-context">
+          <h3 class="glossary-term"><a href="m01/l01-subdomains-contexts-language.html#term-bounded-context">Ограниченный контекст</a> <span class="glossary-term-en">bounded context</span></h3>
+          <p class="glossary-def">Явная граница, внутри которой модель, термины и правила согласованы. На практике проявляется как граница модуля, пакета, команды и — главное — граница единого языка.</p>
+          <p class="glossary-source">Глава: <a href="m01/l01-subdomains-contexts-language.html#term-bounded-context">M01 · Урок 1 · Субдомены, ограниченные контексты, единый язык</a></p>
+        </article>
+        </div>
+      </section>
+      <section class="glossary-group" aria-label="Буква П">
+        <h2 class="glossary-letter" id="letter-п">П</h2>
+        <div class="glossary-entries">
+        <article class="glossary-entry" id="term-polysemy">
+          <h3 class="glossary-term"><a href="m01/l01-subdomains-contexts-language.html#term-polysemy">Полисемия</a> <span class="glossary-term-en">polysemy</span></h3>
+          <p class="glossary-def">Ситуация, когда одно и то же слово имеет разные смыслы в разных ограниченных контекстах.</p>
+          <p class="glossary-source">Глава: <a href="m01/l01-subdomains-contexts-language.html#term-polysemy">M01 · Урок 1 · Субдомены, ограниченные контексты, единый язык</a></p>
+        </article>
+        </div>
+      </section>
+      <section class="glossary-group" aria-label="Буква С">
+        <h2 class="glossary-letter" id="letter-с">С</h2>
+        <div class="glossary-entries">
+        <article class="glossary-entry" id="term-subdomain">
+          <h3 class="glossary-term"><a href="m01/l01-subdomains-contexts-language.html#term-subdomain">Субдомен</a> <span class="glossary-term-en">subdomain</span></h3>
+          <p class="glossary-def">Область бизнеса, часть пространства задачи. Отвечает на вопрос «что за деятельность мы поддерживаем», а не «из каких классов состоит код».</p>
+          <p class="glossary-source">Глава: <a href="m01/l01-subdomains-contexts-language.html#term-subdomain">M01 · Урок 1 · Субдомены, ограниченные контексты, единый язык</a></p>
+        </article>
+        </div>
+      </section>
+        </div>
+<!-- GLOSSARY:END -->
+
+        <footer class="book-footer">
+          <p>Учебник темы <code>dd-ca-ts</code>. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/book.js"></script>
+</body>
+</html>

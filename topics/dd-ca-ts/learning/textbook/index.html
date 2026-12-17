@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Учебник — DDD + Clean Architecture на TypeScript</title>
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/book.css">
+  <link rel="stylesheet" href="assets/brutalist.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+
+  <header class="mobile-bar">
+    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
+      <span aria-hidden="true">☰</span> Оглавление
+    </button>
+    <span class="mobile-bar-title">Учебник · DDD + Clean Architecture</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Оглавление учебника">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">DDD</span>
+        <span>
+          <span class="brand-title">DDD + Clean Architecture</span>
+          <span class="brand-sub">Учебник · TypeScript</span>
+        </span>
+      </a>
+
+      <nav>
+        <div class="nav-module">
+          <p class="nav-module-label">Введение</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m00/intro.html"><span class="nav-id">M00</span><span>Как устроен курс</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <p class="nav-module-label">Справочник</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="glossary.html"><span class="nav-id">A–Я</span><span>Глоссарий терминов</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <p class="nav-module-label">M01 · Стратегический DDD</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и архитектура</span></span></li>
+          </ul>
+        </div>
+      </nav>
+
+      <p class="sidebar-foot">
+        Главы добавляются по мере прохождения уроков. Предыдущие главы сохраняются.
+      </p>
+    </aside>
+
+    <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
+
+    <main class="content" id="content">
+      <div class="book-page">
+        <header class="book-hero">
+          <p class="eyebrow">Учебник · dd-ca-ts</p>
+          <h1>DDD + Clean Architecture на TypeScript</h1>
+          <p class="lede">
+            Курс о том, как проектировать домен так, чтобы бизнес-правила жили в центре системы,
+            а фреймворки, база данных и интерфейс оставались заменяемым окружением. Предмет
+            изучения — DDD и Clean Architecture на TypeScript; «Семейная книга рецептов» —
+            лишь практический проект-полигон, а не тема учебника.
+          </p>
+          <div class="book-stats" aria-label="Кратко о курсе">
+            <div class="stat"><strong>9</strong><span>модулей: M00–M08</span></div>
+            <div class="stat"><strong>2</strong><span>главы готовы</span></div>
+            <div class="stat"><strong>1</strong><span>сквозной проект</span></div>
+          </div>
+        </header>
+
+        <section class="book-section" aria-labelledby="intro-title">
+          <div class="book-section-head">
+            <h2 id="intro-title">Введение</h2>
+          </div>
+          <div class="chapter-cards">
+            <a class="chapter-card" href="m00/intro.html">
+              <span class="chapter-num">M00</span>
+              <span>
+                <h3>Как устроен курс и этот учебник</h3>
+                <p>Маршрут обучения, проект, правила занятий и оценивания, как работать с главами и тетрадью.</p>
+                <span class="chapter-card-meta"><span>≈ 8 минут чтения</span><span>Вводная глава</span></span>
+              </span>
+              <span class="chapter-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="book-section" aria-labelledby="m01-title">
+          <div class="book-section-head">
+            <h2 id="m01-title">M01 · Стратегический DDD и границы предметной области</h2>
+            <span>4 урока</span>
+          </div>
+          <div class="chapter-cards">
+            <a class="chapter-card" href="m01/l01-subdomains-contexts-language.html">
+              <span class="chapter-num">L01</span>
+              <span>
+                <h3>Субдомены, ограниченные контексты, единый язык</h3>
+                <p>Зачем делить большую систему на контексты, чем субдомен отличается от ограниченного контекста и почему одно слово может значить разное в разных частях продукта.</p>
+                <span class="chapter-card-meta"><span>≈ 25 минут чтения</span><span>6 определений в тетрадь</span></span>
+              </span>
+              <span class="chapter-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <span class="chapter-card is-planned" aria-disabled="true">
+              <span class="chapter-num">L02</span>
+              <span>
+                <h3>Карта контекстов и интеграция</h3>
+                <p>Типы отношений между контекстами, антикоррупционный слой и выбор способа интеграции.</p>
+                <span class="chapter-card-meta"><span>Глава появится позже</span></span>
+              </span>
+              <span class="chapter-arrow" aria-hidden="true">→</span>
+            </span>
+
+            <span class="chapter-card is-planned" aria-disabled="true">
+              <span class="chapter-num">L03</span>
+              <span>
+                <h3>Стратегическое моделирование «Семейной книги рецептов»</h3>
+                <p>Исследование домена, границы контекстов и место аутентификации, членства и ролей.</p>
+                <span class="chapter-card-meta"><span>Глава появится позже</span></span>
+              </span>
+              <span class="chapter-arrow" aria-hidden="true">→</span>
+            </span>
+
+            <span class="chapter-card is-planned" aria-disabled="true">
+              <span class="chapter-num">L04</span>
+              <span>
+                <h3>Решения, ADR и требования к архитектуре</h3>
+                <p>Как обосновывать границы, фиксировать альтернативы и связывать решения с заменяемостью окружения.</p>
+                <span class="chapter-card-meta"><span>Глава появится позже</span></span>
+              </span>
+              <span class="chapter-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </section>
+
+        <section class="how-to" aria-labelledby="how-to-title">
+          <h2 id="how-to-title">Как работать с учебником</h2>
+          <ol>
+            <li>Прочитай главу целиком, не останавливаясь на первом непонятном месте — контекст обычно раскрывается дальше.</li>
+            <li>Все определения из блока «Что записать в тетрадь» выпиши в бумажную тетрадь своими словами.</li>
+            <li>Ответь на вопросы «Проверь себя» до того, как раскроешь ответ.</li>
+            <li>Непонятные места и ответы на вопросы принеси в чат преподавателю — он разберёт их и даст дополнительные примеры.</li>
+            <li>Если забыл термин — открой <a href="glossary.html">глоссарий</a> в разделе «Справочник» или перейди по ссылке на понятие прямо в тексте главы.</li>
+            <li>В конце главы смотри блок «Что сделать до следующей сессии»: там написано, что от тебя ждут.</li>
+          </ol>
+        </section>
+
+        <footer class="book-footer">
+          <p>Учебник темы <code>dd-ca-ts</code>. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/book.js"></script>
+</body>
+</html>

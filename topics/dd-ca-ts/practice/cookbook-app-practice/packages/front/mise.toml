@@ -1,0 +1,45 @@
+[env]
+DEV_PORT = "3000"
+PROD_PORT = "4000"
+HOST = "0.0.0.0"
+
+# Сертификаты лежат в корне монорепа (.ssl) — генератор create-ts создаёт их
+# автоматически при настройке https. Путь указан относительно этой папки (packages/front)
+SSL_PATH = '../../.ssl'
+SSL_CERT = "{{env.SSL_PATH}}/cert.pem"
+SSL_KEY = "{{env.SSL_PATH}}/key.pem"
+
+BACKEND_DEV_PORT = "3001"
+
+API_BASE_URL = "http://localhost:{{env.BACKEND_DEV_PORT}}"
+API_VERSION = "v1"
+
+# Framework-специфичные переменные, НЕ ТРОГАТЬ!
+NUXT_SSL_CERT = "{{env.SSL_CERT}}"
+NUXT_SSL_KEY = "{{env.SSL_KEY}}"
+
+[tools]
+node = "latest"
+"npm:npm-check-updates" = "latest"
+pnpm = "latest"
+
+[tasks.dev]
+description = "Запуск сервера разработки"
+run = """
+if [ -f "{{env.SSL_CERT}}" ]; then
+  pnpm dev --https --port {{env.DEV_PORT}} --host {{env.HOST}}
+else
+  pnpm dev --port {{env.DEV_PORT}} --host {{env.HOST}}
+fi
+"""
+env = { PORT = "{{env.DEV_PORT}}", HOST = "{{env.HOST}}" }
+
+[tasks.build]
+description = "Запуск сборки"
+run = "rm -rf .output && pnpm build"
+
+[tasks.preview]
+depends = ["build"]
+description = "Запуск итогового предпросмотра"
+run = "node .output/server/index.mjs"
+env = { PORT = "{{env.PROD_PORT}}", HOST = "{{env.HOST}}" }

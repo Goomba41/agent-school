@@ -1,0 +1,32 @@
+{
+  "name": "cookbook-app-practice",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Monorepo for cookbook-app-practice",
+  "scripts": {
+    "dev": "command -v mise >/dev/null 2>&1 && exec mise run dev || concurrently \\\n              --kill-others-on-fail \\\n              --prefix \"[{name}]\" \\\n              --prefix-colors \"#00dc82,#be0505\" \\\n              --names \"Nuxt ✨,Fastify ⚡\" \\\n              \"pnpm --filter @cookbook-app-practice/front run dev\" \\\n              \"pnpm --filter @cookbook-app-practice/back run dev\"",
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r --if-present run check:types",
+    "coverage": "pnpm -r --if-present run test:coverage",
+    "spellcheck": "cspell \"**/*.{ts,tsx,vue,md,json,yaml,yml,toml}\"",
+    "spellcheck:fix": "cspell \"**/*.{ts,tsx,vue,md,json,yaml,yml,toml}\" --show-suggestions --unique",
+    "dev:fe": "command -v mise >/dev/null 2>&1 && exec mise run dev-fe || pnpm --filter @cookbook-app-practice/front run dev",
+    "dev:be": "command -v mise >/dev/null 2>&1 && exec mise run dev-be || pnpm --filter @cookbook-app-practice/back run dev",
+    "build:fe": "pnpm --filter @cookbook-app-practice/front run build",
+    "build:be": "pnpm --filter @cookbook-app-practice/back run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cspell": "^8.15.0",
+    "@cspell/dict-typescript": "^3.1.0",
+    "@cspell/dict-node": "^3.0.0",
+    "@cspell/dict-css": "^3.0.0",
+    "@cspell/dict-html": "^3.0.0",
+    "@cspell/dict-npm": "^3.0.0",
+    "@cspell/dict-software-terms": "^4.0.0",
+    "@cspell/dict-russian": "^1.1.27",
+    "@cspell/dict-ru_ru": "^2.3.0"
+  }
+}

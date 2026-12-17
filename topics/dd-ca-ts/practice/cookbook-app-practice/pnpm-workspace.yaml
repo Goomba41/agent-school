@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true
+  vue-demi: true
+minimumReleaseAgeExclude:
+  - happy-dom@20.14.6

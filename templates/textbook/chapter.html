@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{PAGE_TITLE}}</title>
+  <script src="{{ASSET_PREFIX}}assets/theme-init.js"></script>
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}assets/book.css">
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}assets/brutalist.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+  <header class="mobile-bar">
+    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
+      <span aria-hidden="true">☰</span> Оглавление
+    </button>
+    <span class="mobile-bar-title">{{MOBILE_TITLE}}</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Оглавление учебника">
+      <a class="brand" href="{{ASSET_PREFIX}}index.html">
+        <span class="brand-mark" aria-hidden="true">{{BRAND_MARK}}</span>
+        <span>
+          <span class="brand-title">{{BOOK_SHORT_TITLE}}</span>
+          <span class="brand-sub">{{BOOK_SUBTITLE}}</span>
+        </span>
+      </a>
+
+      <nav>
+{{NAV}}
+      </nav>
+
+      <p class="sidebar-foot">
+        Главы добавляются по мере прохождения уроков. Предыдущие главы сохраняются.
+      </p>
+    </aside>
+
+    <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
+
+    <main class="content" id="content">
+      <article class="chapter">
+        <header class="chapter-header">
+          <p class="eyebrow">{{EYEBROW}}</p>
+          <h1>{{CHAPTER_TITLE}}</h1>
+          <p class="lede">{{LEDE}}</p>
+          <ul class="meta-row">
+{{META}}
+          </ul>
+        </header>
+
+{{CONTENT}}
+
+{{CHAPTER_NAV}}
+      </article>
+    </main>
+  </div>
+
+  <script src="{{ASSET_PREFIX}}assets/search-index.js"></script>
+  <script src="{{ASSET_PREFIX}}assets/book.js"></script>
+</body>
+</html>

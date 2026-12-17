@@ -1,0 +1,49 @@
+{
+  "name": "@cookbook-app-practice/back",
+  "version": "0.0.1",
+  "description": "",
+  "author": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "node --conditions hh:source --watch --import tsx src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "check:types": "tsc --noEmit",
+    "format": "prettier --write \"**/*.{ts,mjs,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,mjs,json}\"",
+    "spellcheck": "cspell \"**/*.{ts,tsx,vue,md,json,yaml,yml,toml}\"",
+    "spellcheck:fix": "cspell \"**/*.{ts,tsx,vue,md,json,yaml,yml,toml}\" --show-suggestions --unique"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.10",
+    "@cookbook-app-practice/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@cspell/dict-css": "^3.0.0",
+    "@cspell/dict-html": "^3.0.0",
+    "@cspell/dict-node": "^3.0.0",
+    "@cspell/dict-npm": "^3.0.0",
+    "@cspell/dict-ru_ru": "^2.3.0",
+    "@cspell/dict-russian": "^1.1.27",
+    "@cspell/dict-software-terms": "^4.0.0",
+    "@cspell/dict-typescript": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.4",
+    "@vitest/coverage-v8": "^5.0.3",
+    "cspell": "^8.15.0",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.9",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.1",
+    "vitest": "^5.0.3"
+  }
+}

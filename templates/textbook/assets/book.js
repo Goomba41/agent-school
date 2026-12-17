@@ -1,0 +1,895 @@
+(() => {
+  const body = document.body;
+  const root = document.documentElement;
+
+  /* --- Мобильное меню --------------------------------------------------- */
+
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const backdrop = document.querySelector("[data-close-sidebar]");
+
+  const setNav = (open) => {
+    body.classList.toggle("nav-open", open);
+    if (toggle) toggle.setAttribute("aria-expanded", String(open));
+  };
+
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      setNav(!body.classList.contains("nav-open"));
+    });
+  }
+
+  if (backdrop) {
+    backdrop.addEventListener("click", () => setNav(false));
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setNav(false);
+  });
+
+  /* --- Тема оформления и цветовая схема --------------------------------- */
+
+  const STYLES = [
+    { id: "classic", name: "Классика" },
+    { id: "brutalist", name: "Необрутализм" },
+    { id: "soft-brutalist", name: "Мягкий необрутализм" },
+  ];
+
+  const THEMES = [
+    { id: "paper", name: "Бумага" },
+    { id: "sea", name: "Море" },
+    { id: "plum", name: "Слива" },
+    { id: "terracotta", name: "Терракота" },
+    { id: "slate", name: "Графит" },
+    { id: "everforest", name: "Everforest" },
+    { id: "miasma", name: "Miasma" },
+    { id: "nord", name: "Nord" },
+    { id: "gruvbox", name: "Gruvbox" },
+    { id: "kanagawa", name: "Kanagawa" },
+  ];
+
+  const readWindowPrefs = () => {
+    try {
+      if (window.name && window.name.startsWith("book-prefs:")) {
+        return JSON.parse(window.name.slice("book-prefs:".length)) || {};
+      }
+    } catch (error) {
+      // повреждённое значение в window.name — игнорируем
+    }
+    return {};
+  };
+
+  const readPref = (key) => {
+    try {
+      const value = localStorage.getItem(key);
+      if (value) return value;
+    } catch (error) {
+      // localStorage может быть недоступен при открытии file://
+    }
+    try {
+      const value = sessionStorage.getItem(key);
+      if (value) return value;
+    } catch (error) {
+      // sessionStorage тоже может быть недоступен
+    }
+    const windowPrefs = readWindowPrefs();
+    if (windowPrefs[key]) return windowPrefs[key];
+    try {
+      const match = document.cookie.match(new RegExp(`(?:^|; )${key}=([^;]*)`));
+      if (match) return decodeURIComponent(match[1]);
+    } catch (error) {
+      // cookies могут быть недоступны
+    }
+    return null;
+  };
+
+  const writePref = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch (error) {
+      // localStorage может быть недоступен при открытии file://
+    }
+    try {
+      sessionStorage.setItem(key, value);
+    } catch (error) {
+      // sessionStorage тоже может быть недоступен
+    }
+    const windowPrefs = readWindowPrefs();
+    windowPrefs[key] = value;
+    try {
+      window.name = `book-prefs:${JSON.stringify(windowPrefs)}`;
+    } catch (error) {
+      // window.name недоступен — ничего страшного
+    }
+    try {
+      document.cookie = `${key}=${encodeURIComponent(value)}; path=/; max-age=31536000; SameSite=Lax`;
+    } catch (error) {
+      // cookies могут быть недоступны
+    }
+  };
+
+  const decorateHref = (raw, style, theme) => {
+    if (!raw || raw.startsWith("#")) return null;
+    if (/^(https?:|mailto:|tel:|javascript:|data:)/i.test(raw)) return null;
+    const hashIndex = raw.indexOf("#");
+    const beforeHash = hashIndex === -1 ? raw : raw.slice(0, hashIndex);
+    const hash = hashIndex === -1 ? "" : raw.slice(hashIndex);
+    const queryIndex = beforeHash.indexOf("?");
+    const pathPart = queryIndex === -1 ? beforeHash : beforeHash.slice(0, queryIndex);
+    const searchPart = queryIndex === -1 ? "" : beforeHash.slice(queryIndex + 1);
+    const params = new URLSearchParams(searchPart);
+    params.set("style", style);
+    params.set("theme", theme);
+    return `${pathPart}?${params.toString()}${hash}`;
+  };
+
+  const syncLinks = (scope = document) => {
+    const style = root.dataset.style || "classic";
+    const theme = root.dataset.theme || "paper";
+    scope.querySelectorAll("a[href]").forEach((anchor) => {
+      const raw = anchor.getAttribute("href");
+      const next = decorateHref(raw, style, theme);
+      if (next && next !== raw) anchor.setAttribute("href", next);
+    });
+  };
+
+  const updateUrl = () => {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("style", root.dataset.style || "classic");
+      url.searchParams.set("theme", root.dataset.theme || "paper");
+      window.history.replaceState(null, "", url.href);
+    } catch (error) {
+      // history API может быть недоступен при открытии file://
+    }
+  };
+
+  const styleIds = STYLES.map((style) => style.id);
+  const themeIds = THEMES.map((theme) => theme.id);
+
+  const currentStyle = () => {
+    const value = root.dataset.style;
+    return styleIds.includes(value) ? value : "classic";
+  };
+
+  const currentTheme = () => {
+    const value = root.dataset.theme;
+    return themeIds.includes(value) ? value : "paper";
+  };
+
+  const buildControls = (panel) => {
+    const styleOptions = panel.querySelector(".style-options");
+    const swatches = panel.querySelector(".theme-swatches");
+    const styleName = panel.querySelector(".style-name");
+    const themeName = panel.querySelector(".theme-name");
+
+    const applyStyle = (id, persist) => {
+      const style = STYLES.find((item) => item.id === id) || STYLES[0];
+      root.dataset.style = style.id;
+      if (styleName) styleName.textContent = style.name;
+      styleOptions.querySelectorAll(".style-option").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.styleId === style.id));
+      });
+      if (persist) {
+        writePref("book-style", style.id);
+        syncLinks();
+        updateUrl();
+      }
+    };
+
+    const applyTheme = (id, persist) => {
+      const theme = THEMES.find((item) => item.id === id) || THEMES[0];
+      root.dataset.theme = theme.id;
+      if (themeName) themeName.textContent = theme.name;
+      swatches.querySelectorAll(".theme-swatch").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.themeId === theme.id));
+      });
+      if (persist) {
+        writePref("book-theme", theme.id);
+        syncLinks();
+        updateUrl();
+      }
+    };
+
+    STYLES.forEach((style) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "style-option";
+      button.dataset.styleId = style.id;
+      button.textContent = style.name;
+      button.addEventListener("click", () => applyStyle(style.id, true));
+      styleOptions.appendChild(button);
+    });
+
+    THEMES.forEach((theme) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-swatch";
+      button.dataset.themeId = theme.id;
+      button.title = theme.name;
+      button.setAttribute("aria-label", `Цветовая схема «${theme.name}»`);
+      button.addEventListener("click", () => applyTheme(theme.id, true));
+      swatches.appendChild(button);
+    });
+
+    applyStyle(currentStyle(), true);
+    applyTheme(currentTheme(), true);
+
+    return { applyStyle, applyTheme };
+  };
+
+  /* --- Плавающая панель оформления (справа снизу) ------------------------ */
+
+  const prefs = document.createElement("div");
+  prefs.className = "prefs";
+  prefs.innerHTML = `
+    <div class="prefs-panel" id="prefs-panel" role="dialog" aria-label="Оформление" hidden>
+      <div class="prefs-panel-head">
+        <span class="prefs-panel-title">Оформление</span>
+        <button class="prefs-close" type="button" aria-label="Закрыть настройки оформления">×</button>
+      </div>
+      <div class="picker-group">
+        <div class="theme-picker-head">
+          <span class="theme-picker-label">Тема</span>
+          <span class="style-name"></span>
+        </div>
+        <div class="style-options" role="group" aria-label="Тема оформления"></div>
+      </div>
+      <div class="picker-group">
+        <div class="theme-picker-head">
+          <span class="theme-picker-label">Схема</span>
+          <span class="theme-name"></span>
+        </div>
+        <div class="theme-swatches" role="group" aria-label="Цветовая схема"></div>
+      </div>
+    </div>
+    <button class="prefs-toggle" type="button" aria-expanded="false" aria-controls="prefs-panel" aria-label="Настройки оформления">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.8-3.7 2.3 2.3 0 0 1 1.8-3.7H19a2 2 0 0 0 2-2 9 9 0 0 0-9-8.6Z"></path>
+        <circle cx="7.8" cy="11.2" r="1.1"></circle>
+        <circle cx="10.6" cy="7.4" r="1.1"></circle>
+        <circle cx="15" cy="8" r="1.1"></circle>
+      </svg>
+      <span>Оформление</span>
+    </button>
+  `;
+  document.body.appendChild(prefs);
+
+  const prefsPanel = prefs.querySelector(".prefs-panel");
+  const prefsToggle = prefs.querySelector(".prefs-toggle");
+  const prefsClose = prefs.querySelector(".prefs-close");
+  buildControls(prefsPanel);
+
+  const setPrefsOpen = (open) => {
+    prefsPanel.hidden = !open;
+    prefsToggle.setAttribute("aria-expanded", String(open));
+  };
+
+  prefsToggle.addEventListener("click", () => setPrefsOpen(prefsPanel.hidden));
+  prefsClose.addEventListener("click", () => {
+    setPrefsOpen(false);
+    prefsToggle.focus();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !prefsPanel.hidden) {
+      setPrefsOpen(false);
+      prefsToggle.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Node)) return;
+    if (!prefsPanel.hidden && !prefs.contains(event.target)) setPrefsOpen(false);
+  });
+
+  /* --- Адаптивный размер заголовка в шапке ------------------------------- */
+
+  const fitBrand = () => {
+    const brandEl = document.querySelector(".sidebar .brand");
+    const mark = brandEl ? brandEl.querySelector(".brand-mark") : null;
+    const title = brandEl ? brandEl.querySelector(".brand-title") : null;
+    const sub = brandEl ? brandEl.querySelector(".brand-sub") : null;
+    const box = title ? title.parentElement : null;
+    if (!brandEl || !mark || !title || !box) return;
+
+    title.style.fontSize = "";
+    if (sub) sub.style.fontSize = "";
+    let titleSize = parseFloat(getComputedStyle(title).fontSize);
+    let subSize = sub ? parseFloat(getComputedStyle(sub).fontSize) : 0;
+    const logoHeight = mark.getBoundingClientRect().height;
+
+    const tooBig = () =>
+      title.scrollWidth > box.clientWidth + 0.5 ||
+      box.getBoundingClientRect().height > logoHeight + 0.5;
+
+    let guard = 0;
+    while (tooBig() && guard < 24 && titleSize > 8) {
+      guard += 1;
+      titleSize -= 0.5;
+      if (sub) subSize = Math.max(8, subSize - 0.3);
+      title.style.fontSize = `${titleSize}px`;
+      if (sub) sub.style.fontSize = `${subSize}px`;
+    }
+  };
+
+  fitBrand();
+  window.addEventListener("resize", fitBrand);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitBrand).catch(() => {});
+  }
+
+  /* --- Полнотекстовый поиск по учебнику --------------------------------- */
+
+  const sidebar = document.querySelector(".sidebar");
+  const nav = sidebar ? sidebar.querySelector("nav") : null;
+  const searchIndex = Array.isArray(window.BOOK_SEARCH_INDEX) ? window.BOOK_SEARCH_INDEX : [];
+
+  const normalize = (value) => value.toLowerCase().replace(/ё/g, "е");
+
+  const escapeHtml = (value) =>
+    value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const highlight = (text, query) => {
+    const normalized = normalize(text);
+    if (!query) return escapeHtml(text);
+    let result = "";
+    let cursor = 0;
+    let index = normalized.indexOf(query, cursor);
+    while (index !== -1) {
+      result += escapeHtml(text.slice(cursor, index));
+      result += `<mark>${escapeHtml(text.slice(index, index + query.length))}</mark>`;
+      cursor = index + query.length;
+      index = normalized.indexOf(query, cursor);
+    }
+    result += escapeHtml(text.slice(cursor));
+    return result;
+  };
+
+  if (sidebar && nav) {
+    const bookScript = Array.from(document.scripts).find((script) =>
+      /assets\/book\.js(?:\?|$)/.test(script.getAttribute("src") || ""),
+    );
+    const scriptSrc = bookScript ? bookScript.getAttribute("src") : "assets/book.js";
+    const bookRoot = scriptSrc.replace(/assets\/book\.js(?:\?.*)?$/, "");
+
+    const search = document.createElement("div");
+    search.className = "search";
+    search.innerHTML = `
+      <label class="search-label" for="book-search">Поиск по учебнику</label>
+      <div class="search-field">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.2-3.2"></path>
+        </svg>
+        <input class="search-input" id="book-search" type="search" placeholder="Слово или часть слова" autocomplete="off" spellcheck="false" aria-controls="book-search-results" aria-expanded="false">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <div class="search-panel" id="book-search-results" role="listbox" aria-label="Результаты поиска" hidden></div>
+    `;
+    sidebar.insertBefore(search, nav);
+
+    const input = search.querySelector(".search-input");
+    const panel = search.querySelector(".search-panel");
+
+    let selected = -1;
+
+    const positionPanel = () => {
+      const rect = input.getBoundingClientRect();
+      panel.style.top = `${Math.round(rect.bottom + 6)}px`;
+      if (window.innerWidth > 960) {
+        panel.style.left = `${Math.max(12, Math.round(rect.left))}px`;
+      } else {
+        panel.style.left = "12px";
+      }
+    };
+
+    const closePanel = () => {
+      panel.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      selected = -1;
+    };
+
+    const openPanel = () => {
+      panel.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      positionPanel();
+    };
+
+    const makeSnippet = (text, query, matchIndex) => {
+      if (matchIndex === -1) {
+        const short = text.length > 150 ? `${text.slice(0, 150).trimEnd()}…` : text;
+        return highlight(short, query);
+      }
+      let start = Math.max(0, matchIndex - 65);
+      let end = Math.min(text.length, matchIndex + query.length + 85);
+      if (start > 0) {
+        const space = text.indexOf(" ", start);
+        if (space !== -1 && space < matchIndex) start = space + 1;
+      }
+      if (end < text.length) {
+        const space = text.lastIndexOf(" ", end);
+        if (space > matchIndex) end = space;
+      }
+      const piece = `${start > 0 ? "…" : ""}${text.slice(start, end).trim()}${end < text.length ? "…" : ""}`;
+      return highlight(piece, query);
+    };
+
+    const runSearch = () => {
+      const query = normalize(input.value.trim());
+      selected = -1;
+      if (query.length < 2) {
+        if (!input.value.trim()) {
+          closePanel();
+          panel.innerHTML = "";
+          return;
+        }
+        panel.innerHTML = '<p class="search-empty">Введите хотя бы два символа.</p>';
+        openPanel();
+        return;
+      }
+
+      const matches = [];
+      searchIndex.forEach((chapter, chapterOrder) => {
+        (chapter.sections || []).forEach((section, sectionOrder) => {
+          const title = section.title || chapter.title || "";
+          const titleN = normalize(title);
+          const textN = normalize(section.text || "");
+          const inTitle = titleN.includes(query);
+          const textIndex = textN.indexOf(query);
+          if (!inTitle && textIndex === -1) return;
+          const score = inTitle ? (titleN.startsWith(query) ? 0 : 1) : 2;
+          matches.push({
+            score,
+            order: chapterOrder * 1000 + sectionOrder,
+            chapter,
+            section,
+            title,
+            snippet: makeSnippet(section.text || "", query, textIndex),
+          });
+        });
+      });
+
+      matches.sort((a, b) => a.score - b.score || a.order - b.order);
+      const top = matches.slice(0, 14);
+
+      if (!top.length) {
+        panel.innerHTML = `<p class="search-empty">По запросу «${escapeHtml(input.value.trim())}» ничего не найдено. Попробуйте другое слово или его часть.</p>`;
+        openPanel();
+        return;
+      }
+
+      panel.innerHTML = top
+        .map((match, index) => {
+          const href = `${bookRoot}${match.chapter.url}${match.section.id ? `#${match.section.id}` : ""}`;
+          const isChapterStart = !match.section.id;
+          const meta = isChapterStart
+            ? match.chapter.label
+            : [match.chapter.label, match.chapter.title].filter(Boolean).join(" · ");
+          const title = match.section.title || match.chapter.title;
+          return `
+            <a class="search-result" role="option" data-index="${index}" href="${escapeHtml(href)}">
+              <span class="search-result-meta">${escapeHtml(meta)}</span>
+              <span class="search-result-title">${highlight(title, query)}</span>
+              <span class="search-result-snippet">${match.snippet}</span>
+            </a>
+          `;
+        })
+        .join("");
+      syncLinks(panel);
+      openPanel();
+    };
+
+    const setSelected = (next) => {
+      const links = Array.from(panel.querySelectorAll(".search-result"));
+      if (!links.length) return;
+      selected = (next + links.length) % links.length;
+      links.forEach((link, index) => {
+        link.classList.toggle("is-selected", index === selected);
+        link.setAttribute("aria-selected", String(index === selected));
+      });
+      links[selected].scrollIntoView({ block: "nearest" });
+    };
+
+    input.addEventListener("input", runSearch);
+    input.addEventListener("focus", () => {
+      if (input.value.trim().length >= 2) runSearch();
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        if (panel.hidden) runSearch();
+        setSelected(selected + 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setSelected(selected - 1);
+      } else if (event.key === "Enter") {
+        const links = Array.from(panel.querySelectorAll(".search-result"));
+        const link = links[selected >= 0 ? selected : 0];
+        if (link) {
+          event.preventDefault();
+          window.location.href = link.href;
+        }
+      } else if (event.key === "Escape") {
+        closePanel();
+        input.blur();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const target = event.target;
+      const typing =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        (target instanceof HTMLElement && target.isContentEditable);
+      if ((event.key === "/" && !typing) || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k")) {
+        event.preventDefault();
+        setNav(true);
+        input.focus();
+        input.select();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Node)) return;
+      if (!search.contains(event.target) && !panel.contains(event.target)) closePanel();
+    });
+
+    window.addEventListener("resize", () => {
+      if (!panel.hidden) positionPanel();
+    });
+
+    panel.addEventListener("mousedown", (event) => {
+      event.preventDefault();
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!anchor) return;
+    const next = decorateHref(
+      anchor.getAttribute("href"),
+      root.dataset.style || "classic",
+      root.dataset.theme || "paper",
+    );
+    if (next) anchor.setAttribute("href", next);
+  }, true);
+
+  /* --- Интерактивные схемы: перемещение и масштаб ------------------------ */
+
+  const clampNumber = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  const enhanceDiagram = (figure) => {
+    const viewport = figure.querySelector(".diagram-inner");
+    if (!viewport || viewport.dataset.zoomReady === "true") return;
+    if (figure.hasAttribute("data-static")) return;
+
+    const hasInteractiveContent =
+      viewport.querySelector("svg, .space-map, canvas") ||
+      Array.from(viewport.children).some((child) => !["IMG", "PICTURE", "FIGCAPTION"].includes(child.tagName));
+    if (!hasInteractiveContent) return;
+
+    let stage = viewport.querySelector(":scope > .diagram-stage");
+    if (!stage) {
+      stage = document.createElement("div");
+      stage.className = "diagram-stage";
+      while (viewport.firstChild) stage.appendChild(viewport.firstChild);
+      viewport.appendChild(stage);
+    }
+
+    const toolbar = document.createElement("div");
+    toolbar.className = "diagram-toolbar";
+    toolbar.innerHTML = `
+      <button type="button" data-zoom="out" aria-label="Уменьшить схему" title="Уменьшить">−</button>
+      <span class="diagram-zoom-value" aria-live="polite">100%</span>
+      <button type="button" data-zoom="in" aria-label="Увеличить схему" title="Увеличить">+</button>
+      <button type="button" data-zoom="reset" aria-label="Сбросить масштаб" title="Сбросить">↺</button>
+    `;
+    figure.appendChild(toolbar);
+
+    viewport.classList.add("is-zoomable");
+    viewport.tabIndex = 0;
+    viewport.setAttribute(
+      "aria-label",
+      "Схема. Перетаскивайте для перемещения; масштаб — кнопками, двойным щелчком или Ctrl и колёсико мыши.",
+    );
+
+    const MIN_SCALE = 0.5;
+    const MAX_SCALE = 2.6;
+    const zoomValue = toolbar.querySelector(".diagram-zoom-value");
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+
+    const clampPan = () => {
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const sw = stage.offsetWidth * scale;
+      const sh = stage.offsetHeight * scale;
+      const pad = 12;
+
+      if (sw <= vw) {
+        const center = (vw - sw) / 2;
+        tx = center;
+      } else {
+        tx = clampNumber(tx, vw - sw - pad, pad);
+      }
+
+      if (sh <= vh) {
+        const center = (vh - sh) / 2;
+        ty = center;
+      } else {
+        ty = clampNumber(ty, vh - sh - pad, pad);
+      }
+    };
+
+    const apply = () => {
+      stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      zoomValue.textContent = `${Math.round(scale * 100)}%`;
+    };
+
+    const setZoom = (nextScale, clientX, clientY) => {
+      const rect = viewport.getBoundingClientRect();
+      const px = typeof clientX === "number" ? clientX - rect.left : rect.width / 2;
+      const py = typeof clientY === "number" ? clientY - rect.top : rect.height / 2;
+      const newScale = clampNumber(nextScale, MIN_SCALE, MAX_SCALE);
+      if (newScale === scale) return;
+      const contentX = (px - tx) / scale;
+      const contentY = (py - ty) / scale;
+      scale = newScale;
+      tx = px - contentX * scale;
+      ty = py - contentY * scale;
+      clampPan();
+      apply();
+    };
+
+    const resetZoom = () => {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      clampPan();
+      apply();
+    };
+
+    toolbar.addEventListener("click", (event) => {
+      const button = event.target instanceof Element ? event.target.closest("button[data-zoom]") : null;
+      if (!button) return;
+      const action = button.dataset.zoom;
+      if (action === "in") setZoom(scale * 1.18);
+      else if (action === "out") setZoom(scale / 1.18);
+      else if (action === "reset") resetZoom();
+    });
+
+    viewport.addEventListener("wheel", (event) => {
+      const active = document.activeElement === viewport;
+      if (!event.ctrlKey && !event.metaKey && !active) return;
+      event.preventDefault();
+      const factor = Math.exp(-event.deltaY * 0.0015);
+      setZoom(scale * factor, event.clientX, event.clientY);
+    }, { passive: false });
+
+    viewport.addEventListener("dblclick", (event) => {
+      if (scale > 1.05) resetZoom();
+      else setZoom(1.6, event.clientX, event.clientY);
+    });
+
+    const pointers = new Map();
+    let drag = null;
+    let pinch = null;
+
+    viewport.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      viewport.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+      if (pointers.size === 1) {
+        drag = { x: event.clientX, y: event.clientY, tx, ty };
+        viewport.classList.add("is-dragging");
+      } else if (pointers.size === 2) {
+        drag = null;
+        const [a, b] = Array.from(pointers.values());
+        const rect = viewport.getBoundingClientRect();
+        pinch = {
+          dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          midX: (a.x + b.x) / 2 - rect.left,
+          midY: (a.y + b.y) / 2 - rect.top,
+          scale,
+          tx,
+          ty,
+        };
+      }
+    });
+
+    viewport.addEventListener("pointermove", (event) => {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+      if (pointers.size === 2 && pinch) {
+        const [a, b] = Array.from(pointers.values());
+        const rect = viewport.getBoundingClientRect();
+        const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        const nextScale = clampNumber(pinch.scale * (dist / pinch.dist), MIN_SCALE, MAX_SCALE);
+        const midX = (a.x + b.x) / 2 - rect.left;
+        const midY = (a.y + b.y) / 2 - rect.top;
+        const contentX = (pinch.midX - pinch.tx) / pinch.scale;
+        const contentY = (pinch.midY - pinch.ty) / pinch.scale;
+        scale = nextScale;
+        tx = midX - contentX * scale;
+        ty = midY - contentY * scale;
+        clampPan();
+        apply();
+      } else if (pointers.size === 1 && drag) {
+        tx = drag.tx + (event.clientX - drag.x);
+        ty = drag.ty + (event.clientY - drag.y);
+        clampPan();
+        apply();
+      }
+    });
+
+    const endPointer = (event) => {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (pointers.size === 1) {
+        const point = Array.from(pointers.values())[0];
+        drag = { x: point.x, y: point.y, tx, ty };
+      } else if (pointers.size === 0) {
+        drag = null;
+        viewport.classList.remove("is-dragging");
+      }
+    };
+
+    viewport.addEventListener("pointerup", endPointer);
+    viewport.addEventListener("pointercancel", endPointer);
+
+    window.addEventListener("resize", () => {
+      clampPan();
+      apply();
+    });
+
+    apply();
+    viewport.dataset.zoomReady = "true";
+  };
+
+  document.querySelectorAll(".diagram").forEach(enhanceDiagram);
+  syncLinks();
+
+  /* --- Мягкий скролл страницы ------------------------------------------- */
+
+  const setupSmoothScroll = () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    if (reducedMotion || coarsePointer) return;
+
+    const rootEl = document.documentElement;
+    let current = window.scrollY;
+    let target = window.scrollY;
+    let rafId = null;
+    let animating = false;
+    let savedBehavior = null;
+
+    const maxScroll = () => Math.max(0, rootEl.scrollHeight - window.innerHeight);
+    const clampY = (value) => Math.min(Math.max(value, 0), maxScroll());
+
+    const finish = () => {
+      window.scrollTo(0, target);
+      animating = false;
+      rafId = null;
+      if (savedBehavior !== null) {
+        rootEl.style.scrollBehavior = savedBehavior;
+        savedBehavior = null;
+      }
+    };
+
+    const tick = () => {
+      const diff = target - current;
+      if (Math.abs(diff) < 0.6) {
+        finish();
+        return;
+      }
+      current += diff * 0.16;
+      window.scrollTo(0, current);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (animating) return;
+      animating = true;
+      if (savedBehavior === null) {
+        savedBehavior = rootEl.style.scrollBehavior;
+        rootEl.style.scrollBehavior = "auto";
+        current = window.scrollY;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const findScrollableAncestor = (element) => {
+      let node = element;
+      while (node && node !== document.body && node !== rootEl) {
+        const style = window.getComputedStyle(node);
+        if (/(auto|scroll)/.test(style.overflowY) && node.scrollHeight > node.clientHeight + 1) {
+          return node;
+        }
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    window.addEventListener(
+      "wheel",
+      (event) => {
+        if (event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+        const targetEl = event.target instanceof Element ? event.target : null;
+        if (!targetEl) return;
+        if (targetEl.closest(".diagram-inner.is-zoomable, .search-panel, .prefs-panel")) return;
+        if (findScrollableAncestor(targetEl)) return;
+
+        let delta = event.deltaY;
+        if (event.deltaMode === 1) delta *= 16;
+        else if (event.deltaMode === 2) delta *= window.innerHeight;
+        if (!delta) return;
+
+        event.preventDefault();
+        if (!animating) {
+          current = window.scrollY;
+          target = window.scrollY;
+        }
+        target = clampY(target + delta);
+        start();
+      },
+      { passive: false },
+    );
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!animating) {
+          current = window.scrollY;
+          target = window.scrollY;
+        }
+      },
+      { passive: true },
+    );
+
+    window.addEventListener("resize", () => {
+      if (!animating) {
+        current = window.scrollY;
+        target = window.scrollY;
+      }
+    });
+  };
+
+  setupSmoothScroll();
+
+  /* --- Полоса прогресса чтения ------------------------------------------ */
+
+  const progress = document.querySelector(".reading-progress span");
+  const article = document.querySelector("article.chapter");
+
+  if (progress && article) {
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const rect = article.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const total = rect.height - viewport;
+      const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+      const ratio = total > 0 ? scrolled / total : 1;
+      progress.style.width = `${Math.round(ratio * 100)}%`;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+})();

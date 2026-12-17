@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+
+echo "🔄 Updating barrel files..."
+pnpm run generate:barrels:quiet
+
+# ⚠️ ВАЖНО: автоматически добавляем обновлённые barrel-файлы в текущий коммит
+git add 'src/**/index.ts'

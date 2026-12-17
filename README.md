@@ -89,9 +89,9 @@ AGENTS.md                 # контракт школы: роли, права, �
 README.md
 opencode.json             # default_agent: director
 .opencode/
-  agents/                 # director, methodologist, librarian, teacher, examiner
+  agents/                 # director, methodologist, librarian, teacher, textbook-writer, examiner
   commands/               # lesson, status, submit, exam, defend, switch
-templates/                # шаблоны брифа, политики, состояния, заданий, протоколов
+templates/                # шаблоны школы + templates/textbook/ — движок HTML-учебника
 topics/
   registry.md             # реестр тем и активная тема
   <slug>/                 # одна тема обучения
@@ -101,6 +101,7 @@ topics/
     learning/
       state/              # progress.md, diary.md, teacher-notes.md, review-queue.md
       lessons/            # конспекты занятий
+      textbook/           # HTML-учебник темы (открывается в браузере: index.html)
       submissions/        # ваши ответы и артефакты по заданиям
       assessments/        # протоколы проверок с доказательствами
     practice/             # учебный проект (пишете вы)

@@ -1,0 +1,1127 @@
+/* ==========================================================================
+   Тема «Необрутализм» (html:is([data-style="brutalist"], [data-style="soft-brutalist"]))
+   ========================================================================== */
+
+/* ==========================================================================
+   Тема «Необрутализм»: палитры для всех 10 схем
+   ========================================================================== */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="paper"] {
+  --paper: #f0ede2; --surface: #fffdf4; --surface-muted: #e8e4d6;
+  --ink: #111111; --ink-soft: #2b2a24; --muted: #4d4a40;
+  --border: #111111; --border-strong: #111111;
+  --accent: #e2b13c; --accent-strong: #111111; --accent-soft: #f6e5b4; --accent-border: #111111;
+  --warm: #7c3f14; --warm-soft: #f4d7bc; --warm-border: #111111;
+  --danger: #7f281b; --danger-soft: #f3c7bd; --danger-border: #111111;
+  --code-bg: #111111; --code-ink: #f7f3e5; --code-muted: #b8b09a;
+  --grid: rgba(17, 17, 17, 0.055);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="sea"] {
+  --paper: #e2edf0; --surface: #f8fcfd; --surface-muted: #d4e4e8;
+  --ink: #111111; --ink-soft: #2b2a24; --muted: #4d4a40;
+  --border: #111111; --border-strong: #111111;
+  --accent: #6fb3c4; --accent-strong: #111111; --accent-soft: #cbe6ee; --accent-border: #111111;
+  --warm: #7c3f14; --warm-soft: #f2dec0; --warm-border: #111111;
+  --danger: #7f281b; --danger-soft: #f3c7bd; --danger-border: #111111;
+  --code-bg: #111111; --code-ink: #f7f3e5; --code-muted: #b8b09a;
+  --grid: rgba(17, 17, 17, 0.055);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="plum"] {
+  --paper: #efe6f1; --surface: #fdf9fe; --surface-muted: #e4d7e6;
+  --ink: #111111; --ink-soft: #2b2a24; --muted: #4d4a40;
+  --border: #111111; --border-strong: #111111;
+  --accent: #b486b0; --accent-strong: #111111; --accent-soft: #e8d0e5; --accent-border: #111111;
+  --warm: #7c3f14; --warm-soft: #f2dec0; --warm-border: #111111;
+  --danger: #7f281b; --danger-soft: #f3c7bd; --danger-border: #111111;
+  --code-bg: #111111; --code-ink: #f7f3e5; --code-muted: #b8b09a;
+  --grid: rgba(17, 17, 17, 0.055);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="terracotta"] {
+  --paper: #f4e6db; --surface: #fffaf5; --surface-muted: #ecd9c9;
+  --ink: #111111; --ink-soft: #2b2a24; --muted: #4d4a40;
+  --border: #111111; --border-strong: #111111;
+  --accent: #e08e6d; --accent-strong: #111111; --accent-soft: #f4cab5; --accent-border: #111111;
+  --warm: #7c3f14; --warm-soft: #f6dfc4; --warm-border: #111111;
+  --danger: #7f281b; --danger-soft: #f3c7bd; --danger-border: #111111;
+  --code-bg: #111111; --code-ink: #f7f3e5; --code-muted: #b8b09a;
+  --grid: rgba(17, 17, 17, 0.055);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="slate"] {
+  --paper: #e8ebe9; --surface: #fafcfb; --surface-muted: #dce2df;
+  --ink: #111111; --ink-soft: #2b2a24; --muted: #4d4a40;
+  --border: #111111; --border-strong: #111111;
+  --accent: #9ab7c4; --accent-strong: #111111; --accent-soft: #cfe1e8; --accent-border: #111111;
+  --warm: #7c3f14; --warm-soft: #f2dec0; --warm-border: #111111;
+  --danger: #7f281b; --danger-soft: #f3c7bd; --danger-border: #111111;
+  --code-bg: #111111; --code-ink: #f7f3e5; --code-muted: #b8b09a;
+  --grid: rgba(17, 17, 17, 0.055);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="paper"] {
+    --paper: #121212; --surface: #1b1b1a; --surface-muted: #242421;
+    --ink: #f5f2e8; --ink-soft: #d5d1c3; --muted: #a39e8f;
+    --border: #f5f2e8; --border-strong: #f5f2e8;
+    --accent: #e2b13c; --accent-strong: #f5f2e8; --accent-soft: #3c3320; --accent-border: #f5f2e8;
+    --warm: #f0b07c; --warm-soft: #3a2a1c; --warm-border: #f5f2e8;
+    --danger: #f09a88; --danger-soft: #3b221d; --danger-border: #f5f2e8;
+    --code-bg: #0c0c0c; --code-ink: #f5f2e8; --code-muted: #a8a291;
+    --grid: rgba(245, 242, 232, 0.05);
+  }
+
+  html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="sea"] {
+    --paper: #0f1719; --surface: #172125; --surface-muted: #202d31;
+    --ink: #eef4f5; --ink-soft: #cad8db; --muted: #99aeb3;
+    --border: #eef4f5; --border-strong: #eef4f5;
+    --accent: #79bdd0; --accent-strong: #eef4f5; --accent-soft: #1d343b; --accent-border: #eef4f5;
+    --warm: #f0b07c; --warm-soft: #2e2619; --warm-border: #eef4f5;
+    --danger: #f09a88; --danger-soft: #33201c; --danger-border: #eef4f5;
+    --code-bg: #0c1315; --code-ink: #eef4f5; --code-muted: #9db0b4;
+    --grid: rgba(238, 244, 245, 0.05);
+  }
+
+  html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="plum"] {
+    --paper: #171217; --surface: #211b21; --surface-muted: #2b232c;
+    --ink: #f3edf2; --ink-soft: #d3c7d2; --muted: #a79ba9;
+    --border: #f3edf2; --border-strong: #f3edf2;
+    --accent: #c79bc3; --accent-strong: #f3edf2; --accent-soft: #372839; --accent-border: #f3edf2;
+    --warm: #f0b07c; --warm-soft: #2e2619; --warm-border: #f3edf2;
+    --danger: #f09a88; --danger-soft: #33201c; --danger-border: #f3edf2;
+    --code-bg: #110d11; --code-ink: #f3edf2; --code-muted: #b3a7b4;
+    --grid: rgba(243, 237, 242, 0.05);
+  }
+
+  html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="terracotta"] {
+    --paper: #191310; --surface: #231c18; --surface-muted: #2e241e;
+    --ink: #f5eee7; --ink-soft: #d6c8bc; --muted: #ad9c8e;
+    --border: #f5eee7; --border-strong: #f5eee7;
+    --accent: #e09a79; --accent-strong: #f5eee7; --accent-soft: #3c271e; --accent-border: #f5eee7;
+    --warm: #f0b07c; --warm-soft: #332819; --warm-border: #f5eee7;
+    --danger: #f09a88; --danger-soft: #35201c; --danger-border: #f5eee7;
+    --code-bg: #120e0c; --code-ink: #f5eee7; --code-muted: #b5a79c;
+    --grid: rgba(245, 238, 231, 0.05);
+  }
+
+  html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="slate"] {
+    --paper: #111514; --surface: #1b201e; --surface-muted: #242b29;
+    --ink: #edf2ef; --ink-soft: #c9d4cf; --muted: #9baaa4;
+    --border: #edf2ef; --border-strong: #edf2ef;
+    --accent: #9ab7c4; --accent-strong: #edf2ef; --accent-soft: #22343b; --accent-border: #edf2ef;
+    --warm: #f0b07c; --warm-soft: #2e2619; --warm-border: #edf2ef;
+    --danger: #f09a88; --danger-soft: #33201c; --danger-border: #edf2ef;
+    --code-bg: #0d1110; --code-ink: #edf2ef; --code-muted: #9caaa8;
+    --grid: rgba(237, 242, 239, 0.05);
+  }
+}
+
+/* Omarchy-схемы в теме «Необрутализм»: те же палитры, но жёсткие контуры */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="everforest"] {
+  --border: #d3c6aa; --border-strong: #d3c6aa;
+  --accent-border: #d3c6aa; --warm-border: #d3c6aa; --danger-border: #d3c6aa;
+  --grid: rgba(211, 198, 170, 0.05);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="miasma"] {
+  --border: #c2c2b0; --border-strong: #c2c2b0;
+  --accent-border: #c2c2b0; --warm-border: #c2c2b0; --danger-border: #c2c2b0;
+  --grid: rgba(194, 194, 176, 0.05);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="nord"] {
+  --border: #eceff4; --border-strong: #eceff4;
+  --accent-border: #eceff4; --warm-border: #eceff4; --danger-border: #eceff4;
+  --grid: rgba(236, 239, 244, 0.05);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="gruvbox"] {
+  --border: #d4be98; --border-strong: #d4be98;
+  --accent-border: #d4be98; --warm-border: #d4be98; --danger-border: #d4be98;
+  --grid: rgba(212, 190, 152, 0.05);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"])[data-theme="kanagawa"] {
+  --border: #dcd7ba; --border-strong: #dcd7ba;
+  --accent-border: #dcd7ba; --warm-border: #dcd7ba; --danger-border: #dcd7ba;
+  --grid: rgba(220, 215, 186, 0.05);
+}
+
+html[data-style="brutalist"] * {
+  border-radius: 0 !important;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) ::selection {
+background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) body {
+background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter p a, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter li a, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .next-steps a, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .sources a, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .how-to a, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .book-footer a {
+color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  font-weight: 600;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter p a:hover, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter li a:hover, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .next-steps a:hover, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .sources a:hover, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .how-to a:hover, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .book-footer a:hover {
+background: var(--accent-soft);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .reading-progress {
+height: 5px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .reading-progress span {
+background: var(--accent);
+  border-right: 2px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .skip-link {
+border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .sidebar {
+background: var(--surface);
+  border-right: 3px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .brand {
+margin-bottom: 18px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .brand-mark {
+border: 2px solid var(--ink);
+  background: var(--accent);
+  color: #111;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .brand-title {
+font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .brand-sub {
+font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-picker {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--ink);
+  margin-bottom: 18px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-picker-label {
+font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-name {
+font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch {
+border: 2px solid var(--ink);
+  box-shadow: none;
+  background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-accent) 50%);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch:hover {
+transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch[aria-pressed="true"] {
+box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-2px, -2px);
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch[data-theme-id="paper"] {
+--sw-bg: #f0ede2; --sw-accent: #e2b13c;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch[data-theme-id="sea"] {
+--sw-bg: #e2edf0; --sw-accent: #6fb3c4;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch[data-theme-id="plum"] {
+--sw-bg: #efe6f1; --sw-accent: #b486b0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch[data-theme-id="terracotta"] {
+--sw-bg: #f4e6db; --sw-accent: #e08e6d;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch[data-theme-id="slate"] {
+--sw-bg: #e8ebe9; --sw-accent: #9ab7c4;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-label {
+font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-icon {
+color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-input {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 500;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-input:focus {
+outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-kbd {
+border: 2px solid var(--ink);
+  background: var(--accent);
+  color: #111;
+  font-weight: 700;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-panel {
+border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-result {
+border: 2px solid transparent;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-result:hover, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-result.is-selected {
+background: var(--accent-soft);
+  border-color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-result-meta {
+color: var(--ink);
+  font-weight: 700;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-result mark, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search mark {
+background: var(--accent);
+  color: #111;
+  font-weight: 750;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .nav-module {
+margin-bottom: 22px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .nav-module-label {
+font-family: var(--font-mono);
+  color: var(--ink);
+  padding: 0 2px 5px;
+  margin: 0 6px 8px;
+  border-bottom: 2px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .nav-link {
+border: 2px solid transparent;
+  font-weight: 550;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .nav-link:hover {
+background: var(--accent-soft);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .nav-link.is-active {
+background: var(--accent);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: #111;
+  font-weight: 750;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .nav-link.is-active .nav-id {
+color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .nav-link.is-planned {
+border: 2px dashed var(--border);
+  color: var(--muted);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .nav-link.is-planned:hover {
+background: transparent;
+  border-style: dashed;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .sidebar-foot {
+border-top: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .mobile-bar {
+background: var(--paper);
+  border-bottom: 3px solid var(--ink);
+  backdrop-filter: none;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .menu-button {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 750;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .mobile-bar-title {
+font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-header {
+border-bottom: 3px solid var(--ink);
+  padding-bottom: 24px;
+  margin-bottom: 30px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .eyebrow {
+display: inline-block;
+  padding: 4px 9px;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: #111;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  margin-bottom: 18px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) h1 {
+font-weight: 820;
+  letter-spacing: -0.03em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .lede {
+color: var(--ink-soft);
+  font-weight: 480;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .meta-pill {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) h2 {
+margin-top: 52px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) h3 {
+font-weight: 780;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook h2, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .next-steps h2, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .sources h2, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .how-to h2 {
+border-bottom: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) code {
+border: 1.5px solid var(--ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 550;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 20px 22px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout-label {
+display: inline-block;
+  width: fit-content;
+  padding: 3px 8px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  margin-bottom: 12px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--definition {
+border: 2px solid var(--ink);
+  border-left: 9px solid var(--ink);
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--definition .callout-label {
+background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--why {
+background: var(--warm-soft);
+  border-color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--why .callout-label {
+color: var(--paper);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--note {
+background: var(--surface-muted);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--warning {
+background: var(--danger-soft);
+  border-color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--warning .callout-label {
+color: var(--paper);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--project {
+background: var(--accent-soft);
+  border-color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--project .callout-label {
+color: var(--paper);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .term {
+font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .term-en {
+border: 2px solid var(--ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram figcaption {
+border-top: 2px dashed var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .space-col {
+border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .space-title {
+display: inline-block;
+  padding: 2px 6px;
+  border: 1.5px solid var(--ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .space-sub {
+font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .space-box {
+border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .space-box.is-core {
+background: var(--accent);
+  border-color: var(--ink);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .space-box.is-core span {
+color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .space-arrow {
+color: var(--ink);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .table-wrap {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) th {
+background: var(--accent);
+  color: #111;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) td {
+border-bottom: 1.5px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) tr:last-child td {
+border-bottom: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .table-caption {
+font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .code-block {
+border: 2px solid var(--ink);
+  background: var(--code-bg);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .code-title {
+border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .code-block code {
+border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 400;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook {
+border: 3px solid var(--ink);
+  background: var(--accent-soft);
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 26px 28px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook h2, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook > p {
+padding-left: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook h2 {
+font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook > p {
+color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook-list {
+padding-left: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook-list strong {
+font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook-list li::before {
+border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook-list .prompt {
+color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .self-check-list {
+gap: 12px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) details.self-check {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) details.self-check summary::before {
+border: 2px solid var(--ink);
+  background: var(--accent);
+  color: #111;
+  font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) details.self-check .answer {
+margin: 0 18px 16px 52px;
+  padding: 12px 0 0;
+  border-top: 2px dashed var(--ink);
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .next-steps {
+border: 2px solid var(--ink);
+  background: var(--accent-soft);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .next-steps h2 {
+font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .sources {
+border-top: 3px solid var(--ink);
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .sources h2 {
+font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav a, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav span {
+border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav a {
+box-shadow: 4px 4px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav a:hover {
+background: var(--accent-soft);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav .is-disabled {
+background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav .nav-dir {
+font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .book-hero {
+border: 3px solid var(--ink);
+  background: var(--surface);
+  padding: 34px 32px;
+  box-shadow: 10px 10px 0 var(--ink);
+  margin-bottom: 40px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .book-stats {
+border-top: 2px dashed var(--ink);
+  padding-top: 20px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .stat strong {
+font-size: 1.9rem;
+  font-weight: 820;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .stat span {
+font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .book-section-head {
+border-bottom: 2px solid var(--ink);
+  padding-bottom: 8px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .book-section-head h2 {
+border-bottom: 0;
+  padding-bottom: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .book-section-head span {
+font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-card {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-card:hover {
+border-color: var(--ink);
+  background: var(--surface);
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-card.is-planned {
+box-shadow: 3px 3px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-num {
+border: 2px solid var(--ink);
+  background: var(--accent);
+  color: #111;
+  font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-card-meta {
+font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-arrow {
+color: var(--ink);
+  font-weight: 800;
+  font-size: 22px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .how-to {
+border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .book-footer {
+border-top: 3px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+@media print {
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) body {
+background-image: none;
+}
+}
+
+/* --- Переключатель темы и схемы в необрутализме ------------------------- */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .picker-group + .picker-group {
+  border-top: 2px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .style-name {
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .style-options {
+  gap: 8px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .style-option {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 7px 6px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .style-option:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .style-option[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--ink);
+  color: #111;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+
+/* --- «Мягкий необрутализм»: те же формы, но со скруглёнными краями ------- */
+
+html[data-style="soft-brutalist"] .brand-mark { border-radius: 12px; }
+html[data-style="soft-brutalist"] .theme-picker { border-radius: 16px; }
+html[data-style="soft-brutalist"] .style-option { border-radius: 10px; }
+html[data-style="soft-brutalist"] .theme-swatch { border-radius: 9px; }
+html[data-style="soft-brutalist"] .search-input { border-radius: 12px; }
+html[data-style="soft-brutalist"] .search-kbd { border-radius: 6px; }
+html[data-style="soft-brutalist"] .search-panel { border-radius: 18px; }
+html[data-style="soft-brutalist"] .search-result { border-radius: 12px; }
+html[data-style="soft-brutalist"] .nav-link { border-radius: 12px; }
+html[data-style="soft-brutalist"] .menu-button { border-radius: 12px; }
+html[data-style="soft-brutalist"] .eyebrow { border-radius: 8px; }
+html[data-style="soft-brutalist"] .meta-pill { border-radius: 999px; }
+html[data-style="soft-brutalist"] .callout { border-radius: 18px; }
+html[data-style="soft-brutalist"] .callout-label { border-radius: 6px; }
+html[data-style="soft-brutalist"] .term-en { border-radius: 7px; }
+html[data-style="soft-brutalist"] .diagram { border-radius: 18px; }
+html[data-style="soft-brutalist"] .space-col { border-radius: 14px; }
+html[data-style="soft-brutalist"] .space-title { border-radius: 6px; }
+html[data-style="soft-brutalist"] .space-box { border-radius: 12px; }
+html[data-style="soft-brutalist"] .table-wrap { border-radius: 18px; }
+html[data-style="soft-brutalist"] .code-block { border-radius: 18px; }
+html[data-style="soft-brutalist"] .notebook { border-radius: 20px; }
+html[data-style="soft-brutalist"] .notebook-list li::before { border-radius: 5px; }
+html[data-style="soft-brutalist"] details.self-check { border-radius: 16px; }
+html[data-style="soft-brutalist"] details.self-check summary::before { border-radius: 7px; }
+html[data-style="soft-brutalist"] .next-steps { border-radius: 18px; }
+html[data-style="soft-brutalist"] .chapter-nav a,
+html[data-style="soft-brutalist"] .chapter-nav span { border-radius: 16px; }
+html[data-style="soft-brutalist"] .book-hero { border-radius: 22px; }
+html[data-style="soft-brutalist"] .chapter-card { border-radius: 18px; }
+html[data-style="soft-brutalist"] .chapter-num { border-radius: 12px; }
+html[data-style="soft-brutalist"] .how-to { border-radius: 18px; }
+html[data-style="soft-brutalist"] code { border-radius: 6px; }
+
+
+/* --- Плавающая панель оформления в необрутализме/мягком необрутализме --- */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-toggle {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 13px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-toggle:hover {
+  background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-panel {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-panel-title {
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-close {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-close:hover {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+html[data-style="soft-brutalist"] .prefs-toggle {
+  border-radius: 999px;
+}
+
+html[data-style="soft-brutalist"] .prefs-panel {
+  border-radius: 18px;
+}
+
+html[data-style="soft-brutalist"] .prefs-close {
+  border-radius: 8px;
+}
+
+/* --- Рисунки и интерактивные схемы в необрутализме ---------------------- */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .figure {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .figure img {
+  border-radius: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .figure figcaption {
+  border-top: 2px dashed var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram-inner.is-zoomable:focus-visible {
+  outline: 2px solid var(--ink);
+  border-radius: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram-toolbar {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--ink);
+  gap: 3px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram-toolbar button {
+  border: 1.5px solid transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram-toolbar button:hover {
+  background: var(--accent);
+  border-color: var(--ink);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram-toolbar button:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram-zoom-value {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+html[data-style="soft-brutalist"] .figure img {
+  border-radius: 12px;
+}
+
+html[data-style="soft-brutalist"] .diagram-toolbar {
+  border-radius: 12px;
+}
+
+html[data-style="soft-brutalist"] .diagram-toolbar button {
+  border-radius: 8px;
+}
+
+/* --- Ссылки на термины и глоссарий в необрутализме ---------------------- */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter p a.term-link {
+  text-decoration-style: dotted;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--definition:target {
+  box-shadow: 0 0 0 4px var(--accent);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-summary {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-index a {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-index a:hover {
+  background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-letter {
+  border-bottom: 3px solid var(--ink);
+  font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-entry {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-entry:target {
+  box-shadow: 4px 4px 0 var(--ink), 0 0 0 3px var(--accent);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-term {
+  font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-term-en {
+  border: 2px solid var(--ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-def {
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-source {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .glossary-source a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}

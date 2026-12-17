@@ -1,0 +1,70 @@
+/* Базовые переменные (по умолчанию - синяя светлая тема) */
+:root {
+    /* Брендовые цвета по умолчанию (синяя тема) */
+    --primary-50: #eff6ff;
+    --primary-100: #dbeafe;
+    --primary-200: #bfdbfe;
+    --primary-300: #93c5fd;
+    --primary-400: #60a5fa;
+    --primary-500: #3b82f6;
+    --primary-600: #2563eb;
+    --primary-700: #1d4ed8;
+    --primary-800: #1e40af;
+    --primary-900: #1e3a8a;
+    --primary-950: #172554;
+
+    /* Вторичные цвета по умолчанию (surface-gray) */
+    --surface-0: #ffffff;
+    --surface-50: #f9fafb;
+    --surface-100: #f3f4f6;
+    --surface-200: #e5e7eb;
+    --surface-300: #d1d5db;
+    --surface-400: #9ca3af;
+    --surface-500: #6b7280;
+    --surface-600: #4b5563;
+    --surface-700: #374151;
+    --surface-800: #1f2937;
+    --surface-900: #111827;
+    --surface-950: #030712;
+
+    /* Цвета режима по умолчанию (светлый) */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --bg-tertiary: #ffffff;
+
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-tertiary: #9ca3af;
+    --text-inverse: #ffffff;
+
+    --border-primary: #e5e7eb;
+    --border-secondary: #d1d5db;
+
+    --shadow-color: rgba(0, 0, 0, 0.1);
+
+    /* Цвета акцентов по умолчанию */
+    --accent-success: #22c55e;
+    --accent-warning: #f59e0b;
+    --accent-error: #ef4444;
+    --accent-info: #0ea5e9;
+    --accent-help: #a855f7;
+    
+    --spacing: 0.25rem;
+    --ui-radius: 0.25rem;
+}
+
+/* Глобальные стили с переменными */
+body {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition:
+        background-color 0.2s ease-in-out,
+        color 0.2s ease-in-out;
+}
+
+/* Плавная анимация при смене тем */
+* {
+    transition-property: background-color, color, border-color;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-in-out;
+}

@@ -1,0 +1,55 @@
+[env]
+DEV_PORT = "3001"
+PROD_PORT = "4001"
+HOST = "0.0.0.0"
+
+# Сертификаты лежат в корне монорепа (.ssl) — генератор create-ts создаёт их
+# автоматически при настройке https. Путь указан относительно этой папки (packages/back)
+SSL_PATH = '../../.ssl'
+SSL_CERT = "{{env.SSL_PATH}}/cert.pem"
+SSL_KEY = "{{env.SSL_PATH}}/key.pem"
+
+# PocketBase: URL и superuser-доступы. Реальные значения — в .env (не в git).
+POCKETBASE_URL = "http://127.0.0.1:8090"
+POCKETBASE_SUPERUSER_EMAIL = "admin@example.com"
+POCKETBASE_SUPERUSER_PASSWORD = "change-me"
+
+[tools]
+node = "latest"
+pnpm = "latest"
+"npm:npm-check-updates" = "latest"
+
+[tasks.dev]
+description = "Запуск сервера разработки"
+run = "pnpm dev"
+env = { PORT = "{{env.DEV_PORT}}", HOST = "{{env.HOST}}" }
+
+[tasks.build]
+description = "Запуск сборки"
+run = "pnpm build"
+
+[tasks.preview]
+depends = ["build"]
+description = "Запуск итогового предпросмотра"
+run = "node dist/main.js"
+env = { PORT = "{{env.PROD_PORT}}", HOST = "{{env.HOST}}" }
+
+[tasks.spellcheck]
+description = "Проверка орфографии"
+run = "pnpm spellcheck"
+
+[tasks."spellcheck:fix"]
+description = "Проверка орфографии с предложениями"
+run = "pnpm spellcheck:fix"
+
+# Задачи миграций — заготовка. После подключения ORM/PocketBase-миграций
+# добавьте соответствующие скрипты в package.json и раскомментируйте задачи.
+#
+# [tasks.migrate]
+# description = "Применение миграций БД"
+# run = "pnpm migration:run"
+#
+# [tasks.seed]
+# description = "Наполнение БД тестовыми данными"
+# depends = ["migrate"]
+# run = "pnpm seed:run"

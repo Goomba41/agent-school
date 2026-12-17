@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // CJS-дистрибутив: бэкенд (CJS) подключает ядро в prod через require().
+    // В dev ядро потребляется из исходников (hh:source) — формат задаёт
+    // tsconfig потребителя
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "rootDir": "./src"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["scripts/**/*", "**/*.test.ts", "**/*.spec.ts"]
+}

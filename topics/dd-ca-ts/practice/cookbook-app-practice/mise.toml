@@ -1,0 +1,54 @@
+# Корневой конфиг mise. Инструменты объявлены здесь — вложенные конфиги
+# (packages/back, packages/front, packages/domain) наследуют их при запуске из своих папок.
+# Переменные окружения и задачи конкретных частей проекта —
+# в mise.toml соответствующей папки.
+
+[tools]
+node = "latest"
+"npm:npm-check-updates" = "latest"
+pnpm = "latest"
+"github:git-town/git-town" = "latest"
+
+[tasks.dev]
+description = "Run the whole project (frontend + backend)"
+depends = ["dev-fe", "dev-be"]
+
+[tasks.dev-fe]
+description = "Run frontend only"
+run = "cd packages/front && mise run dev"
+
+[tasks.dev-be]
+description = "Run backend only"
+run = "cd packages/back && mise run dev"
+
+[tasks.barrels]
+description = "Regenerate core barrel exports"
+run = "cd packages/domain && mise run barrels"
+
+[tasks.build]
+description = "Build the whole project"
+run = "pnpm build"
+
+[tasks.build-fe]
+description = "Build frontend"
+run = "cd packages/front && mise run build"
+
+[tasks.build-be]
+description = "Build backend"
+run = "cd packages/back && mise run build"
+
+[tasks.lint]
+description = "Lint the whole project"
+run = "pnpm lint"
+
+[tasks.test]
+description = "Run tests of the whole project"
+run = "pnpm test"
+
+[tasks.spellcheck]
+description = "Spellcheck the whole project"
+run = "pnpm spellcheck"
+
+[tasks."spellcheck:fix"]
+description = "Spellcheck with suggestions"
+run = "pnpm spellcheck:fix"

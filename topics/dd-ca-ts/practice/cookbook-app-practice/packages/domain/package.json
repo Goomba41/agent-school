@@ -1,0 +1,61 @@
+{
+  "name": "@cookbook-app-practice/domain",
+  "version": "0.0.2",
+  "description": "Core domain logic for cookbook-app-practice",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "hh:source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "generate:barrels": "node scripts/generate-barrels.mjs",
+    "generate:barrels:check": "node scripts/generate-barrels.mjs --check",
+    "generate:barrels:quiet": "node scripts/generate-barrels.mjs --quiet",
+    "prebuild": "pnpm run generate:barrels:quiet",
+    "check:types": "tsc --noEmit",
+    "check:barrels": "pnpm run generate:barrels:check",
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint src/**/*.ts",
+    "test": "vitest run --passWithNoTests",
+    "prepare": "husky",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "test:coverage": "vitest run --coverage --passWithNoTests",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "spellcheck": "cspell \"**/*.{ts,tsx,vue,md,json,yaml,yml,toml}\"",
+    "spellcheck:fix": "cspell \"**/*.{ts,tsx,vue,md,json,yaml,yml,toml}\" --show-suggestions --unique"
+  },
+  "dependencies": {
+    "bcp-47": "^2.1.1",
+    "valibot": "^1.5.0"
+  },
+  "devDependencies": {
+    "@cspell/dict-css": "^3.0.0",
+    "@cspell/dict-html": "^3.0.0",
+    "@cspell/dict-node": "^3.0.0",
+    "@cspell/dict-npm": "^3.0.0",
+    "@cspell/dict-ru_ru": "^2.3.0",
+    "@cspell/dict-russian": "^1.1.27",
+    "@cspell/dict-software-terms": "^4.0.0",
+    "@cspell/dict-typescript": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.4",
+    "@vitest/coverage-v8": "^5.0.3",
+    "cspell": "^8.15.0",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.1",
+    "vitest": "^5.0.3"
+  },
+  "private": true,
+  "license": "UNLICENSED"
+}

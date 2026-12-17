@@ -1,0 +1,126 @@
+{
+  "version": "0.2",
+  "language": "en,ru",
+  "words": [
+    "ABCDEFGHJKMNPQRSTUVWXYZ",
+    "Nuxt",
+    "Valibot",
+    "esbuild",
+    "nodenext",
+    "tsdown",
+    "valibot",
+    "Инкапсулирует",
+    "Креденшелы",
+    "Хелпер",
+    "Юнит",
+    "бойлерплейт",
+    "бэкенд",
+    "дистрибутив",
+    "задаёт",
+    "исходников",
+    "коэрцирует",
+    "локали",
+    "моки",
+    "подключает",
+    "потребителя",
+    "потребляется",
+    "субтег",
+    "субтега",
+    "субтегом",
+    "формат",
+    "хелпера",
+    "через",
+    "ядро"
+  ],
+  "ignorePaths": [
+    "cspell.json",
+    "node_modules/**",
+    "dist/**",
+    "build/**",
+    ".git/**",
+    ".output/**",
+    ".nuxt/**",
+    "coverage/**",
+    "*.log",
+    "*.lock",
+    "pnpm-lock.yaml",
+    "*.tsbuildinfo",
+    "*.d.ts",
+    "*.min.js",
+    "*.min.css",
+    "*.woff",
+    "*.woff2",
+    "*.ttf",
+    "*.eot",
+    "*.svg",
+    "*.png",
+    "*.jpg",
+    "*.jpeg",
+    "*.gif",
+    "*.webp",
+    "*.ico",
+    "*.pdf",
+    "*.zip",
+    "*.tar",
+    "*.gz",
+    "*.bz2",
+    "*.xz",
+    "*.7z",
+    "*.rar"
+  ],
+  "allowCompoundWords": true,
+  "ignoreRegExpList": [
+    "/\\b[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}\\b/g",
+    "/\\b[A-Fa-f0-9]{32,}\\b/g",
+    "/\\b\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?\\b/g",
+    "/\\bhttps?:\\/\\/[^\\s]+\\b/g",
+    "/\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b/g",
+    "/\\b(?:0x)?[A-Fa-f0-9]+\\b/g",
+    "/\\b\\d+\\.\\d+\\.\\d+(?:-[A-Za-z0-9.]+)?(?:\\+[A-Za-z0-9.]+)?\\b/g",
+    "/```[\\s\\S]*?```/g",
+    "/`[^`]+`/g"
+  ],
+  "import": [
+    "@cspell/dict-typescript",
+    "@cspell/dict-node",
+    "@cspell/dict-css",
+    "@cspell/dict-html",
+    "@cspell/dict-npm",
+    "@cspell/dict-software-terms",
+    "@cspell/dict-russian",
+    "@cspell/dict-ru_ru"
+  ],
+  "overrides": [
+    {
+      "filename": "*.md",
+      "language": "ru,en",
+      "allowCompoundWords": true
+    },
+    {
+      "filename": "*.json",
+      "language": "en",
+      "allowCompoundWords": false
+    },
+    {
+      "filename": "package.json",
+      "language": "en",
+      "allowCompoundWords": false
+    },
+    {
+      "filename": "*.vue",
+      "language": "en,ru",
+      "allowCompoundWords": true
+    },
+    {
+      "filename": "*.ts",
+      "language": "en,ru",
+      "allowCompoundWords": true
+    },
+    {
+      "filename": "*.tsx",
+      "language": "en,ru",
+      "allowCompoundWords": true
+    }
+  ],
+  "enabled": true
+}

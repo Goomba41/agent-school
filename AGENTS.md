@@ -38,6 +38,7 @@ opencode.json
 .opencode/agents/*.md
 .opencode/commands/*.md
 templates/*.md
+templates/textbook/       # общий движок HTML-учебника: стили, JS, шрифты, скрипты, шаблоны страниц
 topics/registry.md
 topics/<slug>/
   TOPIC.md
@@ -56,6 +57,7 @@ topics/<slug>/
     state/teacher-notes.md
     state/review-queue.md
     lessons/
+    textbook/             # HTML-учебник темы (главы и общие ассеты), пишет textbook-writer
     submissions/
     assessments/
   practice/               # артефакты учебного проекта (пишет ученик)
@@ -73,6 +75,10 @@ topics/<slug>/
 - Новую тему создаёт `director`: пишет `TOPIC.md`, добавляет строку в реестр,
   затем вызывает `methodologist`. Только после появления curriculum тема готова
   к занятиям.
+- Тема обучения и предметная область практического проекта могут быть никак не
+  связаны. Название учебника, уроков и главы определяются темой обучения
+  (`TOPIC.md`, `curriculum/`), а не доменом практического проекта: проект — это
+  полигон и источник примеров, а не тема курса.
 
 ## Роли и матрица записи (single-writer)
 
@@ -81,8 +87,9 @@ topics/<slug>/
 | `director` | `topics/registry.md`, `topics/*/TOPIC.md` | не пишет curriculum, learning, practice; не читает `sealed/**` |
 | `methodologist` | `topics/*/curriculum/**`, `topics/*/sources/**`, `topics/*/sealed/**` | не пишет `TOPIC.md`, `learning/**`, `practice/**`, `registry.md` |
 | `librarian` | только `topics/*/sources/candidates.md` | не пишет `catalog.md`, curriculum, sealed; не читает `sealed/**` |
-| `teacher` | `topics/*/learning/state/progress.md`, `teacher-notes.md`, `review-queue.md`, `topics/*/learning/lessons/**` | не пишет `diary.md`, `assessments/**`, `curriculum/**`, `sources/**`, `TOPIC.md`, `registry.md`, работы ученика; не читает `sealed/**` |
-| `examiner` | `topics/*/learning/state/diary.md`, `topics/*/learning/assessments/**` | не пишет работы ученика, `practice/**`, curriculum, `progress.md`, `teacher-notes.md`, `review-queue.md`, `lessons/**`; **не читает** `teacher-notes.md`, `progress.md`, `review-queue.md`, `lessons/**`, `TOPIC.md` |
+| `teacher` | `topics/*/learning/state/progress.md`, `teacher-notes.md`, `review-queue.md`, `topics/*/learning/lessons/**`; текст учебника передаёт `textbook-writer` через субагента | не пишет `diary.md`, `assessments/**`, `curriculum/**`, `sources/**`, `TOPIC.md`, `registry.md`, работы ученика, `learning/textbook/**`; не читает `sealed/**` |
+| `textbook-writer` | только `topics/*/learning/textbook/**` | не пишет `learning/lessons/**`, state, `curriculum/**`, `sources/**`, `practice/**`, `submissions/**`, `assessments/**`, `TOPIC.md`, `registry.md`; не читает `sealed/**` |
+| `examiner` | `topics/*/learning/state/diary.md`, `topics/*/learning/assessments/**` | не пишет работы ученика, `practice/**`, curriculum, `progress.md`, `teacher-notes.md`, `review-queue.md`, `lessons/**`, `textbook/**`; **не читает** `teacher-notes.md`, `progress.md`, `review-queue.md`, `lessons/**`, `textbook/**`, `TOPIC.md` |
 | ученик | `topics/*/learning/submissions/**`, `topics/*/practice/**` | `sealed/**` — по честному слову не читает |
 
 Права дополнительно ограничены в `permissions` файлов `.opencode/agents/*.md`;
@@ -188,6 +195,15 @@ topics/<slug>/
 - Источники: не выдумывать ссылки, ISBN, авторов, названия, факты. В
   `sources/catalog.md` попадают только проверенные через `webfetch` источники с
   датой и результатом проверки; пиратские копии не рекомендуются.
+- Иллюстрации в учебных материалах: схемы по умолчанию строятся сами
+  (HTML/CSS/inline SVG). Внешние изображения и графики — только при реальной
+  пользе для урока, с проверенной лицензией (CC0/CC BY/CC BY-SA, public domain
+  или явное разрешение автора), без хотлинков, с локальной копией, подписью,
+  альтернативным текстом и указанием автора, источника и лицензии. Данные для
+  графиков должны быть настоящими и со ссылкой на источник.
+- Понятия в учебнике связываются перекрёстными ссылками: новые определения
+  получают стабильные якоря, в тексте глав есть ссылки на ранее изученные темы и
+  термины, а общий глоссарий ведёт к главе, где термин введён.
 - Дедлайнов по умолчанию нет. Пропуски не штрафуются; `teacher` фиксирует темп и
   план следующей сессии (обычно 2–4 часа, если бриф не говорит иное). Протокол
   закрытия сессии выполняется в конце каждого занятия, даже короткого: иначе

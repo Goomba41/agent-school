@@ -1,0 +1,154 @@
+{
+  "password": {
+    "errors": {
+      "PASSWORD_INSECURE": "Password does not meet system security requirements",
+      "PASSWORD_REQUIRED": "Password is required",
+      "PASSWORD_TOO_SHORT": "Password must be at least { minLength } character | Password must be at least { minLength } characters long",
+      "PASSWORD_NO_LOWERCASE": "Add lowercase letters (a–z)",
+      "PASSWORD_NO_UPPERCASE": "Add uppercase letters (A–Z)",
+      "PASSWORD_NO_NUMBERS": "Add numbers (0–9)",
+      "PASSWORD_NO_SPECIAL_CHARS": "Add a special character",
+      "PASSWORD_EXPOSED": "This password was compromised in a data breach. Please choose another",
+      "PASSWORD_TOP_10": "This password is among the 10 most vulnerable. Create a more unique one",
+      "PASSWORD_TOP_100": "This password is among the 100 most vulnerable. Choose a stronger one",
+      "PASSWORD_COMMON": "Password is too common. Use a more unique combination",
+      "PASSWORD_SIMILAR": "Password resembles a commonly used one. Modify it for better security",
+      "PASSWORD_IN_DICTIONARY": "Password contains a dictionary word. Add numbers or symbols",
+      "PASSWORD_HUMAN_NAME": "Avoid using names or surnames in your password",
+      "PASSWORD_DATE": "Avoid using dates (birthdays, years) in your password",
+      "PASSWORD_REPEATS": "Avoid repeated characters (e.g., «aaa» or «111»)",
+      "PASSWORD_KEYBOARD_PATTERN": "Avoid keyboard sequences (e.g., «qwerty» or «1234»)",
+      "PASSWORD_EXCESSIVE": "Password is long enough — special characters are optional",
+      "validation_failed": "Password validation is failed — see console"
+    },
+    "levels": {
+      "very_weak": "Very weak",
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong",
+      "very_strong": "Very strong"
+    },
+    "warnings": {
+      "validationError": "[usePasswordStrength] password validation didn't pass:"
+    }
+  },
+  "popover": {
+    "domFallback": "[popover]: appendTo element missing from dom, falling back to body",
+    "serverSideCall": "[popover]: toggle method triggered on server-side, skipping action.",
+    "noTrigger": "[popover]: no trigger element provided",
+    "methodsDeclarative": "[popover]: { method }() called in declarative mode. use v-model:open instead.",
+    "triggererElementNull": "[popover] triggerer prop is set, but element is null. check if the target element is mounted.",
+    "imperativeNotice": "[popover] imperative mode notice:\n• \"triggerer\" prop is ignored in imperative mode.\n• fix: pass element to methods: ref.toggle(elementRef)\n• or: add \"open\" prop to switch to declarative mode.",
+    "declarativeError": "[popover] declarative mode error:\n• \"open\" prop is provided (v-model:open), but \"triggerer\" is missing.\n• fix: add :triggerer=\"elementRef\" for positioning.\n• or: remove \"open\" prop to use imperative mode with ref.toggle()."
+  },
+  "progressBar": {
+    "typeWarning": "[progressBar] value should be a number",
+    "outOfRangeWarning": "[progressBar] value exceeds the maximum limit",
+    "positiveNumberWarning": "[progressBar] max needs to be a positive number",
+    "zeroingWarning": "[progressBar] value is null in determinate mode, falling back to 0"
+  },
+  "system": {
+    "warnings": {
+      "composable_same_ref": "⚠️ Composable «{ name }»: Same model ref used in { count } instances.\nThis can cause state races. Use a separate ref for each field."
+    },
+    "loader": {
+      "states": {
+        "init": "🐾 stretching sleepy paws...",
+        "theme-loading": "💩 picking a cozy mud color...",
+        "theme-ready": "🪨 settling on a favorite rock...",
+        "cache-warmup": "🌿 chewing fresh river grass...",
+        "ready": "🍳 cookbook app ready to dive!"
+      }
+    },
+    "boot": {
+      "themeTimeout": "theme loading timed out, switching to default style",
+      "cacheError": "cache read failed, starting with a clean slate"
+    },
+    "crypto": {
+      "secureContext": "🔐 secure context: { value }",
+      "subtle": "🔐 crypto.subtle: { value }",
+      "protocol": "🌐 current protocol: { value }",
+      "hostname": "🏠 active hostname: { value }",
+      "pwnedDisabled": "⚠️ crypto.subtle unavailable — password safety check is disabled\n💡 quick fixes: 1) switch to https, 2) add sha-1 polyfill, or 3) skip the pwned check"
+    },
+    "network": {
+      "offline": "you're currently offline",
+      "online": "you're back online"
+    }
+  },
+  "forms": {
+    "login": {
+      "header": "Hey there, sign in",
+      "subheader": "good to see you! pop in your details to get going",
+      "username": "your email, phone or username",
+      "password": "your password",
+      "remember": {
+        "text": "keep me signed in",
+        "hint": "you will be signed in for 30 days"
+      },
+      "restore": "oops, forgot your password?",
+      "button": "sign in",
+      "question": "new here?",
+      "registration": "join us"
+    }
+  },
+  "theme-configurator": {
+    "brands": {
+      "label": "color picks",
+      "items": {
+        "amber": "amber",
+        "blue": "blue",
+        "cyan": "cyan",
+        "emerald": "emerald",
+        "fuchsia": "fuchsia",
+        "green": "green",
+        "indigo": "indigo",
+        "lime": "lime",
+        "orange": "orange",
+        "pink": "pink",
+        "purple": "purple",
+        "rose": "rose",
+        "sky": "sky",
+        "teal": "teal",
+        "violet": "violet",
+        "yellow": "yellow",
+        "coral": "coral",
+        "sage": "sage"
+      }
+    },
+    "surfaces": {
+      "label": "backgrounds",
+      "items": {
+        "gray": "gray",
+        "neutral": "neutral",
+        "ocean": "ocean",
+        "slate": "slate",
+        "soho": "soho",
+        "stone": "stone",
+        "viva": "viva",
+        "zinc": "zinc",
+        "mauve": "mauve"
+      }
+    },
+    "locales": "languages",
+    "roundings": {
+      "label": "corners",
+      "items": {
+        "0": "none",
+        "0-125": "subtle",
+        "0-25": "default",
+        "0-375": "smooth",
+        "0-5": "relaxed"
+      }
+    },
+    "modes": {
+      "label": "appearance",
+      "items": {
+        "dark": "dark",
+        "light": "light",
+        "system": "system",
+        "no-preference": "no-preference"
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Глоссарий терминов — {{BOOK_SHORT_TITLE}}</title>
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/book.css">
+  <link rel="stylesheet" href="assets/brutalist.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержанию</a>
+
+  <header class="mobile-bar">
+    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
+      <span aria-hidden="true">☰</span> Оглавление
+    </button>
+    <span class="mobile-bar-title">Глоссарий терминов</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Оглавление учебника">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">{{BRAND_MARK}}</span>
+        <span>
+          <span class="brand-title">{{BOOK_SHORT_TITLE}}</span>
+          <span class="brand-sub">{{BOOK_SUBTITLE}}</span>
+        </span>
+      </a>
+
+      <nav>
+{{NAV}}
+      </nav>
+
+      <p class="sidebar-foot">
+        Главы добавляются по мере прохождения уроков. Предыдущие главы сохраняются.
+      </p>
+    </aside>
+
+    <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
+
+    <main class="content" id="content">
+      <div class="book-page">
+        <header class="book-hero glossary-hero">
+          <p class="eyebrow">Справочник</p>
+          <h1>Глоссарий терминов</h1>
+          <p class="lede">
+            Короткие определения понятий из курса. Каждая ссылка ведёт к тому месту
+            главы, где термин введён и разобран в контексте.
+          </p>
+        </header>
+
+        <!-- GLOSSARY:START -->
+        <p class="glossary-summary">Терминов в глоссарии: 0</p>
+        <!-- GLOSSARY:END -->
+
+        <footer class="book-footer">
+          <p>Учебник темы <code>{{SLUG}}</code>. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/book.js"></script>
+</body>
+</html>
