@@ -417,6 +417,7 @@ const pageShell = ({ relPath, title, eyebrow, heading, lede, metaHtml = "", cont
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>${escapeHtml(title)} — Учебник</title>
   <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/book.css">
@@ -922,6 +923,14 @@ for (const file of currentHtmlFiles) {
   if (!match) continue;
   const sidebar = buildSidebar(relPath);
   let nextHtml = html.replace(match[0], sidebar);
+  if (!nextHtml.includes('rel="icon"')) {
+    const depth = relPath.split("/").length - 1;
+    const prefix = "../".repeat(depth);
+    nextHtml = nextHtml.replace(
+      /(<meta name="color-scheme" content="light dark">)/,
+      `$1\n  <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">`,
+    );
+  }
   if (!nextHtml.includes("assets/reading-state.js")) {
     const depth = relPath.split("/").length - 1;
     const prefix = "../".repeat(depth);
