@@ -3584,18 +3584,18 @@ body.nav-open .reading-tools {
 /* --- Семантические выделения в тексте ------------------------------------ */
 
 :root {
-  --hl-green-bg: rgba(76, 165, 122, 0.30);
-  --hl-orange-bg: rgba(220, 142, 72, 0.29);
-  --hl-blue-bg: rgba(88, 146, 205, 0.27);
-  --hl-red-bg: rgba(205, 86, 78, 0.26);
+  --hl-green-bg: rgba(63, 155, 112, 0.40);
+  --hl-orange-bg: rgba(217, 134, 56, 0.40);
+  --hl-blue-bg: rgba(79, 142, 208, 0.38);
+  --hl-red-bg: rgba(204, 79, 73, 0.36);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --hl-green-bg: rgba(76, 165, 122, 0.28);
-    --hl-orange-bg: rgba(220, 142, 72, 0.27);
-    --hl-blue-bg: rgba(88, 146, 205, 0.27);
-    --hl-red-bg: rgba(205, 86, 78, 0.25);
+    --hl-green-bg: rgba(108, 197, 154, 0.34);
+    --hl-orange-bg: rgba(235, 165, 106, 0.32);
+    --hl-blue-bg: rgba(122, 169, 230, 0.32);
+    --hl-red-bg: rgba(229, 121, 112, 0.30);
   }
 }
 
