@@ -3584,24 +3584,25 @@ body.nav-open .reading-tools {
 /* --- Семантические выделения в тексте ------------------------------------ */
 
 :root {
-  --hl-green-bg: rgba(86, 168, 130, 0.30);
-  --hl-orange-bg: rgba(224, 153, 85, 0.32);
-  --hl-blue-bg: rgba(104, 154, 205, 0.28);
-  --hl-red-bg: rgba(211, 104, 96, 0.27);
+  --hl-green-bg: rgba(86, 168, 130, 0.22);
+  --hl-orange-bg: rgba(214, 145, 85, 0.22);
+  --hl-blue-bg: rgba(100, 150, 200, 0.20);
+  --hl-red-bg: rgba(200, 96, 90, 0.19);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --hl-green-bg: rgba(86, 168, 130, 0.24);
-    --hl-orange-bg: rgba(224, 153, 85, 0.25);
-    --hl-blue-bg: rgba(104, 154, 205, 0.24);
-    --hl-red-bg: rgba(211, 104, 96, 0.22);
+    --hl-green-bg: rgba(86, 168, 130, 0.22);
+    --hl-orange-bg: rgba(214, 145, 85, 0.22);
+    --hl-blue-bg: rgba(100, 150, 200, 0.21);
+    --hl-red-bg: rgba(200, 96, 90, 0.20);
   }
 }
 
 .hl {
   padding: 0.04em 0.16em;
   border-radius: 3px;
+  background-color: transparent;
   background-image: linear-gradient(180deg, transparent 6%, var(--hl-bg) 6%, var(--hl-bg) 94%, transparent 94%);
   color: inherit;
   box-decoration-break: clone;
