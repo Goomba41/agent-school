@@ -3331,15 +3331,21 @@ details.assessment-all .table-wrap {
 
 /* --- Кнопка скачивания Markdown-урока ------------------------------------ */
 
-.md-download {
+.reading-tools {
   position: fixed;
   left: calc(var(--sidebar-width) + 20px);
-  right: auto;
-  bottom: 64px;
+  bottom: 22px;
   z-index: 94;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.md-download {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
   width: 40px;
   height: 40px;
   padding: 0;
@@ -3390,10 +3396,9 @@ details.assessment-all .table-wrap {
 }
 
 @media (max-width: 960px) {
-  .md-download {
+  .reading-tools {
     left: 12px;
-    right: auto;
-    bottom: 54px;
+    bottom: 12px;
   }
 }
 
@@ -3403,13 +3408,17 @@ details.assessment-all .table-wrap {
     height: 38px;
   }
 
+  .keys-hint {
+    height: 38px;
+  }
+
   .md-download:hover,
   .md-download:focus-visible {
     width: 126px;
   }
 }
 
-body.nav-open .md-download {
+body.nav-open .reading-tools {
   opacity: 0;
   pointer-events: none;
 }
@@ -3417,29 +3426,27 @@ body.nav-open .md-download {
 /* --- Подсказка по горячим клавишам -------------------------------------- */
 
 .keys-hint {
-  position: fixed;
-  left: calc(var(--sidebar-width) + 20px);
-  bottom: 22px;
-  z-index: 93;
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  max-width: calc(100vw - 44px);
-  padding: 6px 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 3px 10px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
   color: var(--muted);
   box-shadow: var(--shadow-sm);
-  font-size: 11px;
-  line-height: 1.2;
+  font-size: 10px;
+  line-height: 1;
 }
 
 .keys-hint span {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   white-space: nowrap;
 }
 
@@ -3447,27 +3454,14 @@ body.nav-open .md-download {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
   border: 1px solid var(--border-strong);
-  border-radius: 5px;
+  border-radius: 4px;
   background: var(--surface-muted);
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9px;
   line-height: 1;
-}
-
-@media (max-width: 960px) {
-  .keys-hint {
-    left: 12px;
-    bottom: 12px;
-    max-width: calc(100vw - 24px);
-  }
-}
-
-body.nav-open .keys-hint {
-  opacity: 0;
-  pointer-events: none;
 }

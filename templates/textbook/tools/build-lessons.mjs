@@ -460,16 +460,16 @@ ${content}
     </main>
   </div>
 
-  <div class="keys-hint" aria-label="Горячие клавиши чтения">
-    <span><kbd>J</kbd> вверх</span>
-    <span><kbd>K</kbd> вниз</span>
-    <span><kbd>&lt;</kbd><kbd>&gt;</kbd> по заголовкам</span>
+  <div class="reading-tools">
+    <div class="keys-hint" aria-label="Горячие клавиши чтения">
+      <span><kbd>J</kbd> вверх <kbd>K</kbd> вниз</span>
+      <span><kbd>&lt;</kbd><kbd>&gt;</kbd> заголовки</span>
+    </div>
+    <a class="md-download" href="${escapeHtml(mdHref)}" download="${escapeHtml(mdName)}" title="Скачать урок в Markdown" aria-label="Скачать урок в Markdown">
+      ${downloadIcon}
+      <span>markdown</span>
+    </a>
   </div>
-
-  <a class="md-download" href="${escapeHtml(mdHref)}" download="${escapeHtml(mdName)}" title="Скачать урок в Markdown" aria-label="Скачать урок в Markdown">
-    ${downloadIcon}
-    <span>markdown</span>
-  </a>
 
   <script src="${prefix}assets/reading-state.js"></script>
   <script src="${prefix}assets/vendor/minisearch.js"></script>
