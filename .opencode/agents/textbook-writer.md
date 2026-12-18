@@ -222,7 +222,7 @@ topics/<slug>/learning/textbook/
   после сборки — `m<две цифры>/l<две цифры>-<слаг>.html`. По ним `book.js`
   показывает кнопку «Отметить прочитанной» в конце главы, сохраняет локальные
   отметки чтения/последнюю главу и добавляет кнопку «Скачать markdown».
-- **Пиши уроки в Markdown, а не в HTML.** Структура файла: front matter
+- **Пиши уроки и содержательные страницы модулей (`M`-страницы вроде `m00/intro`) в Markdown, а не в HTML.** Структура файла: front matter
   (`eyebrow`, `title`, `lede`, `meta`, `page_title`, `mobile_title`,
   `prev_href`/`prev_title`, `next_href`/`next_title`, `next_disabled`), затем
   Markdown с директивами `:::definition{...}`, `:::why`, `:::note`,

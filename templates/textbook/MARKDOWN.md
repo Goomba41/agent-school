@@ -1,7 +1,9 @@
 # Markdown-исходники уроков
 
-Уроки пишутся в `learning/textbook/src/<модуль>/<урок>-<слаг>.md` и собираются
-в HTML скриптом `node tools/build-lessons.mjs` (markdown-it + директивы ниже).
+Уроки и содержательные страницы модулей (`M`-страницы вроде `m00/intro`) пишутся
+в `learning/textbook/src/<модуль>/<урок>-<слаг>.md` (например,
+`src/m00/intro.md`, `src/m01/l02-....md`) и собираются в HTML скриптом
+`node tools/build-lessons.mjs` (markdown-it + директивы ниже).
 HTML-главы в `learning/textbook/mXX/*.html` — сгенерированные: вручную их не
 правят, только Markdown-источник. Кнопка «Скачать markdown» и ссылка для
 скачивания добавляются в HTML автоматически.
@@ -166,6 +168,9 @@ node tools/build-search-index.mjs
 node tools/build-glossary.mjs
 node tools/build-dashboard.mjs
 ```
+
+Кнопка «Скачать главу в Markdown» и горячие клавиши чтения появляются на каждой
+такой содержательной странице автоматически.
 
 `build-lessons.mjs` упадёт с понятной ошибкой, если:
 - не закрыт блок `:::`;

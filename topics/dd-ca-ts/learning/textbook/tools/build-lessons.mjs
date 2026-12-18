@@ -468,7 +468,7 @@ ${content}
         <span><kbd>[</kbd><kbd>]</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> главы</span>
       </div>
     </div>
-    <a class="md-download" href="${escapeHtml(mdHref)}" download="${escapeHtml(mdName)}" title="Скачать урок в Markdown" aria-label="Скачать урок в Markdown">
+    <a class="md-download" href="${escapeHtml(mdHref)}" download="${escapeHtml(mdName)}" title="Скачать главу в Markdown" aria-label="Скачать главу в Markdown">
       ${downloadIcon}
       <span>markdown</span>
     </a>
