@@ -3495,3 +3495,17 @@ body.nav-open .reading-tools {
 .read-marker .read-export {
   font-weight: 650;
 }
+
+/* --- Равная высота карточек навигации по главам -------------------------- */
+
+.chapter-nav {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+
+.chapter-nav > a,
+.chapter-nav > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
