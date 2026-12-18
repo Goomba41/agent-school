@@ -3574,3 +3574,9 @@ body.nav-open .reading-tools {
   line-height: 1.35;
   word-break: normal;
 }
+
+.keys-hint-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

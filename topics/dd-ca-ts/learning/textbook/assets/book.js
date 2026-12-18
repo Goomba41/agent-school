@@ -1117,6 +1117,23 @@
       return;
     }
 
+    if (event.key === "[" || event.code === "BracketLeft") {
+      const prevLink = document.querySelector(".chapter-nav > a:not(.is-next)");
+      if (prevLink) {
+        event.preventDefault();
+        window.location.href = prevLink.href;
+      }
+      return;
+    }
+    if (event.key === "]" || event.code === "BracketRight") {
+      const nextLink = document.querySelector(".chapter-nav > a.is-next");
+      if (nextLink) {
+        event.preventDefault();
+        window.location.href = nextLink.href;
+      }
+      return;
+    }
+
     const isNextHeading = event.key === ">" || event.code === "Period";
     const isPrevHeading = event.key === "<" || event.code === "Comma";
     if (isNextHeading) {
@@ -1127,6 +1144,25 @@
       jumpToHeading(-1);
     }
   });
+
+  const isContentPage =
+    Boolean(document.querySelector("article.chapter")) ||
+    /(?:^|\/)(?:m|l)\d{2}(?:[\/-]|\.html)/i.test(window.location.pathname);
+
+  if (isContentPage && !document.querySelector(".reading-tools")) {
+    const tools = document.createElement("div");
+    tools.className = "reading-tools";
+    tools.innerHTML = `
+      <div class="keys-hint" aria-label="Горячие клавиши чтения">
+        <span><kbd>J</kbd><kbd>K</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> вверх / вниз</span>
+        <div class="keys-hint-row">
+          <span><kbd>&lt;</kbd><kbd>&gt;</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> заголовки</span>
+          <span><kbd>[</kbd><kbd>]</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> главы</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(tools);
+  }
 
   /* --- Локальные отметки чтения и «продолжить чтение» -------------------- */
 

@@ -463,7 +463,10 @@ ${content}
   <div class="reading-tools">
     <div class="keys-hint" aria-label="Горячие клавиши чтения">
       <span><kbd>J</kbd><kbd>K</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> вверх / вниз</span>
-      <span><kbd>&lt;</kbd><kbd>&gt;</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> заголовки</span>
+      <div class="keys-hint-row">
+        <span><kbd>&lt;</kbd><kbd>&gt;</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> заголовки</span>
+        <span><kbd>[</kbd><kbd>]</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> главы</span>
+      </div>
     </div>
     <a class="md-download" href="${escapeHtml(mdHref)}" download="${escapeHtml(mdName)}" title="Скачать урок в Markdown" aria-label="Скачать урок в Markdown">
       ${downloadIcon}
