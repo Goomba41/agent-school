@@ -737,16 +737,16 @@ font-family: var(--font-mono);
   color: var(--ink);
 }
 
-html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav a, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav span {
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav > a, html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav > span {
 border: 2px solid var(--ink);
   background: var(--surface);
 }
 
-html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav a {
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav > a {
 box-shadow: 4px 4px 0 var(--ink);
 }
 
-html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav a:hover {
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .chapter-nav > a:hover {
 background: var(--accent-soft);
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--ink);
@@ -930,8 +930,8 @@ html[data-style="soft-brutalist"] .notebook-list li::before { border-radius: 5px
 html[data-style="soft-brutalist"] details.self-check { border-radius: 16px; }
 html[data-style="soft-brutalist"] details.self-check summary::before { border-radius: 7px; }
 html[data-style="soft-brutalist"] .next-steps { border-radius: 18px; }
-html[data-style="soft-brutalist"] .chapter-nav a,
-html[data-style="soft-brutalist"] .chapter-nav span { border-radius: 16px; }
+html[data-style="soft-brutalist"] .chapter-nav > a,
+html[data-style="soft-brutalist"] .chapter-nav > span { border-radius: 16px; }
 html[data-style="soft-brutalist"] .book-hero { border-radius: 22px; }
 html[data-style="soft-brutalist"] .chapter-card { border-radius: 18px; }
 html[data-style="soft-brutalist"] .chapter-num { border-radius: 12px; }
