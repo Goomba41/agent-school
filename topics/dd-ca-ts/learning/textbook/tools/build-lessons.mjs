@@ -289,6 +289,50 @@ const customDirectives = (md) => {
   };
 };
 
+const semanticHighlights = (md) => {
+  const colors = new Set(["green", "orange", "blue", "red"]);
+
+  md.inline.ruler.before("emphasis", "textbook_highlight", (state, silent) => {
+    const start = state.pos;
+    if (start + 4 > state.posMax) return false;
+    if (state.src.slice(start, start + 2) !== "==") return false;
+
+    const close = state.src.indexOf("==", start + 2);
+    if (close === -1 || close === start + 2 || close + 2 > state.posMax) return false;
+
+    let nextPos = close + 2;
+    let color = "green";
+    const suffix = state.src.slice(nextPos, state.posMax).match(/^\{\.([a-z]+)\}/);
+    if (suffix) {
+      if (!colors.has(suffix[1])) {
+        throw new Error(`Неизвестный цвет подсветки: ${suffix[1]}`);
+      }
+      color = suffix[1];
+      nextPos += suffix[0].length;
+    }
+
+    if (silent) return true;
+
+    const oldPosMax = state.posMax;
+    state.pos = start + 2;
+    state.posMax = close;
+
+    const open = state.push("hl_open", "mark", 1);
+    open.attrSet("class", `hl hl--${color}`);
+    md.inline.tokenize(state);
+    state.push("hl_close", "mark", -1);
+
+    state.pos = nextPos;
+    state.posMax = oldPosMax;
+    return true;
+  });
+
+  md.renderer.rules.hl_open = (tokens, idx, options, env, self) =>
+    self.renderToken(tokens, idx, options);
+  md.renderer.rules.hl_close = (tokens, idx, options, env, self) =>
+    self.renderToken(tokens, idx, options);
+};
+
 /* ------------------------------ Сборка страницы --------------------------- */
 
 const indexHtml = fs.readFileSync(path.join(bookRoot, "index.html"), "utf8");
@@ -320,6 +364,7 @@ const buildSidebar = (relPath) => {
 
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false, breaks: false });
 md.use(customDirectives);
+md.use(semanticHighlights);
 
 const listMarkdownFiles = (dir) => {
   const result = [];

@@ -3580,3 +3580,48 @@ body.nav-open .reading-tools {
   align-items: center;
   gap: 8px;
 }
+
+/* --- Семантические выделения в тексте ------------------------------------ */
+
+:root {
+  --hl-green-bg: rgba(86, 168, 130, 0.30);
+  --hl-orange-bg: rgba(224, 153, 85, 0.32);
+  --hl-blue-bg: rgba(104, 154, 205, 0.28);
+  --hl-red-bg: rgba(211, 104, 96, 0.27);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hl-green-bg: rgba(86, 168, 130, 0.24);
+    --hl-orange-bg: rgba(224, 153, 85, 0.25);
+    --hl-blue-bg: rgba(104, 154, 205, 0.24);
+    --hl-red-bg: rgba(211, 104, 96, 0.22);
+  }
+}
+
+.hl {
+  padding: 0.04em 0.16em;
+  border-radius: 3px;
+  background-image: linear-gradient(180deg, transparent 6%, var(--hl-bg) 6%, var(--hl-bg) 94%, transparent 94%);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.hl--green {
+  --hl-bg: var(--hl-green-bg);
+}
+
+.hl--orange {
+  --hl-bg: var(--hl-orange-bg);
+}
+
+.hl--blue {
+  --hl-bg: var(--hl-blue-bg);
+}
+
+.hl--red {
+  --hl-bg: var(--hl-red-bg);
+}

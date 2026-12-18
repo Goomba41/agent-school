@@ -1383,3 +1383,13 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .read-export {
   align-items: center;
   justify-content: center;
 }
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .hl {
+  padding: 0.02em 0.14em;
+  border-radius: 0;
+}
+
+
+html[data-style="soft-brutalist"] .hl {
+  border-radius: 3px;
+}
