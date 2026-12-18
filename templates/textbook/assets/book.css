@@ -3470,3 +3470,28 @@ body.nav-open .reading-tools {
   font-size: 9px;
   line-height: 1;
 }
+
+/* --- Одинаковая высота кнопок в блоке отметки чтения -------------------- */
+
+.read-marker .read-toggle,
+.read-marker .read-export,
+.read-export {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.read-marker .read-toggle {
+  gap: 7px;
+}
+
+.read-marker .read-export {
+  font-weight: 650;
+}

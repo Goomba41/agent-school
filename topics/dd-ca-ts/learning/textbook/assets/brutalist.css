@@ -1369,3 +1369,17 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .keys-hint kbd 
 html[data-style="soft-brutalist"] .keys-hint {
   border-radius: 12px;
 }
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .read-marker .read-toggle,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .read-marker .read-export,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .read-export {
+  box-sizing: border-box;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 10px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
