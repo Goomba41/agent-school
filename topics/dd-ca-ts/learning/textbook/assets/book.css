@@ -3413,3 +3413,61 @@ body.nav-open .md-download {
   opacity: 0;
   pointer-events: none;
 }
+
+/* --- Подсказка по горячим клавишам -------------------------------------- */
+
+.keys-hint {
+  position: fixed;
+  left: calc(var(--sidebar-width) + 20px);
+  bottom: 72px;
+  z-index: 93;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  max-width: calc(100vw - 44px);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: var(--shadow-sm);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.keys-hint span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.keys-hint kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+}
+
+@media (max-width: 960px) {
+  .keys-hint {
+    left: 12px;
+    bottom: 60px;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+body.nav-open .keys-hint {
+  opacity: 0;
+  pointer-events: none;
+}

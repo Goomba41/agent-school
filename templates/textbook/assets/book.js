@@ -1108,17 +1108,17 @@
 
     if (event.code === "KeyJ") {
       event.preventDefault();
-      smoothScroll.scrollByY(160);
+      smoothScroll.scrollByY(-160);
       return;
     }
     if (event.code === "KeyK") {
       event.preventDefault();
-      smoothScroll.scrollByY(-160);
+      smoothScroll.scrollByY(160);
       return;
     }
 
-    const isNextHeading = event.key === ">" || (event.code === "Period" && event.shiftKey);
-    const isPrevHeading = event.key === "<" || (event.code === "Comma" && event.shiftKey);
+    const isNextHeading = event.key === ">" || event.code === "Period";
+    const isPrevHeading = event.key === "<" || event.code === "Comma";
     if (isNextHeading) {
       event.preventDefault();
       jumpToHeading(1);

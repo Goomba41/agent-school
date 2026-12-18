@@ -1350,3 +1350,22 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .md-download:fo
 html[data-style="soft-brutalist"] .md-download {
   border-radius: 12px;
 }
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .keys-hint {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .keys-hint kbd {
+  border: 2px solid var(--ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+html[data-style="soft-brutalist"] .keys-hint {
+  border-radius: 12px;
+}
