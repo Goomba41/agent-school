@@ -3335,7 +3335,7 @@ details.assessment-all .table-wrap {
   position: fixed;
   left: calc(var(--sidebar-width) + 20px);
   right: auto;
-  bottom: 22px;
+  bottom: 64px;
   z-index: 94;
   display: inline-flex;
   align-items: center;
@@ -3393,7 +3393,7 @@ details.assessment-all .table-wrap {
   .md-download {
     left: 12px;
     right: auto;
-    bottom: 12px;
+    bottom: 54px;
   }
 }
 
@@ -3419,7 +3419,7 @@ body.nav-open .md-download {
 .keys-hint {
   position: fixed;
   left: calc(var(--sidebar-width) + 20px);
-  bottom: 72px;
+  bottom: 22px;
   z-index: 93;
   display: flex;
   align-items: center;
@@ -3462,7 +3462,7 @@ body.nav-open .md-download {
 @media (max-width: 960px) {
   .keys-hint {
     left: 12px;
-    bottom: 60px;
+    bottom: 12px;
     max-width: calc(100vw - 24px);
   }
 }
