@@ -1314,3 +1314,14 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .dashboard .jou
   padding: 0;
   border-bottom: 0;
 }
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-result mark.search-mark--word {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-result mark.search-mark--strong,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-result .search-mark-part {
+  background: var(--accent);
+  color: #111;
+}

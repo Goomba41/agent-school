@@ -3254,3 +3254,29 @@ details.assessment-all .table-wrap {
 .read-marker-status:empty {
   display: none;
 }
+
+/* --- Двухуровневая подсветка поиска ------------------------------------- */
+
+.search-result mark.search-mark--word {
+  background: var(--accent-soft);
+  color: inherit;
+  font-weight: inherit;
+}
+
+.search-result mark.search-mark--strong {
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 720;
+}
+
+.search-result .search-mark-part {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 720;
+}
+
+.search-result mark.search-mark--word .search-mark-part {
+  padding: 0 1px;
+}

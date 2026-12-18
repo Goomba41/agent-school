@@ -373,33 +373,99 @@
     return Array.from(set);
   };
 
-  const highlightWithNeedles = (text, needles) => {
-    if (!needles.length) return escapeHtml(text);
+  const queryTokens = (query) =>
+    normalize(String(query || ""))
+      .split(/[\s\p{P}\p{S}]+/u)
+      .filter((token) => token.length >= 2);
+
+  const isWordChar = (char) => /[\p{L}\p{N}_-]/u.test(char);
+
+  const mergeRanges = (ranges) => {
+    const sorted = ranges
+      .filter((range) => range.end > range.start)
+      .sort((a, b) => a.start - b.start || b.end - a.end);
+    const merged = [];
+    for (const range of sorted) {
+      const last = merged[merged.length - 1];
+      if (last && range.start <= last.end) last.end = Math.max(last.end, range.end);
+      else merged.push({ start: range.start, end: range.end });
+    }
+    return merged;
+  };
+
+  const collectWordRanges = (normalizedText, needles) => {
+    const ranges = [];
+    for (const needle of needles) {
+      let index = normalizedText.indexOf(needle);
+      while (index !== -1) {
+        let start = index;
+        let end = index + needle.length;
+        while (start > 0 && isWordChar(normalizedText[start - 1])) start -= 1;
+        while (end < normalizedText.length && isWordChar(normalizedText[end])) end += 1;
+        ranges.push({ start, end });
+        index = normalizedText.indexOf(needle, index + Math.max(1, needle.length));
+      }
+    }
+    return mergeRanges(ranges);
+  };
+
+  const collectStrongRanges = (normalizedText, tokens) => {
+    const ranges = [];
+    for (const token of tokens) {
+      let index = normalizedText.indexOf(token);
+      while (index !== -1) {
+        ranges.push({ start: index, end: index + token.length });
+        index = normalizedText.indexOf(token, index + Math.max(1, token.length));
+      }
+    }
+    return mergeRanges(ranges);
+  };
+
+  const highlight = (text, query, terms = []) => {
     const normalized = normalize(text);
+    const tokens = queryTokens(query);
+    const wordNeedles = new Set([...tokens, ...(Array.isArray(terms) ? terms.map(normalize) : [])]);
+    const wordRanges = collectWordRanges(
+      normalized,
+      Array.from(wordNeedles).filter((needle) => needle.length >= 2),
+    );
+    if (!wordRanges.length) return escapeHtml(text);
+
+    const strongRanges = collectStrongRanges(normalized, tokens);
     let result = "";
     let cursor = 0;
-    while (cursor < text.length) {
-      let bestIndex = -1;
-      let bestLength = 0;
-      for (const needle of needles) {
-        const index = normalized.indexOf(needle, cursor);
-        if (index === -1) continue;
-        if (bestIndex === -1 || index < bestIndex || (index === bestIndex && needle.length > bestLength)) {
-          bestIndex = index;
-          bestLength = needle.length;
+
+    for (const range of wordRanges) {
+      result += escapeHtml(text.slice(cursor, range.start));
+      const parts = mergeRanges(
+        strongRanges
+          .map((strong) => ({
+            start: Math.max(range.start, strong.start),
+            end: Math.min(range.end, strong.end),
+          }))
+          .filter((part) => part.end > part.start),
+      );
+      const word = text.slice(range.start, range.end);
+
+      if (!parts.length) {
+        result += `<mark class="search-mark search-mark--strong">${escapeHtml(word)}</mark>`;
+      } else if (parts.length === 1 && parts[0].start === range.start && parts[0].end === range.end) {
+        result += `<mark class="search-mark search-mark--strong">${escapeHtml(word)}</mark>`;
+      } else {
+        result += `<mark class="search-mark search-mark--word">`;
+        let innerCursor = range.start;
+        for (const part of parts) {
+          result += escapeHtml(text.slice(innerCursor, part.start));
+          result += `<span class="search-mark-part">${escapeHtml(text.slice(part.start, part.end))}</span>`;
+          innerCursor = part.end;
         }
+        result += `${escapeHtml(text.slice(innerCursor, range.end))}</mark>`;
       }
-      if (bestIndex === -1) break;
-      result += escapeHtml(text.slice(cursor, bestIndex));
-      result += `<mark>${escapeHtml(text.slice(bestIndex, bestIndex + bestLength))}</mark>`;
-      cursor = bestIndex + bestLength;
+      cursor = range.end;
     }
     result += escapeHtml(text.slice(cursor));
     return result;
   };
-
-  const highlight = (text, query, terms = []) =>
-    highlightWithNeedles(text, buildNeedles(query, terms));
 
   const findFirstMatch = (text, needles) => {
     const normalized = normalize(text);
@@ -465,10 +531,10 @@
       positionPanel();
     };
 
-    const makeSnippet = (text, needles, matchIndex, matchLength) => {
+    const makeSnippet = (text, query, terms, matchIndex, matchLength) => {
       if (matchIndex === -1 || matchLength <= 0) {
         const short = text.length > 150 ? `${text.slice(0, 150).trimEnd()}…` : text;
-        return highlightWithNeedles(short, needles);
+        return highlight(short, query, terms);
       }
       let start = Math.max(0, matchIndex - 65);
       let end = Math.min(text.length, matchIndex + matchLength + 85);
@@ -481,7 +547,7 @@
         if (space > matchIndex) end = space;
       }
       const piece = `${start > 0 ? "…" : ""}${text.slice(start, end).trim()}${end < text.length ? "…" : ""}`;
-      return highlightWithNeedles(piece, needles);
+      return highlight(piece, query, terms);
     };
 
     const runSearch = () => {
@@ -528,7 +594,7 @@
             section,
             title,
             terms,
-            snippet: makeSnippet(text, needles, textMatch.index, textMatch.length),
+            snippet: makeSnippet(text, query, terms, textMatch.index, textMatch.length),
           });
           seen.add(result.id);
         });
@@ -546,7 +612,6 @@
           const textIndex = textN.indexOf(query);
           if (!inTitle && textIndex === -1) return;
           const score = inTitle ? (titleN.startsWith(query) ? 0 : 1) : 2;
-          const needles = buildNeedles(query, []);
           fallbackMatches.push({
             score,
             order: chapterOrder * 1000 + sectionOrder,
@@ -554,7 +619,7 @@
             section,
             title,
             terms: [],
-            snippet: makeSnippet(section.text || "", needles, textIndex, query.length),
+            snippet: makeSnippet(section.text || "", query, [], textIndex, query.length),
           });
           seen.add(key);
         });
