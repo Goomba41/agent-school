@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import MiniSearch from "./vendor/minisearch.mjs";
 
 const bookRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -96,13 +97,43 @@ const chapters = walk(bookRoot)
   .filter(Boolean)
   .sort((a, b) => a.url.localeCompare(b.url, "en"));
 
+const tokenize = (text) => text.split(/[\s\p{P}\p{S}]+/u).filter(Boolean);
+const processTerm = (term) => term.toLowerCase().replace(/ё/g, "е");
+
+const miniOptions = {
+  idField: "id",
+  fields: ["sectionTitle", "chapterTitle", "chapterLabel", "text"],
+  storeFields: ["chapterUrl", "chapterLabel", "chapterTitle", "sectionId", "sectionTitle"],
+  tokenize,
+  processTerm,
+};
+
+const mini = new MiniSearch(miniOptions);
+const miniDocs = [];
+for (const chapter of chapters) {
+  for (const section of chapter.sections) {
+    miniDocs.push({
+      id: `${chapter.url}#${section.id || "intro"}`,
+      chapterUrl: chapter.url,
+      chapterLabel: chapter.label,
+      chapterTitle: chapter.title,
+      sectionId: section.id || "",
+      sectionTitle: section.title || chapter.title,
+      text: section.text,
+    });
+  }
+}
+mini.addAll(miniDocs);
+
 const out = path.join(bookRoot, "assets", "search-index.js");
+const fallbackJson = JSON.stringify(chapters);
+const miniJson = JSON.stringify(mini);
 fs.writeFileSync(
   out,
-  `window.BOOK_SEARCH_INDEX = ${JSON.stringify(chapters, null, 2)};\n`,
+  `window.BOOK_SEARCH_INDEX = ${fallbackJson};\nwindow.BOOK_SEARCH_MINI = ${JSON.stringify(miniJson)};\n`,
   "utf8",
 );
 
 console.log(
-  `search-index: ${chapters.length} chapters, ${chapters.reduce((sum, ch) => sum + ch.sections.length, 0)} sections -> ${path.relative(process.cwd(), out)}`,
+  `search-index: ${chapters.length} chapters, ${miniDocs.length} sections, MiniSearch ${Math.round(miniJson.length / 1024)} KB + fallback ${Math.round(fallbackJson.length / 1024)} KB -> ${path.relative(process.cwd(), out)}`,
 );

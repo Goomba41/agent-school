@@ -460,6 +460,7 @@ ${content}
   </div>
 
   <script src="assets/reading-state.js"></script>
+  <script src="assets/vendor/minisearch.js"></script>
   <script src="assets/search-index.js"></script>
   <script src="assets/book.js"></script>
 </body>
@@ -923,6 +924,17 @@ for (const file of currentHtmlFiles) {
   if (!match) continue;
   const sidebar = buildSidebar(relPath);
   let nextHtml = html.replace(match[0], sidebar);
+  if (!nextHtml.includes("assets/vendor/minisearch.js")) {
+    const depth = relPath.split("/").length - 1;
+    const prefix = "../".repeat(depth);
+    const searchTag = `<script src="${prefix}assets/search-index.js"></script>`;
+    if (nextHtml.includes(searchTag)) {
+      nextHtml = nextHtml.replace(
+        searchTag,
+        `<script src="${prefix}assets/vendor/minisearch.js"></script>\n  ${searchTag}`,
+      );
+    }
+  }
   if (!nextHtml.includes('rel="icon"')) {
     const depth = relPath.split("/").length - 1;
     const prefix = "../".repeat(depth);

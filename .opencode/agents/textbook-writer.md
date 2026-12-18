@@ -280,7 +280,10 @@ topics/<slug>/learning/textbook/
 
 - У каждого `<h2>` в главе должен быть уникальный `id`: по нему строятся якоря
   результатов поиска.
-- Поиск (`assets/book.js`, `assets/search-index.js`), переключатель темы
+- Поиск работает на локально лежащем MiniSearch (`assets/vendor/minisearch.js`,
+  MIT; лицензия рядом) и предсобранном индексе `assets/search-index.js`
+  (`BOOK_SEARCH_INDEX` + `BOOK_SEARCH_MINI`). Не удаляй vendor-файлы и не
+  редактируй индекс вручную. Переключатель темы
   (`classic` — «Классика», `brutalist` — «Необрутализм», `soft-brutalist` —
   «Мягкий необрутализм») и 10 цветовых схем (`paper`, `sea`, `plum`,
   `terracotta`, `slate`, `everforest`, `miasma`, `nord`, `gruvbox`,

@@ -10,10 +10,10 @@
 `topics/<slug>/learning/textbook/` из этого шаблона:
 
 - `assets/` — `book.css`, `brutalist.css`, `book.js`, `theme-init.js`,
-  `search-index.js`, `reading-state.js`, `fonts/` (Medeo Sans, Medeo Mono,
-  лицензии);
-- `tools/` — `build-search-index.mjs`, `build-glossary.mjs`,
-  `build-dashboard.mjs`;
+  `search-index.js`, `reading-state.js`, `vendor/minisearch.js` (поиск,
+  MIT, лицензия рядом), `fonts/` (Medeo Sans, Medeo Mono, лицензии);
+- `tools/` — `build-search-index.mjs` (+ `tools/vendor/minisearch.mjs`),
+  `build-glossary.mjs`, `build-dashboard.mjs`;
 - `index.html` — из `index.html` шаблона с заменой токенов;
 - `glossary.html` — из `glossary.html` шаблона с заменой токенов;
 - пустой `learning/reading.json` (отметки чтения ученика), если его ещё нет;
@@ -79,7 +79,8 @@ node tools/build-glossary.mjs
 ## Обязательные элементы страниц
 
 - В `<head>`: `theme-init.js` до CSS, затем `book.css` и `brutalist.css`.
-- В конце `<body>`: `reading-state.js`, `search-index.js`, затем `book.js`.
+- В конце `<body>`: `reading-state.js`, `vendor/minisearch.js`, `search-index.js`,
+  затем `book.js`.
 - Сайдбар: `.brand` с `.brand-mark`, `.brand-title`, `.brand-sub`; `<nav>` с
   ссылками; ссылка «Справочник → Глоссарий терминов» на `glossary.html`.
 - Глава: `<article class="chapter">`, у всех `<h2>` уникальные `id`; определения —

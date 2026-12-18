@@ -321,6 +321,36 @@
   const sidebar = document.querySelector(".sidebar");
   const nav = sidebar ? sidebar.querySelector("nav") : null;
   const searchIndex = Array.isArray(window.BOOK_SEARCH_INDEX) ? window.BOOK_SEARCH_INDEX : [];
+  const searchDocs = new Map();
+  searchIndex.forEach((chapter) => {
+    (chapter.sections || []).forEach((section) => {
+      searchDocs.set(`${chapter.url}#${section.id || "intro"}`, { chapter, section });
+    });
+  });
+
+  const miniTokenize = (text) => text.split(/[\s\p{P}\p{S}]+/u).filter(Boolean);
+  const miniProcessTerm = (term) => term.toLowerCase().replace(/ё/g, "е");
+
+  const miniSearch = (() => {
+    if (
+      !window.MiniSearch ||
+      typeof window.BOOK_SEARCH_MINI !== "string" ||
+      !window.BOOK_SEARCH_MINI
+    ) {
+      return null;
+    }
+    try {
+      return window.MiniSearch.loadJSON(window.BOOK_SEARCH_MINI, {
+        idField: "id",
+        fields: ["sectionTitle", "chapterTitle", "chapterLabel", "text"],
+        storeFields: ["chapterUrl", "chapterLabel", "chapterTitle", "sectionId", "sectionTitle"],
+        tokenize: miniTokenize,
+        processTerm: miniProcessTerm,
+      });
+    } catch (error) {
+      return null;
+    }
+  })();
 
   const normalize = (value) => value.toLowerCase().replace(/ё/g, "е");
 
@@ -419,10 +449,11 @@
     };
 
     const runSearch = () => {
-      const query = normalize(input.value.trim());
+      const rawQuery = input.value.trim();
+      const query = normalize(rawQuery);
       selected = -1;
       if (query.length < 2) {
-        if (!input.value.trim()) {
+        if (!rawQuery) {
           closePanel();
           panel.innerHTML = "";
           return;
@@ -432,9 +463,45 @@
         return;
       }
 
-      const matches = [];
+      const ranked = [];
+      const seen = new Set();
+
+      if (miniSearch) {
+        let miniResults = [];
+        try {
+          miniResults = miniSearch.search(rawQuery, {
+            prefix: true,
+            fuzzy: 0.2,
+            combineWith: "AND",
+            boost: { sectionTitle: 3, chapterTitle: 2, chapterLabel: 1 },
+          });
+        } catch (error) {
+          miniResults = [];
+        }
+        miniResults.forEach((result) => {
+          const doc = searchDocs.get(result.id);
+          if (!doc) return;
+          const { chapter, section } = doc;
+          const title = section.title || chapter.title || "";
+          const text = section.text || "";
+          const textIndex = normalize(text).indexOf(query);
+          const titleIndex = normalize(title).indexOf(query);
+          const snippetIndex = textIndex !== -1 ? textIndex : -1;
+          ranked.push({
+            chapter,
+            section,
+            title,
+            snippet: makeSnippet(text, query, snippetIndex === -1 && titleIndex !== -1 ? -1 : snippetIndex),
+          });
+          seen.add(result.id);
+        });
+      }
+
+      const fallbackMatches = [];
       searchIndex.forEach((chapter, chapterOrder) => {
         (chapter.sections || []).forEach((section, sectionOrder) => {
+          const key = `${chapter.url}#${section.id || "intro"}`;
+          if (seen.has(key)) return;
           const title = section.title || chapter.title || "";
           const titleN = normalize(title);
           const textN = normalize(section.text || "");
@@ -442,7 +509,7 @@
           const textIndex = textN.indexOf(query);
           if (!inTitle && textIndex === -1) return;
           const score = inTitle ? (titleN.startsWith(query) ? 0 : 1) : 2;
-          matches.push({
+          fallbackMatches.push({
             score,
             order: chapterOrder * 1000 + sectionOrder,
             chapter,
@@ -450,11 +517,12 @@
             title,
             snippet: makeSnippet(section.text || "", query, textIndex),
           });
+          seen.add(key);
         });
       });
 
-      matches.sort((a, b) => a.score - b.score || a.order - b.order);
-      const top = matches.slice(0, 14);
+      fallbackMatches.sort((a, b) => a.score - b.score || a.order - b.order);
+      const top = [...ranked, ...fallbackMatches].slice(0, 14);
 
       if (!top.length) {
         panel.innerHTML = `<p class="search-empty">По запросу «${escapeHtml(input.value.trim())}» ничего не найдено. Попробуйте другое слово или его часть.</p>`;
