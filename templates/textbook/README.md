@@ -12,12 +12,14 @@
 - `assets/` — `book.css`, `brutalist.css`, `book.js`, `theme-init.js`,
   `search-index.js`, `reading-state.js`, `vendor/minisearch.js` (поиск,
   MIT, лицензия рядом), `fonts/` (Medeo Sans, Medeo Mono, лицензии);
-- `tools/` — `build-search-index.mjs` (+ `tools/vendor/minisearch.mjs`),
+- `tools/` — `build-lessons.mjs` (+ `tools/vendor/markdown-it.mjs`),
+  `build-search-index.mjs` (+ `tools/vendor/minisearch.mjs`),
   `build-glossary.mjs`, `build-dashboard.mjs`;
 - `index.html` — из `index.html` шаблона с заменой токенов;
 - `glossary.html` — из `glossary.html` шаблона с заменой токенов;
 - пустой `learning/reading.json` (отметки чтения ученика), если его ещё нет;
-- главы — из `chapter.html` шаблона;
+- уроки пишутся в `src/<модуль>/<урок>-<слаг>.md` (синтаксис —
+  `MARKDOWN.md`) и собираются в HTML скриптом `build-lessons.mjs`;
 - страницы справочника `progress.html`, `course.html`, `grades.html`,
   `journal.html`, `review.html` создаются и обновляются скриптом
   `tools/build-dashboard.mjs` из данных школы.
@@ -35,13 +37,12 @@
 - `{{PAGE_TITLE}}`, `{{MOBILE_TITLE}}` — заголовок вкладки и мобильной шапки.
 - `{{BOOK_TITLE}}`, `{{EYEBROW}}`, `{{LEDE}}` — хиро главной страницы.
 - `{{HERO_STATS}}` — блок `.book-stats` (необязательно).
-- `{{NAV}}` — блоки `.nav-module` из curriculum: модули → главы + при
-  необходимости «Справочник → Глоссарий терминов».
+- `{{NAV}}` — блоки `.nav-module` из curriculum: модули → главы (сетку
+  разделов-кнопок и ссылку на глоссарий сайдбар получает автоматически).
 - `{{PAGES}}` — карточки глав на главной (`.book-section` / `.chapter-card`).
 - `{{HOW_TO}}` — необязательный блок «Как работать с учебником».
-- Для главы: `{{ASSET_PREFIX}}` (`""` для корня или `"../"` для вложенной
-  папки), `{{EYEBROW}}`, `{{CHAPTER_TITLE}}`, `{{LEDE}}`, `{{META}}`,
-  `{{CONTENT}}`, `{{CHAPTER_NAV}}`.
+- Главы уроков не используют HTML-шаблон с токенами: они собираются из
+  Markdown-исходников `src/...md` (front matter и директивы — в `MARKDOWN.md`).
 
 ## Разделы справочника и сетка кнопок
 
@@ -54,17 +55,20 @@
 - генерирует пять страниц справочника из `learning/state/progress.md`,
   `review-queue.md`, `diary.md` (если есть), `curriculum/index.md` и
   конспектов `learning/lessons/*.md`;
-- Файлы глав должны называться `m<две цифры>/l<две цифры>-<слаг>.html` — по
-  этому имени `book.js` добавляет кнопку «Отметить прочитанной» и собирает
-  локальные отметки чтения.
+- Файлы уроков: исходник `src/m<две цифры>/l<две цифры>-<слаг>.md`, после
+  сборки — `m<две цифры>/l<две цифры>-<слаг>.html`. По этому имени `book.js`
+  добавляет кнопку «Отметить прочитанной» и собирает отметки чтения.
 
-После создания `index.html` и глав запусти:
+После создания `index.html` и Markdown-уроков запусти:
 
 ```sh
-node tools/build-dashboard.mjs
+node tools/build-lessons.mjs
 node tools/build-search-index.mjs
 node tools/build-glossary.mjs
+node tools/build-dashboard.mjs
 ```
+
+Синтаксис Markdown-уроков и директив — в `MARKDOWN.md`.
 
 ## Отметки чтения
 
@@ -90,10 +94,11 @@ node tools/build-glossary.mjs
 ## После добавления или правки глав
 
 ```sh
+node tools/build-lessons.mjs
 node tools/build-search-index.mjs
 node tools/build-glossary.mjs
 node tools/build-dashboard.mjs
 ```
 
-Оба скрипта запускаются из папки учебника (или по пути к файлу). Если движок
+Скрипты запускаются из папки учебника (или по пути к файлу). Если движок
 шаблона менялся, обнови `assets/` и `tools/` в теме из шаблона.

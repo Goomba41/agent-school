@@ -1325,3 +1325,28 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .search-result 
   background: var(--accent);
   color: #111;
 }
+
+/* --- Markdown-кнопка и блоки в необрутализме ----------------------------- */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook > ul > li::before {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .md-download {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .md-download:hover,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .md-download:focus-visible {
+  background: var(--accent);
+  color: #111;
+}
+
+html[data-style="soft-brutalist"] .md-download {
+  border-radius: 12px;
+}

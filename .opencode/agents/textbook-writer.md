@@ -76,11 +76,14 @@ URL из `sources/catalog.md`). Если чего-то не хватает ил�
    заменив все токены `{{…}}` и построив `{{NAV}}` и `{{PAGES}}` по
    `curriculum/index.md` и модулям темы. Название учебника берётся из темы
    обучения, не из практического проекта.
-3. Главы создавай из `templates/textbook/chapter.html` (не забудь
-   `{{ASSET_PREFIX}}`: `""` для корня, `"../"` для вложенной папки).
+3. Уроки пиши в Markdown: `src/m<две цифры>/l<две цифры>-<слаг>.md`
+   (синтаксис и директивы — в `templates/textbook/MARKDOWN.md`; копия лежит в
+   `learning/textbook/MARKDOWN.md`). HTML-главы генерируются
+   `node tools/build-lessons.mjs`; вручную HTML глав не редактируй.
 4. В `glossary.html` сохрани маркеры `GLOSSARY:START/END`.
-5. После главы запусти `node tools/build-search-index.mjs`,
-   `node tools/build-glossary.mjs` и `node tools/build-dashboard.mjs`.
+5. После урока запусти `node tools/build-lessons.mjs`,
+   `node tools/build-search-index.mjs`, `node tools/build-glossary.mjs` и
+   `node tools/build-dashboard.mjs`.
 
 Токены и обязательные элементы страниц описаны в
 `templates/textbook/README.md`. Сам шаблон не редактируй — это общий движок
@@ -215,9 +218,21 @@ topics/<slug>/learning/textbook/
   строку модуля/главы и заглушки будущих уроков), затем пересобери дашборд.
   Ссылку «Глоссарий» отдельным текстовым пунктом меню не добавляй — все
   разделы справочника доступны через сетку кнопок.
-- Имена файлов глав должны следовать `m<две цифры>/l<две цифры>-<слаг>.html`:
-  по ним `book.js` показывает кнопку «Отметить прочитанной» в конце главы и
-  сохраняет локальные отметки чтения/последнюю главу для «Продолжить чтение».
+- Имена файлов уроков: исходник `src/m<две цифры>/l<две цифры>-<слаг>.md`,
+  после сборки — `m<две цифры>/l<две цифры>-<слаг>.html`. По ним `book.js`
+  показывает кнопку «Отметить прочитанной» в конце главы, сохраняет локальные
+  отметки чтения/последнюю главу и добавляет кнопку «Скачать markdown».
+- **Пиши уроки в Markdown, а не в HTML.** Структура файла: front matter
+  (`eyebrow`, `title`, `lede`, `meta`, `page_title`, `mobile_title`,
+  `prev_href`/`prev_title`, `next_href`/`next_title`, `next_disabled`), затем
+  Markdown с директивами `:::definition{...}`, `:::why`, `:::note`,
+  `:::warning`, `:::project`, `:::notebook`, `:::check{question="..."}`,
+  `:::next-steps`, `:::sources`, `:::diagram{caption="..."}`,
+  `:::figure{caption="..." credit="..."}`. Полный синтаксис и примеры —
+  в `templates/textbook/MARKDOWN.md` (и в `learning/textbook/MARKDOWN.md`).
+  У каждого `h2` обязателен `{#id}`; у определения — `id="term-..."`.
+  После правки запусти `node tools/build-lessons.mjs`, затем остальные
+  сборщики. Сгенерированный HTML (`mXX/*.html`) не редактируй руками.
 - Дашборд читает `progress.md`, `review-queue.md`, `diary.md` (если есть),
   `curriculum/index.md`, `learning/lessons/*.md` и список глав. Не добавляй в
   него `teacher-notes.md`, подсказки и служебные заметки; оценки за уроки не

@@ -110,6 +110,7 @@
   const decorateHref = (raw, style, theme) => {
     if (!raw || raw.startsWith("#")) return null;
     if (/^(https?:|mailto:|tel:|javascript:|data:)/i.test(raw)) return null;
+    if (/\.(?:md|markdown|pdf|png|jpe?g|gif|webp|svg|zip)(?:$|\?|#)/i.test(raw)) return null;
     const hashIndex = raw.indexOf("#");
     const beforeHash = hashIndex === -1 ? raw : raw.slice(0, hashIndex);
     const hash = hashIndex === -1 ? "" : raw.slice(hashIndex);
