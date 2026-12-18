@@ -3333,8 +3333,9 @@ details.assessment-all .table-wrap {
 
 .md-download {
   position: fixed;
-  right: 22px;
-  bottom: 70px;
+  left: calc(var(--sidebar-width) + 20px);
+  right: auto;
+  bottom: 22px;
   z-index: 94;
   display: inline-flex;
   align-items: center;
@@ -3388,10 +3389,16 @@ details.assessment-all .table-wrap {
   opacity: 1;
 }
 
+@media (max-width: 960px) {
+  .md-download {
+    left: 12px;
+    right: auto;
+    bottom: 12px;
+  }
+}
+
 @media (max-width: 640px) {
   .md-download {
-    right: 12px;
-    bottom: 62px;
     width: 38px;
     height: 38px;
   }
@@ -3400,4 +3407,9 @@ details.assessment-all .table-wrap {
   .md-download:focus-visible {
     width: 126px;
   }
+}
+
+body.nav-open .md-download {
+  opacity: 0;
+  pointer-events: none;
 }
