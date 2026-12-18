@@ -935,17 +935,27 @@
   const setupSmoothScroll = () => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    if (reducedMotion || coarsePointer) return;
-
     const rootEl = document.documentElement;
+    const maxScroll = () => Math.max(0, rootEl.scrollHeight - window.innerHeight);
+    const clampY = (value) => Math.min(Math.max(value, 0), maxScroll());
+
+    if (reducedMotion || coarsePointer) {
+      const scrollToY = (value) => {
+        window.scrollTo({
+          top: clampY(value),
+          left: 0,
+          behavior: reducedMotion ? "auto" : "smooth",
+        });
+      };
+      const scrollByY = (delta) => scrollToY(window.scrollY + delta);
+      return { scrollToY, scrollByY };
+    }
+
     let current = window.scrollY;
     let target = window.scrollY;
     let rafId = null;
     let animating = false;
     let savedBehavior = null;
-
-    const maxScroll = () => Math.max(0, rootEl.scrollHeight - window.innerHeight);
-    const clampY = (value) => Math.min(Math.max(value, 0), maxScroll());
 
     const finish = () => {
       window.scrollTo(0, target);
@@ -977,6 +987,22 @@
         current = window.scrollY;
       }
       rafId = window.requestAnimationFrame(tick);
+    };
+
+    const scrollToY = (value) => {
+      const next = clampY(value);
+      if (animating) {
+        target = next;
+        return;
+      }
+      current = window.scrollY;
+      target = next;
+      start();
+    };
+
+    const scrollByY = (delta) => {
+      const base = animating ? target : window.scrollY;
+      scrollToY(base + delta);
     };
 
     const findScrollableAncestor = (element) => {
@@ -1033,9 +1059,74 @@
         target = window.scrollY;
       }
     });
+
+    return { scrollToY, scrollByY };
   };
 
-  setupSmoothScroll();
+  const smoothScroll = setupSmoothScroll();
+
+  /* --- Горячие клавиши чтения: J/K и < > -------------------------------- */
+
+  const jumpToHeading = (direction) => {
+    const headings = Array.from(document.querySelectorAll("main h2, main h3")).filter(
+      (el) => !el.closest(".sidebar") && el.offsetParent !== null,
+    );
+    if (!headings.length) return;
+
+    const offset = window.innerWidth <= 960 ? 64 : 24;
+    const anchor = window.scrollY + offset;
+    const tops = headings.map((el) => el.getBoundingClientRect().top + window.scrollY);
+
+    let index = -1;
+    if (direction > 0) {
+      index = tops.findIndex((top) => top > anchor + 2);
+      if (index === -1) return;
+    } else {
+      for (let i = tops.length - 1; i >= 0; i -= 1) {
+        if (tops[i] < anchor - 2) {
+          index = i;
+          break;
+        }
+      }
+      if (index === -1) {
+        smoothScroll.scrollToY(0);
+        return;
+      }
+    }
+    smoothScroll.scrollToY(Math.max(0, tops[index] - offset));
+  };
+
+  const isEditableTarget = (target) =>
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    target instanceof HTMLSelectElement ||
+    (target instanceof HTMLElement && target.isContentEditable);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (isEditableTarget(event.target)) return;
+
+    if (event.code === "KeyJ") {
+      event.preventDefault();
+      smoothScroll.scrollByY(160);
+      return;
+    }
+    if (event.code === "KeyK") {
+      event.preventDefault();
+      smoothScroll.scrollByY(-160);
+      return;
+    }
+
+    const isNextHeading = event.key === ">" || (event.code === "Period" && event.shiftKey);
+    const isPrevHeading = event.key === "<" || (event.code === "Comma" && event.shiftKey);
+    if (isNextHeading) {
+      event.preventDefault();
+      jumpToHeading(1);
+    } else if (isPrevHeading) {
+      event.preventDefault();
+      jumpToHeading(-1);
+    }
+  });
 
   /* --- Локальные отметки чтения и «продолжить чтение» -------------------- */
 
