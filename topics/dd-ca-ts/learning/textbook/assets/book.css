@@ -3450,6 +3450,11 @@ body.nav-open .reading-tools {
   white-space: nowrap;
 }
 
+.keys-hint-sep {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
 .keys-hint kbd {
   display: inline-flex;
   align-items: center;
