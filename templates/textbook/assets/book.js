@@ -362,20 +362,56 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
-  const highlight = (text, query) => {
+  const buildNeedles = (query, terms = []) => {
+    const set = new Set();
+    const add = (value) => {
+      const normalized = normalize(String(value || "")).trim();
+      if (normalized.length >= 2) set.add(normalized);
+    };
+    if (Array.isArray(terms)) terms.forEach(add);
+    add(query);
+    return Array.from(set);
+  };
+
+  const highlightWithNeedles = (text, needles) => {
+    if (!needles.length) return escapeHtml(text);
     const normalized = normalize(text);
-    if (!query) return escapeHtml(text);
     let result = "";
     let cursor = 0;
-    let index = normalized.indexOf(query, cursor);
-    while (index !== -1) {
-      result += escapeHtml(text.slice(cursor, index));
-      result += `<mark>${escapeHtml(text.slice(index, index + query.length))}</mark>`;
-      cursor = index + query.length;
-      index = normalized.indexOf(query, cursor);
+    while (cursor < text.length) {
+      let bestIndex = -1;
+      let bestLength = 0;
+      for (const needle of needles) {
+        const index = normalized.indexOf(needle, cursor);
+        if (index === -1) continue;
+        if (bestIndex === -1 || index < bestIndex || (index === bestIndex && needle.length > bestLength)) {
+          bestIndex = index;
+          bestLength = needle.length;
+        }
+      }
+      if (bestIndex === -1) break;
+      result += escapeHtml(text.slice(cursor, bestIndex));
+      result += `<mark>${escapeHtml(text.slice(bestIndex, bestIndex + bestLength))}</mark>`;
+      cursor = bestIndex + bestLength;
     }
     result += escapeHtml(text.slice(cursor));
     return result;
+  };
+
+  const highlight = (text, query, terms = []) =>
+    highlightWithNeedles(text, buildNeedles(query, terms));
+
+  const findFirstMatch = (text, needles) => {
+    const normalized = normalize(text);
+    let best = { index: -1, length: 0 };
+    for (const needle of needles) {
+      const index = normalized.indexOf(needle);
+      if (index === -1) continue;
+      if (best.index === -1 || index < best.index || (index === best.index && needle.length > best.length)) {
+        best = { index, length: needle.length };
+      }
+    }
+    return best;
   };
 
   if (sidebar && nav) {
@@ -429,13 +465,13 @@
       positionPanel();
     };
 
-    const makeSnippet = (text, query, matchIndex) => {
-      if (matchIndex === -1) {
+    const makeSnippet = (text, needles, matchIndex, matchLength) => {
+      if (matchIndex === -1 || matchLength <= 0) {
         const short = text.length > 150 ? `${text.slice(0, 150).trimEnd()}…` : text;
-        return highlight(short, query);
+        return highlightWithNeedles(short, needles);
       }
       let start = Math.max(0, matchIndex - 65);
-      let end = Math.min(text.length, matchIndex + query.length + 85);
+      let end = Math.min(text.length, matchIndex + matchLength + 85);
       if (start > 0) {
         const space = text.indexOf(" ", start);
         if (space !== -1 && space < matchIndex) start = space + 1;
@@ -445,7 +481,7 @@
         if (space > matchIndex) end = space;
       }
       const piece = `${start > 0 ? "…" : ""}${text.slice(start, end).trim()}${end < text.length ? "…" : ""}`;
-      return highlight(piece, query);
+      return highlightWithNeedles(piece, needles);
     };
 
     const runSearch = () => {
@@ -484,14 +520,15 @@
           const { chapter, section } = doc;
           const title = section.title || chapter.title || "";
           const text = section.text || "";
-          const textIndex = normalize(text).indexOf(query);
-          const titleIndex = normalize(title).indexOf(query);
-          const snippetIndex = textIndex !== -1 ? textIndex : -1;
+          const terms = Array.isArray(result.terms) ? result.terms : [];
+          const needles = buildNeedles(query, terms);
+          const textMatch = findFirstMatch(text, needles);
           ranked.push({
             chapter,
             section,
             title,
-            snippet: makeSnippet(text, query, snippetIndex === -1 && titleIndex !== -1 ? -1 : snippetIndex),
+            terms,
+            snippet: makeSnippet(text, needles, textMatch.index, textMatch.length),
           });
           seen.add(result.id);
         });
@@ -509,13 +546,15 @@
           const textIndex = textN.indexOf(query);
           if (!inTitle && textIndex === -1) return;
           const score = inTitle ? (titleN.startsWith(query) ? 0 : 1) : 2;
+          const needles = buildNeedles(query, []);
           fallbackMatches.push({
             score,
             order: chapterOrder * 1000 + sectionOrder,
             chapter,
             section,
             title,
-            snippet: makeSnippet(section.text || "", query, textIndex),
+            terms: [],
+            snippet: makeSnippet(section.text || "", needles, textIndex, query.length),
           });
           seen.add(key);
         });
@@ -541,7 +580,7 @@
           return `
             <a class="search-result" role="option" data-index="${index}" href="${escapeHtml(href)}">
               <span class="search-result-meta">${escapeHtml(meta)}</span>
-              <span class="search-result-title">${highlight(title, query)}</span>
+              <span class="search-result-title">${highlight(title, query, match.terms || [])}</span>
               <span class="search-result-snippet">${match.snippet}</span>
             </a>
           `;
