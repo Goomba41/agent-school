@@ -3509,3 +3509,26 @@ body.nav-open .reading-tools {
   flex-direction: column;
   justify-content: center;
 }
+
+/* --- Навигация по главам: ровные подписи и обрезанные заголовки ---------- */
+
+.chapter-nav > a,
+.chapter-nav > span {
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.chapter-nav .nav-dir {
+  line-height: 1.3;
+}
+
+.chapter-nav .nav-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+  max-height: 2.7em;
+  word-break: break-word;
+}
