@@ -85,8 +85,9 @@ node tools/build-dashboard.mjs
 - В `<head>`: `theme-init.js` до CSS, затем `book.css` и `brutalist.css`.
 - В конце `<body>`: `reading-state.js`, `vendor/minisearch.js`, `search-index.js`,
   затем `book.js`.
-- Сайдбар: `.brand` с `.brand-mark`, `.brand-title`, `.brand-sub`; `<nav>` с
-  ссылками; ссылка «Справочник → Глоссарий терминов» на `glossary.html`.
+- Сайдбар: `.brand` с `.brand-mark`, `.brand-title`, `.brand-sub`; ссылка
+  `.hub-link` «Все учебники» на `../../../../index.html` (хаб школы); `<nav>` с
+  главами; сетка разделов `.ref-grid` (вставляется `build-dashboard.mjs`).
 - Глава: `<article class="chapter">`, у всех `<h2>` уникальные `id`; определения —
   `.callout--definition` с `id="term-<slug>"`.
 - `glossary.html`: маркеры `<!-- GLOSSARY:START -->` / `<!-- GLOSSARY:END -->`.

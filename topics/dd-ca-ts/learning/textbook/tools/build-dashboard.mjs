@@ -395,6 +395,7 @@ const buildSidebar = (relPath) => {
   });
   inner = inner.replace(/ href="([^"]+)"/g, (match, href) => {
     if (/^(?:https?:|mailto:|tel:|#|data:)/i.test(href)) return match;
+    if (href.startsWith("../../../../")) return ` href="${prefix}${href}"`;
     const clean = href.replace(/^(?:\.\.\/)+/, "").replace(/^\.\//, "");
     return ` href="${prefix}${clean}"`;
   });

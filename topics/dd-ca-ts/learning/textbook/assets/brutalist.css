@@ -1531,3 +1531,25 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook.os-wi
   line-height: 1.2;
   text-transform: uppercase;
 }
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .hub-link {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .hub-link:hover {
+  background: var(--accent);
+  color: #111;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+html[data-style="soft-brutalist"] .hub-link {
+  border-radius: 9px;
+}
