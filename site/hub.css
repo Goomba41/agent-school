@@ -129,3 +129,456 @@ h1 { margin: 0 0 16px; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.08; l
   .topbar-note { display: none; }
   .topic-card { padding: 19px 18px; }
 }
+
+/* --- Карточка темы с прогрессом ------------------------------------------ */
+
+.topic-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+}
+
+.topic-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topic-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+
+.topic-ring {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--progress, 0) * 1%), var(--surface-muted) 0);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.topic-ring::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.topic-ring span {
+  position: relative;
+  z-index: 1;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.topic-progress-caption {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .topic-card {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-progress {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .topic-ring {
+    width: 48px;
+    height: 48px;
+  }
+
+  .topic-ring span {
+    font-size: 10.5px;
+  }
+}
+
+/* --- Панель оформления (как в учебнике) ---------------------------------- */
+
+.prefs {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.prefs-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.prefs-toggle svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.prefs-toggle:hover { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-strong); }
+
+.prefs-panel {
+  width: 276px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.prefs-panel[hidden] { display: none; }
+
+.prefs-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.prefs-panel-title {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prefs-close {
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.prefs-close:hover { background: var(--surface-muted); color: var(--ink); }
+
+.picker-group + .picker-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.theme-picker-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.theme-picker-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.style-name,
+.theme-name {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.style-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.style-option {
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.style-option:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.style-option:hover { border-color: var(--accent-border); color: var(--ink); }
+.style-option[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-strong); }
+
+.theme-swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.theme-swatch {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--sw-bg);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 4px var(--sw-accent);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.theme-swatch:hover { transform: translateY(-1px); }
+.theme-swatch[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 4px var(--sw-accent), 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+
+.theme-swatch[data-theme-id="paper"] { --sw-bg: #f7f5ef; --sw-accent: #1f5c4e; }
+.theme-swatch[data-theme-id="sea"] { --sw-bg: #f2f6f7; --sw-accent: #1e5b6e; }
+.theme-swatch[data-theme-id="plum"] { --sw-bg: #f6f2f6; --sw-accent: #6b3f62; }
+.theme-swatch[data-theme-id="terracotta"] { --sw-bg: #f8f3ee; --sw-accent: #98492c; }
+.theme-swatch[data-theme-id="slate"] { --sw-bg: #f4f5f3; --sw-accent: #34576b; }
+.theme-swatch[data-theme-id="everforest"] { --sw-bg: #2d353b; --sw-accent: #7fbbb3; }
+.theme-swatch[data-theme-id="miasma"] { --sw-bg: #222222; --sw-accent: #78824b; }
+.theme-swatch[data-theme-id="nord"] { --sw-bg: #2e3440; --sw-accent: #81a1c1; }
+.theme-swatch[data-theme-id="gruvbox"] { --sw-bg: #282828; --sw-accent: #7daea3; }
+.theme-swatch[data-theme-id="kanagawa"] { --sw-bg: #1f1f28; --sw-accent: #dcd7ba; }
+
+@media (max-width: 640px) {
+  .prefs { right: 12px; bottom: 12px; }
+  .prefs-panel { width: min(276px, calc(100vw - 24px)); }
+  .prefs-toggle span { display: none; }
+  .prefs-toggle { padding: 11px; }
+}
+
+/* --- Необрутализм и мягкий необрутализм для хаба ------------------------- */
+
+html[data-style="brutalist"] * {
+  border-radius: 0 !important;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .brand-mark {
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: #111;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .brand {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topbar-note {
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .eyebrow {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: #111;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) h1 {
+  font-weight: 820;
+  letter-spacing: -0.03em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .section-head {
+  border-bottom: 3px solid var(--ink);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .section-head h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .section-head span {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topic-card {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topic-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topic-slug,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topic-progress-caption {
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topic-arrow {
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 22px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topic-meta span {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topic-ring {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topic-ring::before {
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .topic-ring span {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .site-footer {
+  border-top: 3px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-toggle {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 13px;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-toggle:hover {
+  background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-panel {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-panel-title {
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .prefs-close {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .picker-group + .picker-group {
+  border-top: 2px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-picker-label,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .style-name,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-name {
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .style-option {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .style-option[aria-pressed="true"] {
+  background: var(--accent);
+  color: #111;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch {
+  border: 2px solid var(--ink);
+  box-shadow: none;
+  background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-accent) 50%);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .theme-swatch[aria-pressed="true"] {
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+html[data-style="soft-brutalist"] .topic-card { border-radius: 18px; }
+html[data-style="soft-brutalist"] .brand-mark { border-radius: 10px; }
+html[data-style="soft-brutalist"] .eyebrow { border-radius: 8px; }
+html[data-style="soft-brutalist"] .topic-meta span { border-radius: 999px; }
+html[data-style="soft-brutalist"] .prefs-toggle { border-radius: 999px; }
+html[data-style="soft-brutalist"] .prefs-panel { border-radius: 18px; }
+html[data-style="soft-brutalist"] .style-option { border-radius: 10px; }
+html[data-style="soft-brutalist"] .theme-swatch { border-radius: 9px; }
+html[data-style="soft-brutalist"] .topic-ring { border-radius: 50%; }
+html[data-style="soft-brutalist"] .topic-ring::before { border-radius: 50%; }

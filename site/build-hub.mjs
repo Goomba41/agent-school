@@ -57,6 +57,20 @@ const countFiles = (dir, extension) => {
   return count;
 };
 
+const readProgress = (topicDir, fallbackModules) => {
+  const progressMd = readText(path.join(topicDir, "learning", "state", "progress.md"));
+  const rows = [];
+  for (const line of progressMd.split(/\r?\n/)) {
+    if (!/^\|\s*M\d{2}\s*\|/.test(line)) continue;
+    const cells = line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim().replace(/`/g, ""));
+    if (cells.length >= 5) rows.push({ id: cells[0], status: cells[2], credit: cells[4] });
+  }
+  const total = Math.max(rows.length, fallbackModules || 0);
+  const completed = rows.filter((row) => row.status === "credited" || /заверш[её]н/i.test(row.credit)).length;
+  const percent = total ? Math.round((completed / total) * 100) : 0;
+  return { total, completed, percent };
+};
+
 const cards = topics.map((topic) => {
   const topicDir = path.join(root, "topics", topic.slug);
   const textbookIndex = path.join(topicDir, "learning", "textbook", "index.html");
@@ -69,13 +83,16 @@ const cards = topics.map((topic) => {
   const modules = countFiles(path.join(topicDir, "curriculum", "modules"), ".md");
   const chapters = countFiles(path.join(topicDir, "learning", "textbook", "src"), ".md");
   const href = `topics/${topic.slug}/learning/textbook/index.html`;
+  const progress = readProgress(topicDir, modules);
 
   if (!exists) {
     return `        <span class="topic-card is-disabled">
-          <div class="topic-top"><span class="topic-slug">${escapeHtml(topic.slug)}</span><span class="topic-arrow" aria-hidden="true">→</span></div>
-          <h3>${escapeHtml(title)}</h3>
-          <p class="topic-desc">${escapeHtml(description)}</p>
-          <div class="topic-meta"><span>Учебник скоро появится</span></div>
+          <div class="topic-content">
+            <div class="topic-top"><span class="topic-slug">${escapeHtml(topic.slug)}</span><span class="topic-arrow" aria-hidden="true">→</span></div>
+            <h3>${escapeHtml(title)}</h3>
+            <p class="topic-desc">${escapeHtml(description)}</p>
+            <div class="topic-meta"><span>Учебник скоро появится</span></div>
+          </div>
         </span>`;
   }
 
@@ -86,10 +103,16 @@ const cards = topics.map((topic) => {
   ].filter(Boolean);
 
   return `        <a class="topic-card" href="${escapeHtml(href)}">
-          <div class="topic-top"><span class="topic-slug">${escapeHtml(topic.slug)}</span><span class="topic-arrow" aria-hidden="true">→</span></div>
-          <h3>${escapeHtml(title)}</h3>
-          <p class="topic-desc">${escapeHtml(description)}</p>
-          <div class="topic-meta">${meta.map((item) => `<span>${escapeHtml(item)}</span>`).join("")}</div>
+          <div class="topic-content">
+            <div class="topic-top"><span class="topic-slug">${escapeHtml(topic.slug)}</span><span class="topic-arrow" aria-hidden="true">→</span></div>
+            <h3>${escapeHtml(title)}</h3>
+            <p class="topic-desc">${escapeHtml(description)}</p>
+            <div class="topic-meta">${meta.map((item) => `<span>${escapeHtml(item)}</span>`).join("")}</div>
+          </div>
+          <div class="topic-progress" role="img" aria-label="Пройдено ${progress.percent}% курса: ${progress.completed} из ${progress.total} модулей" title="Пройдено ${progress.completed} из ${progress.total} модулей">
+            <div class="topic-ring" style="--progress:${progress.percent}"><span>${progress.percent}%</span></div>
+            <span class="topic-progress-caption">${progress.completed} из ${progress.total} модулей</span>
+          </div>
         </a>`;
 });
 
