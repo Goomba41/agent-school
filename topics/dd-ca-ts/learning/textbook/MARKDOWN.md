@@ -72,7 +72,7 @@ next_disabled: false
 
 ```markdown
 :::why
-Зачем это важно.
+Почему это важно.
 :::
 
 :::project

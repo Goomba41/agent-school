@@ -3877,3 +3877,122 @@ body.nav-open .reading-tools {
     opacity: 1;
   }
 }
+
+/* --- «Что записать в тетрадь» как окно ОС -------------------------------- */
+
+.notebook.os-window {
+  margin: 34px 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.notebook.os-window .win-bar {
+  background: var(--warm-soft);
+  border-bottom-color: var(--warm-border);
+}
+
+.notebook.os-window .win-bar h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.notebook.os-window .win-body {
+  padding: 16px 20px;
+}
+
+.notebook .win-body > p {
+  margin: 0 0 14px;
+  padding-left: 0;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+
+.notebook .win-body > p:last-child {
+  margin-bottom: 0;
+}
+
+.notebook .win-body > ul {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.notebook .win-body > ul > li {
+  position: relative;
+  margin: 0;
+  padding-left: 30px;
+}
+
+.notebook .win-body > ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.notebook .win-body > ul > li > p {
+  margin: 0;
+}
+
+.notebook .win-body > ul > li > p + p {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* --- Диаграммы и изображения как окна ОС --------------------------------- */
+
+.diagram.os-window,
+.figure.os-window {
+  margin: 28px 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.diagram.os-window .win-bar,
+.figure.os-window .win-bar {
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent-border);
+}
+
+.diagram.os-window .diagram-inner {
+  padding: 16px 18px;
+}
+
+.diagram.os-window .diagram-toolbar {
+  top: 44px;
+  right: 10px;
+}
+
+.diagram.os-window figcaption,
+.figure.os-window figcaption {
+  margin: 0;
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.figure.os-window .figure-body {
+  padding: 16px 18px;
+}
+
+.figure.os-window .figure-body p {
+  margin: 0;
+}

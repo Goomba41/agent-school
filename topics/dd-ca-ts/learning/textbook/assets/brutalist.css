@@ -1459,3 +1459,46 @@ html[data-style="soft-brutalist"] .os-window {
 html[data-style="soft-brutalist"] .win-bar {
   border-radius: 14px 14px 0 0;
 }
+
+/* --- Тетрадь, диаграммы и изображения как окна ОС в необрутализме -------- */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook.os-window,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram.os-window,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .figure.os-window {
+  margin: 28px 0;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook.os-window {
+  margin: 34px 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook.os-window .win-bar h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook .win-body > p {
+  padding-left: 0;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook .win-body > ul > li::before {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram.os-window .win-bar,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .figure.os-window .win-bar {
+  background: var(--accent-soft);
+  border-bottom: 2px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram.os-window figcaption,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .figure.os-window figcaption {
+  border-top: 2px solid var(--ink);
+}

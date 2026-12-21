@@ -225,7 +225,7 @@ const DIRECTIVE_NAMES = new Set([
 ]);
 
 const CALLOUT_NAMES = {
-  why: { cls: "callout--why", label: "Зачем это важно" },
+  why: { cls: "callout--why", label: "Почему это важно" },
   note: { cls: "callout--note", label: "Заметка" },
   warning: { cls: "callout--warning", label: "Обрати внимание" },
   project: { cls: "callout--project", label: "В проекте" },
@@ -322,8 +322,9 @@ const customDirectives = (md) => {
 
     if (name === "notebook") {
       const id = attrs.id || "notebook-title";
-      return `<section class="notebook" aria-labelledby="${esc(id)}">
-<h2 id="${esc(id)}">${md.renderInline(attrs.title || "Что записать в тетрадь")}</h2>
+      return `<section class="notebook os-window" aria-labelledby="${esc(id)}">
+<div class="win-bar"><h2 id="${esc(id)}" class="win-title">${md.renderInline(attrs.title || "Что записать в тетрадь")}</h2>${WIN_DOTS}</div>
+<div class="win-body notebook-body">
 `;
     }
 
@@ -350,12 +351,16 @@ const customDirectives = (md) => {
     }
 
     if (name === "figure") {
-      return '<figure class="figure">\n';
+      return `<figure class="figure os-window">
+<div class="win-bar"><span class="win-title">Изображение</span>${WIN_DOTS}</div>
+<div class="win-body figure-body">
+`;
     }
 
     if (name === "diagram") {
       const staticAttr = attrs.static ? " data-static" : "";
-      return `<figure class="diagram"${staticAttr}>
+      return `<figure class="diagram os-window"${staticAttr}>
+<div class="win-bar"><span class="win-title">Схема</span>${WIN_DOTS}</div>
 <div class="diagram-inner">
 `;
     }
@@ -368,7 +373,8 @@ const customDirectives = (md) => {
     const esc = md.utils.escapeHtml;
 
     if (name === "definition" || CALLOUT_NAMES[name]) return "</div>\n</div>\n";
-    if (name === "notebook" || name === "next-steps" || name === "sources") return "</section>\n";
+    if (name === "notebook") return "</div>\n</section>\n";
+    if (name === "next-steps" || name === "sources") return "</section>\n";
     if (name === "check") return "</div>\n</details>\n";
     if (name === "figure") {
       const credit = attrs.credit
@@ -377,7 +383,7 @@ const customDirectives = (md) => {
       const caption = attrs.caption
         ? `<figcaption>${md.renderInline(attrs.caption)}${credit}</figcaption>\n`
         : "";
-      return `${caption}</figure>\n`;
+      return `</div>\n${caption}</figure>\n`;
     }
     if (name === "diagram") {
       const caption = attrs.caption ? `<figcaption>${md.renderInline(attrs.caption)}</figcaption>\n` : "";
