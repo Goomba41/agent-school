@@ -3996,3 +3996,63 @@ body.nav-open .reading-tools {
 .figure.os-window .figure-body p {
   margin: 0;
 }
+
+/* --- Единый заголовок окон и «Что сделать» как окно ОС ------------------- */
+
+.os-window .win-bar .win-title {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.next-steps.os-window {
+  margin: 32px 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.next-steps.os-window .win-bar {
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent-border);
+}
+
+.next-steps.os-window .win-bar h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.next-steps.os-window .win-body {
+  padding: 16px 20px;
+}
+
+.next-steps.os-window .win-body > :first-child {
+  margin-top: 0;
+}
+
+.next-steps.os-window .win-body > :last-child {
+  margin-bottom: 0;
+}
+
+.terminal-window.os-window .win-bar .win-title {
+  text-transform: none;
+  letter-spacing: 0.03em;
+  font-weight: 650;
+  opacity: 0.85;
+}

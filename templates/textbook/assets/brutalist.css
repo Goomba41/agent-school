@@ -1502,3 +1502,32 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .diagram.os-win
 html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .figure.os-window figcaption {
   border-top: 2px solid var(--ink);
 }
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .next-steps.os-window {
+  margin: 32px 0;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .next-steps.os-window .win-bar {
+  background: var(--accent-soft);
+  border-bottom: 2px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .os-window .win-bar .win-title,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .next-steps.os-window .win-bar h2,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .notebook.os-window .win-bar h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}

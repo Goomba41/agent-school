@@ -338,8 +338,9 @@ const customDirectives = (md) => {
 
     if (name === "next-steps") {
       const id = attrs.id || "next-title";
-      return `<section class="next-steps" aria-labelledby="${esc(id)}">
-<h2 id="${esc(id)}">${md.renderInline(attrs.title || "Что сделать до следующей сессии")}</h2>
+      return `<section class="next-steps os-window" aria-labelledby="${esc(id)}">
+<div class="win-bar"><h2 id="${esc(id)}" class="win-title">${md.renderInline(attrs.title || "Что сделать до следующей сессии")}</h2>${WIN_DOTS}</div>
+<div class="win-body">
 `;
     }
 
@@ -373,8 +374,8 @@ const customDirectives = (md) => {
     const esc = md.utils.escapeHtml;
 
     if (name === "definition" || CALLOUT_NAMES[name]) return "</div>\n</div>\n";
-    if (name === "notebook") return "</div>\n</section>\n";
-    if (name === "next-steps" || name === "sources") return "</section>\n";
+    if (name === "notebook" || name === "next-steps") return "</div>\n</section>\n";
+    if (name === "sources") return "</section>\n";
     if (name === "check") return "</div>\n</details>\n";
     if (name === "figure") {
       const credit = attrs.credit
