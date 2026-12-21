@@ -1,0 +1,18 @@
+{
+  "name": "agent-school",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Универсальная «школа с агентами» для OpenCode: темы, программа, занятия, задания, экзамены и HTML-учебники.",
+  "type": "module",
+  "scripts": {
+    "build": "node site/build-all.mjs",
+    "build:pages": "node site/build-pages.mjs",
+    "validate": "node site/validate.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "shiki": "^4.7.0"
+  }
+}

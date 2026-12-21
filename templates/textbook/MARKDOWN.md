@@ -16,6 +16,8 @@ HTML-главы в `learning/textbook/mXX/*.html` — сгенерированн
 ---
 eyebrow: M01 · Урок 2
 title: Карта контекстов и интеграция
+nav_title: Карта контекстов и интеграция
+summary: Короткое описание для карточки на главной странице.
 lede: Короткое вступление курса в 1–2 предложения.
 meta:
   - ≈ 20 минут чтения
@@ -23,16 +25,14 @@ meta:
   - M01.L02
 page_title: M01.L02 · Карта контекстов и интеграция
 mobile_title: M01.L02 · Карта контекстов
-prev_href: m01/l01-subdomains-contexts-language.html
-prev_title: M01.L01 · Субдомены, ограниченные контексты, единый язык
-next_href: m01/l03-strategic-modeling.html
-next_title: M01.L03 · Стратегическое моделирование
-next_disabled: false
 ---
 ```
 
-`prev_href`/`next_href` — пути от корня учебника; `next_href` можно оставить
-пустым, тогда выводится заглушка с `next_title` (`next_disabled: true`).
+Обязательные поля — `eyebrow`, `title`, `lede`. `nav_title` — короткая подпись
+в оглавлении (по умолчанию `title`), `summary` — текст карточки на главной
+(по умолчанию `lede`). `prev_href`/`next_href` больше не задаются: переходы
+«предыдущая/следующая глава» и оглавление строятся автоматически по манифесту
+из `src/` и таблиц уроков в `curriculum/modules/*.md`.
 
 ## Обычный Markdown
 
@@ -191,6 +191,13 @@ node tools/build-lessons.mjs
 node tools/build-search-index.mjs
 node tools/build-glossary.mjs
 node tools/build-dashboard.mjs
+node tools/build-index.mjs
+```
+
+Из корня школы всё сразу (все темы, хаб и проверка ссылок/якорей):
+
+```sh
+node site/build-all.mjs
 ```
 
 Кнопка «Скачать главу в Markdown» и горячие клавиши чтения появляются на каждой

@@ -1,0 +1,23 @@
+{
+  "slug": "dd-ca-ts",
+  "brandMark": "DDD",
+  "shortTitle": "DDD + Clean Architecture",
+  "subtitle": "Учебник · TypeScript",
+  "hubHref": "../../../../index.html",
+  "footer": "Учебник темы <code>dd-ca-ts</code>. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.",
+  "moduleLabels": {
+    "M00": "Введение",
+    "M01": "M01 · Стратегический DDD"
+  },
+  "moduleSections": {
+    "M00": "Введение",
+    "M01": "M01 · Стратегический DDD и границы предметной области"
+  },
+  "index": {
+    "pageTitle": "Учебник — DDD + Clean Architecture на TypeScript",
+    "mobileTitle": "Учебник · DDD + Clean Architecture",
+    "eyebrow": "Учебник · dd-ca-ts",
+    "title": "DDD + Clean Architecture на TypeScript",
+    "lede": "Курс о том, как проектировать домен так, чтобы бизнес-правила жили в центре системы, а фреймворки, база данных и интерфейс оставались заменяемым окружением. Предмет изучения — DDD и Clean Architecture на TypeScript; «Семейная книга рецептов» — лишь практический проект-полигон, а не тема учебника."
+  }
+}

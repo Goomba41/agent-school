@@ -24,8 +24,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build hub
-        run: node site/build-hub.mjs
+          cache: npm
+      - name: Install build dependencies
+        run: npm ci
+      - name: Build and validate textbooks and hub
+        run: node site/build-all.mjs
       - name: Assemble static site
         run: node site/build-pages.mjs
       - name: Configure Pages

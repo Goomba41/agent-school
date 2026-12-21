@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <title>M01.L01 · Субдомены, ограниченные контексты, единый язык</title>
-  <script src="../assets/theme-init.js"></script>
-  <link rel="stylesheet" href="../assets/book.css">
-  <link rel="stylesheet" href="../assets/brutalist.css">
+  <script src="../assets/theme-init.js?v=a54eae44e0"></script>
+  <link rel="stylesheet" href="../assets/book.css?v=809e9f1c87">
+  <link rel="stylesheet" href="../assets/brutalist.css?v=71efa49b89">
 </head>
 <body>
   <!-- Сгенерировано из src/m01/l01-subdomains-contexts-language.md. Не редактируйте вручную; правьте Markdown-источник и пересоберите: node tools/build-lessons.mjs -->
@@ -45,7 +45,7 @@
         </div>
 
       <nav>
-<div class="nav-module">
+        <div class="nav-module">
           <p class="nav-module-label">Введение</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="../m00/intro.html"><span class="nav-id">M00</span><span>Как устроен курс</span></a></li>
@@ -57,8 +57,8 @@
           <ul class="nav-list">
             <li><a class="nav-link is-active" aria-current="page" href="../m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
             <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
-            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование</span></span></li>
-            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и архитектура</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование «Семейной книги рецептов»</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и требования к архитектуре</span></span></li>
           </ul>
         </div>
       </nav>
@@ -71,7 +71,7 @@
     <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
 
     <main class="content" id="content">
-      <article class="chapter">
+<article class="chapter">
         <header class="chapter-header">
           <p class="eyebrow">M01 · Урок 1</p>
           <h1>Субдомены, ограниченные контексты, единый язык</h1>
@@ -266,13 +266,13 @@
 <div class="win-bar code-title"><span class="win-title">псевдокод · одна модель пытается уместить все контексты</span><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
 <pre><code class="language-ts"><span class="tok-comment">// Так делать не надо: в одном типе смешаны языки разных контекстов</span>
 <span class="tok-keyword">type</span> <span class="tok-type">Recipe</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
-  id<span class="tok-punct">:</span> <span class="tok-type">string</span>
-  title<span class="tok-punct">:</span> <span class="tok-type">string</span>
-  servings<span class="tok-punct">:</span> <span class="tok-type">number</span>          <span class="tok-comment">// базовые порции? план? факт? непонятно</span>
-  plannedServings<span class="tok-punct">?:</span> <span class="tok-type">number</span>  <span class="tok-comment">// нужно только плану меню</span>
-  actualServings<span class="tok-punct">?:</span> <span class="tok-type">number</span>   <span class="tok-comment">// нужно только журналу</span>
-  cookedAt<span class="tok-punct">?:</span> <span class="tok-type">string</span>         <span class="tok-comment">// нужно только журналу</span>
-  ownerRole<span class="tok-punct">?:</span> <span class="tok-string">'owner'</span> <span class="tok-punct">|</span> <span class="tok-string">'editor'</span> <span class="tok-punct">|</span> <span class="tok-string">'viewer'</span> <span class="tok-comment">// а это про семью</span>
+  id<span class="tok-punct">: </span><span class="tok-type">string</span>
+  title<span class="tok-punct">: </span><span class="tok-type">string</span>
+  servings<span class="tok-punct">: </span><span class="tok-type">number</span>          <span class="tok-comment">// базовые порции? план? факт? непонятно</span>
+  plannedServings<span class="tok-punct">?: </span><span class="tok-type">number</span>  <span class="tok-comment">// нужно только плану меню</span>
+  actualServings<span class="tok-punct">?: </span><span class="tok-type">number</span>   <span class="tok-comment">// нужно только журналу</span>
+  cookedAt<span class="tok-punct">?: </span><span class="tok-type">string</span>         <span class="tok-comment">// нужно только журналу</span>
+  ownerRole<span class="tok-punct">?: </span><span class="tok-string">'owner'</span><span class="tok-punct"> | </span><span class="tok-string">'editor'</span><span class="tok-punct"> | </span><span class="tok-string">'viewer'</span> <span class="tok-comment">// а это про семью</span>
 <span class="tok-punct">}</span>
 <span class="terminal-cursor" aria-hidden="true"></span></code></pre>
 </div>
@@ -281,25 +281,25 @@
 <div class="win-bar code-title"><span class="win-title">псевдокод · один термин в разных контекстах</span><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
 <pre><code class="language-ts"><span class="tok-comment">// recipes: рецепт — документ</span>
 <span class="tok-keyword">type</span> <span class="tok-type">Recipe</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
-  id<span class="tok-punct">:</span> <span class="tok-type">string</span>
-  title<span class="tok-punct">:</span> <span class="tok-type">string</span>
-  servings<span class="tok-punct">:</span> <span class="tok-type">number</span>   <span class="tok-comment">// на сколько порций рассчитан рецепт</span>
-  ingredients<span class="tok-punct">:</span> <span class="tok-type">Ingredient</span><span class="tok-punct">[]</span>
-  steps<span class="tok-punct">:</span> <span class="tok-type">string</span><span class="tok-punct">[]</span>
+  id<span class="tok-punct">: </span><span class="tok-type">string</span>
+  title<span class="tok-punct">: </span><span class="tok-type">string</span>
+  servings<span class="tok-punct">: </span><span class="tok-type">number</span>   <span class="tok-comment">// на сколько порций рассчитан рецепт</span>
+  ingredients<span class="tok-punct">: </span><span class="tok-type">Ingredient</span>[]
+  steps<span class="tok-punct">: </span><span class="tok-type">string</span>[]
 <span class="tok-punct">}</span>
 
 <span class="tok-comment">// meal-planning: строка плана ссылается на рецепт</span>
 <span class="tok-keyword">type</span> <span class="tok-type">MealPlanEntry</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
-  recipeId<span class="tok-punct">:</span> <span class="tok-type">string</span>
-  date<span class="tok-punct">:</span> <span class="tok-type">string</span>
-  plannedServings<span class="tok-punct">:</span> <span class="tok-type">number</span> <span class="tok-comment">// сколько порций планируем приготовить</span>
+  recipeId<span class="tok-punct">: </span><span class="tok-type">string</span>
+  date<span class="tok-punct">: </span><span class="tok-type">string</span>
+  plannedServings<span class="tok-punct">: </span><span class="tok-type">number</span> <span class="tok-comment">// сколько порций планируем приготовить</span>
 <span class="tok-punct">}</span>
 
 <span class="tok-comment">// cooking-journal: запись о факте приготовления</span>
 <span class="tok-keyword">type</span> <span class="tok-type">CookingEntry</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
-  recipeId<span class="tok-punct">:</span> <span class="tok-type">string</span>
-  cookedAt<span class="tok-punct">:</span> <span class="tok-type">string</span>
-  actualServings<span class="tok-punct">:</span> <span class="tok-type">number</span> <span class="tok-comment">// сколько порций получилось на самом деле</span>
+  recipeId<span class="tok-punct">: </span><span class="tok-type">string</span>
+  cookedAt<span class="tok-punct">: </span><span class="tok-type">string</span>
+  actualServings<span class="tok-punct">: </span><span class="tok-type">number</span> <span class="tok-comment">// сколько порций получилось на самом деле</span>
 <span class="tok-punct">}</span>
 <span class="terminal-cursor" aria-hidden="true"></span></code></pre>
 </div>
@@ -442,8 +442,8 @@
   </div>
 
   <script src="../assets/reading-state.js"></script>
-  <script src="../assets/vendor/minisearch.js"></script>
-  <script src="../assets/search-index.js"></script>
-  <script src="../assets/book.js"></script>
+  <script src="../assets/vendor/minisearch.js?v=03c27931eb"></script>
+  <script src="../assets/search-index.js?v=ac3c1b2715"></script>
+  <script src="../assets/book.js?v=16ea554589"></script>
 </body>
 </html>

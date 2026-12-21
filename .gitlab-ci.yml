@@ -5,7 +5,8 @@ pages:
   stage: deploy
   image: node:22-alpine
   script:
-    - node site/build-hub.mjs
+    - npm ci
+    - node site/build-all.mjs
     - node site/build-pages.mjs
   artifacts:
     paths:

@@ -1,9 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildManifest } from "./lib/manifest.mjs";
+import { createShell } from "./lib/shell.mjs";
+import { stampBookAssets } from "./lib/cache-bust.mjs";
 
 const bookRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const topicRoot = path.resolve(bookRoot, "..", "..");
+const manifest = buildManifest(bookRoot);
+const { config } = manifest;
+const { renderShell } = createShell({ manifest, bookRoot });
 const slug = path.basename(topicRoot);
 const stateDir = path.join(topicRoot, "learning", "state");
 const lessonsDir = path.join(topicRoot, "learning", "lessons");
@@ -13,24 +19,6 @@ const now = new Date();
 const pad = (value) => String(value).padStart(2, "0");
 const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 const generatedAt = `${today} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-
-const refPages = [
-  { file: "progress.html", label: "Обзор", title: "Обзор обучения", icon: "overview" },
-  { file: "course.html", label: "Курс", title: "Курс и главы", icon: "course" },
-  { file: "grades.html", label: "Дневник", title: "Дневник успеваемости", icon: "grades" },
-  { file: "journal.html", label: "Журнал", title: "Журнал занятий", icon: "journal" },
-  { file: "review.html", label: "Повторение", title: "Повторение", icon: "review" },
-  { file: "glossary.html", label: "Глоссарий", title: "Глоссарий терминов", icon: "glossary" },
-];
-
-const icons = {
-  overview: `<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>`,
-  course: `<path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2Z"/><path d="M9 4v14M15 6v14"/>`,
-  grades: `<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 12 2 2 4-4"/>`,
-  journal: `<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>`,
-  review: `<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>`,
-  glossary: `<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h12"/><path d="M9 8h6M9 12h6"/>`,
-};
 
 const escapeHtml = (value) =>
   String(value ?? "")
@@ -228,37 +216,12 @@ fs.writeFileSync(
   "utf8",
 );
 
-const htmlFiles = [];
-const walkHtml = (dir) => {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === "assets" || entry.name === "tools") continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkHtml(full);
-    else if (entry.isFile() && entry.name.endsWith(".html")) htmlFiles.push(full);
-  }
-};
-walkHtml(bookRoot);
-
-const chapters = [];
-for (const file of htmlFiles) {
-  const html = fs.readFileSync(file, "utf8");
-  const articleMatch = html.match(/<article class="chapter">([\s\S]*?)<\/article>/i);
-  if (!articleMatch) continue;
-  const relPath = path.relative(bookRoot, file).split(path.sep).join("/");
-  const match = relPath.match(/^(m\d{2})\/(l\d{2})-[^/]+\.html$/i);
-  if (!match) continue;
-  const header = articleMatch[1].match(/<header class="chapter-header">[\s\S]*?<\/header>/i);
-  const headerHtml = header ? header[0] : "";
-  const label = (headerHtml.match(/<p class="eyebrow">([\s\S]*?)<\/p>/i) || [])[1] || "";
-  const title = (headerHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "";
-  chapters.push({
-    id: `${match[1].toUpperCase()}.${match[2].toUpperCase()}`,
-    label: label.replace(/<[^>]+>/g, "").trim(),
-    title: title.replace(/<[^>]+>/g, "").trim(),
-    url: relPath,
-  });
-}
-chapters.sort((a, b) => a.url.localeCompare(b.url, "en"));
+const chapters = manifest.chapters.map((chapter) => ({
+  id: chapter.id,
+  label: chapter.eyebrow,
+  title: chapter.title,
+  url: chapter.htmlRel,
+}));
 const chapterById = new Map(chapters.map((chapter) => [chapter.id, chapter]));
 
 const lessonNotes = [];
@@ -351,57 +314,6 @@ const verdictStatus = (raw) => {
   return verdictMap[key] || { label: key || "—", cls: "is-muted" };
 };
 
-/* ------------------------------- Сайдбар ---------------------------------- */
-
-const indexPath = path.join(bookRoot, "index.html");
-let indexHtml = fs.readFileSync(indexPath, "utf8");
-const asideRe = /<aside\b[^>]*class="sidebar"[^>]*>([\s\S]*?)<\/aside>/i;
-const indexAsideMatch = indexHtml.match(asideRe);
-if (!indexAsideMatch) throw new Error("В index.html не найден сайдбар .sidebar");
-
-const iconSvg = (name) =>
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || ""}</svg>`;
-
-const refGridHtml = `        <div class="ref-grid" role="group" aria-label="Справочник и прогресс">
-${refPages
-  .map(
-    (page) =>
-      `          <a class="ref-tile" href="${page.file}" title="${escapeHtml(page.title)}" aria-label="${escapeHtml(page.title)}">${iconSvg(page.icon)}<span>${escapeHtml(page.label)}</span></a>`,
-  )
-  .join("\n")}
-        </div>`;
-
-let sourceInner = indexAsideMatch[1].replace(/\s*<div class="ref-grid"[\s\S]*?<\/div>\s*/i, "\n");
-const navMatch = sourceInner.match(/<nav>([\s\S]*?)<\/nav>/i);
-if (!navMatch) throw new Error("В сайдбаре index.html не найден <nav>");
-sourceInner = sourceInner.replace(navMatch[0], `${refGridHtml}\n\n      ${navMatch[0]}`);
-
-const updatedIndexHtml = indexHtml.replace(indexAsideMatch[0], indexAsideMatch[0].replace(indexAsideMatch[1], sourceInner));
-if (updatedIndexHtml !== indexHtml) fs.writeFileSync(indexPath, updatedIndexHtml, "utf8");
-
-const buildSidebar = (relPath) => {
-  const depth = relPath.split("/").length - 1;
-  const prefix = "../".repeat(depth);
-  let inner = sourceInner;
-  inner = inner.replace(/ class="([^"]*)"/g, (match, classes) => {
-    const tokens = classes.split(/\s+/).filter((token) => token && token !== "is-active");
-    return ` class="${tokens.join(" ")}"`;
-  });
-  inner = inner.replace(/\s+aria-current="page"/g, "");
-  inner = inner.replace(/<a class="(nav-link|ref-tile)" href="([^"]+)"/g, (match, cls, href) => {
-    const normalized = href.replace(/^\.\//, "");
-    if (normalized === relPath) return `<a class="${cls} is-active" aria-current="page" href="${href}"`;
-    return match;
-  });
-  inner = inner.replace(/ href="([^"]+)"/g, (match, href) => {
-    if (/^(?:https?:|mailto:|tel:|#|data:)/i.test(href)) return match;
-    if (href.startsWith("../../../../")) return ` href="${prefix}${href}"`;
-    const clean = href.replace(/^(?:\.\.\/)+/, "").replace(/^\.\//, "");
-    return ` href="${prefix}${clean}"`;
-  });
-  return `<aside class="sidebar" id="sidebar" aria-label="Оглавление учебника">${inner}</aside>`;
-};
-
 /* ------------------------------ Страницы ---------------------------------- */
 
 const currentModuleId = cleanCell(getField(progressFields, "Текущий модуль")) || "—";
@@ -412,36 +324,7 @@ const currentModuleName =
 const currentModuleStatus = moduleStatus(getField(progressFields, "Статус модуля"));
 
 const pageShell = ({ relPath, title, eyebrow, heading, lede, metaHtml = "", content }) => {
-  return `<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <title>${escapeHtml(title)} — Учебник</title>
-  <script src="assets/theme-init.js"></script>
-  <link rel="stylesheet" href="assets/book.css">
-  <link rel="stylesheet" href="assets/brutalist.css">
-</head>
-<body>
-  <a class="skip-link" href="#content">К содержанию</a>
-
-  <header class="mobile-bar">
-    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
-      <span aria-hidden="true">☰</span> Оглавление
-    </button>
-    <span class="mobile-bar-title">${escapeHtml(title)}</span>
-  </header>
-
-  <div class="layout">
-    ${buildSidebar(relPath)}
-
-    <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
-
-    <main class="content" id="content">
-      <div class="book-page dashboard">
-        <header class="book-hero">
+  const body = `<header class="book-hero">
           <p class="eyebrow">${escapeHtml(eyebrow)}</p>
           <h1>${escapeHtml(heading)}</h1>
           <p class="lede">${lede}</p>
@@ -451,22 +334,15 @@ const pageShell = ({ relPath, title, eyebrow, heading, lede, metaHtml = "", cont
           </ul>
         </header>
 
-${content}
-
-        <footer class="book-footer">
-          <p>Учебник темы <code>${escapeHtml(slug)}</code>. Данные собраны из файлов школы на ${escapeHtml(generatedAt)}. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
-        </footer>
-      </div>
-    </main>
-  </div>
-
-  <script src="assets/reading-state.js"></script>
-  <script src="assets/vendor/minisearch.js"></script>
-  <script src="assets/search-index.js"></script>
-  <script src="assets/book.js"></script>
-</body>
-</html>
-`;
+${content}`;
+  return renderShell({
+    relPath,
+    title: `${title} — Учебник`,
+    mobileTitle: title,
+    content: body,
+    containerClass: "book-page dashboard",
+    footer: `Учебник темы <code>${escapeHtml(slug)}</code>. Данные собраны из файлов школы на ${escapeHtml(generatedAt)}. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.`,
+  });
 };
 
 /* --- 1. Обзор ------------------------------------------------------------ */
@@ -912,51 +788,7 @@ for (const [name, html] of outputs) {
   fs.writeFileSync(path.join(bookRoot, name), html, "utf8");
 }
 
-/* --- Синхронизируем сайдбар (с сеткой-справочником) на всех страницах --- */
-
-const currentHtmlFiles = [];
-walkHtml(bookRoot);
-for (const file of htmlFiles) currentHtmlFiles.push(file);
-
-for (const file of currentHtmlFiles) {
-  const relPath = path.relative(bookRoot, file).split(path.sep).join("/");
-  let html = fs.readFileSync(file, "utf8");
-  const match = html.match(asideRe);
-  if (!match) continue;
-  const sidebar = buildSidebar(relPath);
-  let nextHtml = html.replace(match[0], sidebar);
-  if (!nextHtml.includes("assets/vendor/minisearch.js")) {
-    const depth = relPath.split("/").length - 1;
-    const prefix = "../".repeat(depth);
-    const searchTag = `<script src="${prefix}assets/search-index.js"></script>`;
-    if (nextHtml.includes(searchTag)) {
-      nextHtml = nextHtml.replace(
-        searchTag,
-        `<script src="${prefix}assets/vendor/minisearch.js"></script>\n  ${searchTag}`,
-      );
-    }
-  }
-  if (!nextHtml.includes('rel="icon"')) {
-    const depth = relPath.split("/").length - 1;
-    const prefix = "../".repeat(depth);
-    nextHtml = nextHtml.replace(
-      /(<meta name="color-scheme" content="light dark">)/,
-      `$1\n  <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">`,
-    );
-  }
-  if (!nextHtml.includes("assets/reading-state.js")) {
-    const depth = relPath.split("/").length - 1;
-    const prefix = "../".repeat(depth);
-    const bookTag = `<script src="${prefix}assets/book.js"></script>`;
-    if (nextHtml.includes(bookTag)) {
-      nextHtml = nextHtml.replace(
-        bookTag,
-        `<script src="${prefix}assets/reading-state.js"></script>\n  ${bookTag}`,
-      );
-    }
-  }
-  if (nextHtml !== html) fs.writeFileSync(file, nextHtml, "utf8");
-}
+stampBookAssets(bookRoot);
 
 console.log(
   `dashboard: ${outputs.length} pages, ${chapters.length} chapters, ${attempts.length} attempts, ${lessonNotes.length} lessons -> ${path.relative(process.cwd(), bookRoot)}`,

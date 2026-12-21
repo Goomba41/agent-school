@@ -1,8 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildManifest, escapeHtml, readText } from "./lib/manifest.mjs";
+import { createShell } from "./lib/shell.mjs";
+import { stampBookAssets } from "./lib/cache-bust.mjs";
 
 const bookRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const manifest = buildManifest(bookRoot);
+const { config } = manifest;
+const { renderShell } = createShell({ manifest, bookRoot });
 
 const ENTITIES = {
   amp: "&",
@@ -39,32 +45,6 @@ const stripHtml = (html) =>
   )
     .replace(/\s+/g, " ")
     .trim();
-
-const escapeHtml = (value) =>
-  value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-
-const walk = (dir) => {
-  const result = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === "assets" || entry.name === "tools") continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) result.push(...walk(full));
-    else if (
-      entry.isFile() &&
-      entry.name.endsWith(".html") &&
-      entry.name !== "index.html" &&
-      entry.name !== "glossary.html"
-    ) {
-      result.push(full);
-    }
-  }
-  return result;
-};
 
 const extractDefinitions = (html, file) => {
   const defs = [];
@@ -121,7 +101,9 @@ const extractDefinitions = (html, file) => {
 
 const entries = [];
 
-for (const file of walk(bookRoot)) {
+for (const chapter of manifest.chapters) {
+  const file = path.join(bookRoot, chapter.htmlRel);
+  if (!fs.existsSync(file)) continue;
   const html = fs.readFileSync(file, "utf8");
   const articleMatch = html.match(/<article class="chapter">([\s\S]*?)<\/article>/i);
   if (!articleMatch) continue;
@@ -129,14 +111,13 @@ for (const file of walk(bookRoot)) {
   const header = articleHeader ? articleHeader[0] : "";
   const label = stripHtml((header.match(/<p class="eyebrow">([\s\S]*?)<\/p>/i) || [])[1] || "");
   const title = stripHtml((header.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "");
-  const url = path.relative(bookRoot, file).split(path.sep).join("/");
 
   for (const def of extractDefinitions(articleMatch[1], file)) {
     entries.push({
       ...def,
       chapterLabel: label,
       chapterTitle: title,
-      chapterUrl: url,
+      chapterUrl: chapter.htmlRel,
     });
   }
 }
@@ -201,17 +182,30 @@ ${groupsHtml}
         </div>
 `;
 
-const glossaryPath = path.join(bookRoot, "glossary.html");
-const page = fs.readFileSync(glossaryPath, "utf8");
+const fragmentPath = path.join(bookRoot, "content", "glossary.html");
+let fragment = readText(fragmentPath);
+if (!fragment) throw new Error("Не найден content/glossary.html");
 const startMarker = "<!-- GLOSSARY:START -->";
 const endMarker = "<!-- GLOSSARY:END -->";
-const start = page.indexOf(startMarker);
-const end = page.indexOf(endMarker);
+const start = fragment.indexOf(startMarker);
+const end = fragment.indexOf(endMarker);
 if (start === -1 || end === -1 || end < start) {
-  throw new Error("В glossary.html не найдены маркеры GLOSSARY:START/END");
+  throw new Error("В content/glossary.html не найдены маркеры GLOSSARY:START/END");
 }
-const updated = `${page.slice(0, start + startMarker.length)}${content}${page.slice(end)}`;
-fs.writeFileSync(glossaryPath, updated, "utf8");
+fragment = `${fragment.slice(0, start + startMarker.length)}${content}${fragment.slice(end)}`;
+
+const glossaryPath = path.join(bookRoot, "glossary.html");
+const glossaryTitle = config.glossaryPageTitle || `Глоссарий терминов — ${config.shortTitle}`;
+const page = renderShell({
+  relPath: "glossary.html",
+  title: glossaryTitle,
+  mobileTitle: "Глоссарий терминов",
+  content: fragment,
+  containerClass: "book-page",
+  footer: config.footer,
+});
+fs.writeFileSync(glossaryPath, page, "utf8");
+stampBookAssets(bookRoot);
 
 console.log(
   `glossary: ${entries.length} terms, ${groups.length} letters -> ${path.relative(process.cwd(), glossaryPath)}`,

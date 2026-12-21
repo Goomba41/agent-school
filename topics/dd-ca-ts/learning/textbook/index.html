@@ -6,12 +6,13 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Учебник — DDD + Clean Architecture на TypeScript</title>
-  <script src="assets/theme-init.js"></script>
-  <link rel="stylesheet" href="assets/book.css">
-  <link rel="stylesheet" href="assets/brutalist.css">
+  <script src="assets/theme-init.js?v=a54eae44e0"></script>
+  <link rel="stylesheet" href="assets/book.css?v=809e9f1c87">
+  <link rel="stylesheet" href="assets/brutalist.css?v=71efa49b89">
 </head>
 <body>
   <a class="skip-link" href="#content">К содержанию</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
 
   <header class="mobile-bar">
     <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
@@ -43,7 +44,7 @@
         </div>
 
       <nav>
-<div class="nav-module">
+        <div class="nav-module">
           <p class="nav-module-label">Введение</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="m00/intro.html"><span class="nav-id">M00</span><span>Как устроен курс</span></a></li>
@@ -55,8 +56,8 @@
           <ul class="nav-list">
             <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
             <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
-            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование</span></span></li>
-            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и архитектура</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование «Семейной книги рецептов»</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и требования к архитектуре</span></span></li>
           </ul>
         </div>
       </nav>
@@ -74,10 +75,7 @@
           <p class="eyebrow">Учебник · dd-ca-ts</p>
           <h1>DDD + Clean Architecture на TypeScript</h1>
           <p class="lede">
-            Курс о том, как проектировать домен так, чтобы бизнес-правила жили в центре системы,
-            а фреймворки, база данных и интерфейс оставались заменяемым окружением. Предмет
-            изучения — DDD и Clean Architecture на TypeScript; «Семейная книга рецептов» —
-            лишь практический проект-полигон, а не тема учебника.
+            Курс о том, как проектировать домен так, чтобы бизнес-правила жили в центре системы, а фреймворки, база данных и интерфейс оставались заменяемым окружением. Предмет изучения — DDD и Clean Architecture на TypeScript; «Семейная книга рецептов» — лишь практический проект-полигон, а не тема учебника.
           </p>
           <div class="book-stats" aria-label="Кратко о курсе">
             <div class="stat"><strong>9</strong><span>модулей: M00–M08</span></div>
@@ -86,9 +84,9 @@
           </div>
         </header>
 
-        <section class="book-section" aria-labelledby="intro-title">
+        <section class="book-section" aria-labelledby="m00-title">
           <div class="book-section-head">
-            <h2 id="intro-title">Введение</h2>
+            <h2 id="m00-title">Введение</h2>
           </div>
           <div class="chapter-cards">
             <a class="chapter-card" href="m00/intro.html">
@@ -123,7 +121,7 @@
               <span class="chapter-num">L02</span>
               <span>
                 <h3>Карта контекстов и интеграция</h3>
-                <p>Типы отношений между контекстами, антикоррупционный слой и выбор способа интеграции.</p>
+                <p>Научиться описывать отношения контекстов и выбирать способ интеграции</p>
                 <span class="chapter-card-meta"><span>Глава появится позже</span></span>
               </span>
               <span class="chapter-arrow" aria-hidden="true">→</span>
@@ -133,7 +131,7 @@
               <span class="chapter-num">L03</span>
               <span>
                 <h3>Стратегическое моделирование «Семейной книги рецептов»</h3>
-                <p>Исследование домена, границы контекстов и место аутентификации, членства и ролей.</p>
+                <p>Провести исследование домена и зафиксировать границы</p>
                 <span class="chapter-card-meta"><span>Глава появится позже</span></span>
               </span>
               <span class="chapter-arrow" aria-hidden="true">→</span>
@@ -143,7 +141,7 @@
               <span class="chapter-num">L04</span>
               <span>
                 <h3>Решения, ADR и требования к архитектуре</h3>
-                <p>Как обосновывать границы, фиксировать альтернативы и связывать решения с заменяемостью окружения.</p>
+                <p>Научиться обосновывать решения и связывать их с заменяемостью окружения</p>
                 <span class="chapter-card-meta"><span>Глава появится позже</span></span>
               </span>
               <span class="chapter-arrow" aria-hidden="true">→</span>
@@ -163,6 +161,7 @@
           </ol>
         </section>
 
+
         <footer class="book-footer">
           <p>Учебник темы <code>dd-ca-ts</code>. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
         </footer>
@@ -170,9 +169,9 @@
     </main>
   </div>
 
-  <script src="assets/vendor/minisearch.js"></script>
-  <script src="assets/search-index.js"></script>
   <script src="assets/reading-state.js"></script>
-  <script src="assets/book.js"></script>
+  <script src="assets/vendor/minisearch.js?v=03c27931eb"></script>
+  <script src="assets/search-index.js?v=ac3c1b2715"></script>
+  <script src="assets/book.js?v=16ea554589"></script>
 </body>
 </html>

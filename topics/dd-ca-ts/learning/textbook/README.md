@@ -12,15 +12,25 @@
 ## Структура
 
 ```text
-index.html                            # оглавление курса
-assets/book.css                       # общий стиль, компоненты, тёмная тема, печать
-assets/book.js                        # мобильное меню, полоса прогресса чтения
-assets/fonts/                         # Medeo Sans, Medeo Mono (WOFF2) + лицензии
-m00/intro.html                        # вводная глава
+index.html                            # оглавление курса (генерируется)
+book-config.json                      # название, бренд, подписи учебника
+content/index.html                    # содержимое главной (генерируется в index.html)
+content/glossary.html                 # шапка глоссария и маркеры GLOSSARY
+src/m00/intro.md                      # Markdown-исходник вводной главы
+src/m01/l01-subdomains-contexts-language.md
+m00/intro.html                        # сгенерированная глава
 m01/l01-subdomains-contexts-language.html
+assets/book.css                       # общий стиль, компоненты, тёмная тема, печать
+assets/book.js                        # мобильное меню, поиск, темы, горячие клавиши
+assets/fonts/                         # Medeo Sans, Medeo Mono (WOFF2) + лицензии
+tools/                                # сборщики и общий движок (см. templates/textbook/README.md)
 ```
 
-Имя главы: `m<модуль>/l<урок>-<краткий-слаг>.html`.
+Имя главы: `m<модуль>/l<урок>-<краткий-слаг>.html`. Оглавление, prev/next,
+заглушки будущих уроков и страницы справочника собираются автоматически из
+`src/`, `curriculum/modules/*.md` и файлов состояния школы. Пересборка из
+корня репозитория: `node site/build-all.mjs` (или `npm run build`), нужен
+`npm ci` для devDependency `shiki`.
 
 ## Обязательные блоки главы
 

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import MiniSearch from "./vendor/minisearch.mjs";
+import { stampBookAssets } from "./lib/cache-bust.mjs";
 
 const bookRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -133,6 +134,7 @@ fs.writeFileSync(
   `window.BOOK_SEARCH_INDEX = ${fallbackJson};\nwindow.BOOK_SEARCH_MINI = ${JSON.stringify(miniJson)};\n`,
   "utf8",
 );
+stampBookAssets(bookRoot);
 
 console.log(
   `search-index: ${chapters.length} chapters, ${miniDocs.length} sections, MiniSearch ${Math.round(miniJson.length / 1024)} KB + fallback ${Math.round(fallbackJson.length / 1024)} KB -> ${path.relative(process.cwd(), out)}`,

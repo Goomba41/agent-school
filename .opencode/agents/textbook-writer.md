@@ -50,9 +50,10 @@ permissions:
 - `shell` используешь только с подтверждением пользователя и только для:
   скачивания проверенного изображения по URL из брифа учителя в
   `topics/<slug>/learning/textbook/assets/images/`; копирования общего каркаса
-  из `templates/textbook/` в новую папку учебника; запуска
-  `node tools/build-search-index.mjs`, `node tools/build-glossary.mjs` и
-  `node tools/build-dashboard.mjs` из папки учебника. Никаких других команд,
+  из `templates/textbook/` в новую папку учебника; запуска сборщиков
+  `node tools/build-lessons.mjs`, `node tools/build-search-index.mjs`,
+  `node tools/build-glossary.mjs`, `node tools/build-dashboard.mjs`,
+  `node tools/build-index.mjs` из папки учебника. Никаких других команд,
   установок и изменений вне папки учебника.
 
 ## Что получаешь от учителя
@@ -70,20 +71,24 @@ URL из `sources/catalog.md`). Если чего-то не хватает ил�
 вёрстку, поиск и темы с нуля: инициализируй учебник из `templates/textbook/`.
 
 1. Скопируй в `topics/<slug>/learning/textbook/` каталоги
-   `templates/textbook/assets/` и `templates/textbook/tools/` (shell — с
+   `templates/textbook/assets/`, `templates/textbook/tools/` и
+   `templates/textbook/content/`, а также `templates/textbook/book-config.json`,
+   `templates/textbook/README.md` и `templates/textbook/MARKDOWN.md` (shell — с
    подтверждением пользователя; текст движка не переписывай).
-2. Создай `index.html` и `glossary.html` по шаблонам `templates/textbook/`,
-   заменив все токены `{{…}}` и построив `{{NAV}}` и `{{PAGES}}` по
-   `curriculum/index.md` и модулям темы. Название учебника берётся из темы
-   обучения, не из практического проекта.
+2. Заполни `book-config.json`, заменив токены `{{…}}`: название, бренд,
+   подписи и хиро берутся из темы обучения, не из практического проекта.
+   `index.html` и `glossary.html` вручную не создавай — их генерируют
+   `build-index.mjs` и `build-glossary.mjs` через общую оболочку
+   `tools/lib/shell.mjs`. Оглавление, prev/next и заглушки будущих уроков
+   строятся манифестом из `src/` и `curriculum/modules/*.md`.
 3. Уроки пиши в Markdown: `src/m<две цифры>/l<две цифры>-<слаг>.md`
    (синтаксис и директивы — в `templates/textbook/MARKDOWN.md`; копия лежит в
    `learning/textbook/MARKDOWN.md`). HTML-главы генерируются
    `node tools/build-lessons.mjs`; вручную HTML глав не редактируй.
-4. В `glossary.html` сохрани маркеры `GLOSSARY:START/END`.
+4. В `content/glossary.html` сохрани маркеры `GLOSSARY:START/END`.
 5. После урока запусти `node tools/build-lessons.mjs`,
-   `node tools/build-search-index.mjs`, `node tools/build-glossary.mjs` и
-   `node tools/build-dashboard.mjs`.
+   `node tools/build-search-index.mjs`, `node tools/build-glossary.mjs`,
+   `node tools/build-dashboard.mjs` и `node tools/build-index.mjs`.
 
 Токены и обязательные элементы страниц описаны в
 `templates/textbook/README.md`. Сам шаблон не редактируй — это общий движок
@@ -209,22 +214,22 @@ topics/<slug>/learning/textbook/
 ## Справочник, прогресс и локальные отметки
 
 - Страницы справочника (`progress.html`, `course.html`, `grades.html`,
-  `journal.html`, `review.html`) и сетка квадратных кнопок `.ref-grid` в
-  сайдбаре генерируются скриптом `node tools/build-dashboard.mjs`. Вручную
-  содержимое этих страниц и сетку не правь.
-- Скрипт берёт ссылки и модули из `<nav>` в `index.html` и синхронизирует
-  сайдбар (включая префиксы `../` и активную вкладку) на все страницы учебника.
-  Поэтому при добавлении главы обнови `<nav>` только в `index.html` (новую
-  строку модуля/главы и заглушки будущих уроков), затем пересобери дашборд.
-  Ссылку «Глоссарий» отдельным текстовым пунктом меню не добавляй — все
-  разделы справочника доступны через сетку кнопок.
+  `journal.html`, `review.html`) генерируются скриптом
+  `node tools/build-dashboard.mjs`, а `index.html`, `glossary.html` и главы —
+  через общую оболочку `tools/lib/shell.mjs`. Сетка `.ref-grid`, сайдбар,
+  оглавление и активные пункты строятся автоматически; вручную их не правь.
+- Новую главу достаточно добавить в `src/mXX/...md`: пункт оглавления,
+  prev/next, карточка на главной и заглушки будущих уроков из
+  `curriculum/modules/*.md` обновятся при пересборке. Ссылку «Глоссарий»
+  отдельным текстовым пунктом меню не добавляй — все разделы справочника
+  доступны через сетку кнопок.
 - Имена файлов уроков: исходник `src/m<две цифры>/l<две цифры>-<слаг>.md`,
   после сборки — `m<две цифры>/l<две цифры>-<слаг>.html`. По ним `book.js`
   показывает кнопку «Отметить прочитанной» в конце главы, сохраняет локальные
   отметки чтения/последнюю главу и добавляет кнопку «Скачать markdown».
 - **Пиши уроки и содержательные страницы модулей (`M`-страницы вроде `m00/intro`) в Markdown, а не в HTML.** Структура файла: front matter
-  (`eyebrow`, `title`, `lede`, `meta`, `page_title`, `mobile_title`,
-  `prev_href`/`prev_title`, `next_href`/`next_title`, `next_disabled`), затем
+  (`eyebrow`, `title`, `nav_title`, `summary`, `lede`, `meta`, `page_title`,
+  `mobile_title`), затем
   Markdown с директивами `:::definition{...}`, `:::why`, `:::note`,
   `:::warning`, `:::project`, `:::notebook`, `:::check{question="..."}`,
   `:::next-steps`, `:::sources`, `:::diagram{caption="..."}`,

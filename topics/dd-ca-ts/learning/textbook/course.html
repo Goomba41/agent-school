@@ -6,12 +6,13 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Курс и главы — Учебник</title>
-  <script src="assets/theme-init.js"></script>
-  <link rel="stylesheet" href="assets/book.css">
-  <link rel="stylesheet" href="assets/brutalist.css">
+  <script src="assets/theme-init.js?v=a54eae44e0"></script>
+  <link rel="stylesheet" href="assets/book.css?v=809e9f1c87">
+  <link rel="stylesheet" href="assets/brutalist.css?v=71efa49b89">
 </head>
 <body>
   <a class="skip-link" href="#content">К содержанию</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
 
   <header class="mobile-bar">
     <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
@@ -43,7 +44,7 @@
         </div>
 
       <nav>
-<div class="nav-module">
+        <div class="nav-module">
           <p class="nav-module-label">Введение</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="m00/intro.html"><span class="nav-id">M00</span><span>Как устроен курс</span></a></li>
@@ -55,8 +56,8 @@
           <ul class="nav-list">
             <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
             <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
-            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование</span></span></li>
-            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и архитектура</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование «Семейной книги рецептов»</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и требования к архитектуре</span></span></li>
           </ul>
         </div>
       </nav>
@@ -70,12 +71,12 @@
 
     <main class="content" id="content">
       <div class="book-page dashboard">
-        <header class="book-hero">
+<header class="book-hero">
           <p class="eyebrow">Справочник</p>
           <h1>Курс и главы</h1>
           <p class="lede">Модули, требования для зачёта и главы учебника с локальными отметками чтения.</p>
           <ul class="meta-row">
-            <li class="meta-pill">Обновлено: 2026-12-21 09:19</li>
+            <li class="meta-pill">Обновлено: 2026-12-21 16:46</li>
             
           </ul>
         </header>
@@ -200,11 +201,23 @@
       <section class="dash-section" aria-labelledby="chapters-title">
         <div class="dash-section-head">
           <h2 id="chapters-title">Главы учебника</h2>
-          <span class="dash-count">1 глав</span>
+          <span class="dash-count">2 глав</span>
         </div>
         <p class="dash-note">«Прочитано» — отметка из браузера или файла <code>learning/reading.json</code>. «Занятие» — дата из конспекта занятия; это не оценка. <button type="button" class="read-export" data-save-reading>Сохранить в файл</button> <button type="button" class="read-export" data-export-reading>Скачать</button></p>
         <p class="read-marker-status" data-reading-status aria-live="polite"></p>
         <ul class="chapter-list">
+          <li class="chapter-row">
+            <div>
+              <p class="chapter-row-title"><a href="m00/intro.html">M00 · Введение · Как устроен курс и этот учебник</a></p>
+              <div class="chapter-row-meta">
+                <span>M00</span>
+                <span><span class="status-badge is-progress">Занятие: 2026-12-17</span> <span class="status-badge is-progress">Занятие: 2026-12-16</span></span>
+              </div>
+            </div>
+            <div class="chapter-row-status">
+              <span class="status-badge is-muted" data-chapter-read="M00">Не отмечено</span>
+            </div>
+          </li>
           <li class="chapter-row">
             <div>
               <p class="chapter-row-title"><a href="m01/l01-subdomains-contexts-language.html">M01 · Урок 1 · Субдомены, ограниченные контексты, единый язык</a></p>
@@ -221,15 +234,15 @@
       </section>
 
         <footer class="book-footer">
-          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-21 09:19. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-21 16:46. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
         </footer>
       </div>
     </main>
   </div>
 
   <script src="assets/reading-state.js"></script>
-  <script src="assets/vendor/minisearch.js"></script>
-  <script src="assets/search-index.js"></script>
-  <script src="assets/book.js"></script>
+  <script src="assets/vendor/minisearch.js?v=03c27931eb"></script>
+  <script src="assets/search-index.js?v=ac3c1b2715"></script>
+  <script src="assets/book.js?v=16ea554589"></script>
 </body>
 </html>
