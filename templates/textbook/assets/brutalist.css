@@ -1393,3 +1393,69 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .hl {
 html[data-style="soft-brutalist"] .hl {
   border-radius: 3px;
 }
+
+/* ==========================================================================
+   Врезные блоки как окна ОС — необрутализм
+   ========================================================================== */
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .os-window {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout.os-window,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .table-wrap.os-window,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .code-block.os-window,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .code-block.terminal-window {
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--definition.os-window {
+  border: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .callout--definition.os-window:target {
+  box-shadow: 5px 5px 0 var(--ink), 0 0 0 3px var(--accent);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .win-bar {
+  border-bottom: 2px solid var(--ink);
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .win-title,
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .os-window .win-bar .callout-label {
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .win-dots > span {
+  border: 1.5px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .table-wrap.os-window .win-bar {
+  background: var(--surface-muted);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .terminal-window .win-bar {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.18);
+  background: color-mix(in srgb, var(--code-bg) 84%, var(--accent) 16%);
+}
+
+html[data-style="soft-brutalist"] .os-window {
+  border-radius: 16px;
+}
+
+html[data-style="soft-brutalist"] .win-bar {
+  border-radius: 14px 14px 0 0;
+}

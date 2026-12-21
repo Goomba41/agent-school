@@ -3626,3 +3626,254 @@ body.nav-open .reading-tools {
 .hl--red {
   --hl-bg: var(--hl-red-bg);
 }
+
+/* ==========================================================================
+   Врезные блоки как окна ОС
+   ========================================================================== */
+
+.os-window {
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  padding: 7px 12px 7px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+}
+
+.win-title,
+.os-window .win-bar .callout-label {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.win-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.win-dots > span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.win-dots > span:nth-child(1) {
+  background: color-mix(in srgb, var(--danger) 62%, var(--surface));
+}
+
+.win-dots > span:nth-child(2) {
+  background: color-mix(in srgb, var(--warm) 66%, var(--surface));
+}
+
+.win-dots > span:nth-child(3) {
+  background: color-mix(in srgb, var(--accent) 62%, var(--surface));
+}
+
+/* --- Callout-окна -------------------------------------------------------- */
+
+.callout.os-window {
+  margin: 26px 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.callout.os-window .win-body {
+  padding: 16px 20px;
+}
+
+.callout.os-window .win-body > :first-child {
+  margin-top: 0;
+}
+
+.callout.os-window .win-body > :last-child {
+  margin-bottom: 0;
+}
+
+.callout.os-window .win-body .term {
+  margin-top: 0;
+}
+
+.callout--definition.os-window .win-bar,
+.callout--project.os-window .win-bar {
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent-border);
+}
+
+.callout--why.os-window .win-bar {
+  background: var(--warm-soft);
+  border-bottom-color: var(--warm-border);
+}
+
+.callout--warning.os-window .win-bar {
+  background: var(--danger-soft);
+  border-bottom-color: var(--danger-border);
+}
+
+.callout--note.os-window .win-bar {
+  background: var(--surface-muted);
+}
+
+/* --- Таблицы-окна -------------------------------------------------------- */
+
+.table-wrap.os-window {
+  margin: 26px 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.table-wrap.os-window .win-bar {
+  background: var(--surface-muted);
+}
+
+.table-wrap.os-window .table-scroll {
+  overflow-x: auto;
+}
+
+.table-wrap.os-window .table-scroll > table {
+  margin: 0;
+}
+
+/* --- Терминалы кода ------------------------------------------------------ */
+
+.code-block.os-window,
+.code-block.terminal-window {
+  margin: 26px 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.terminal-window {
+  --syn-keyword: color-mix(in srgb, var(--accent) 66%, #ffffff);
+  --syn-type: color-mix(in srgb, var(--warm) 72%, #ffffff);
+  --syn-string: color-mix(in srgb, var(--warm) 58%, #ffffff);
+  --syn-number: color-mix(in srgb, var(--danger) 70%, #ffffff);
+  --syn-comment: var(--code-muted);
+  --syn-punct: color-mix(in srgb, var(--code-ink) 55%, transparent);
+  --syn-fn: color-mix(in srgb, var(--accent) 42%, var(--code-ink));
+}
+
+.terminal-window .win-bar {
+  min-height: 34px;
+  padding: 7px 12px 7px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--code-bg) 84%, var(--accent) 16%);
+  color: var(--code-muted);
+}
+
+.terminal-window .win-title {
+  color: var(--code-ink);
+  opacity: 0.85;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+.terminal-window .win-dots > span {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.terminal-window pre {
+  margin: 0;
+  padding: 18px;
+}
+
+.terminal-window .tok-keyword {
+  color: var(--syn-keyword);
+  font-weight: 600;
+}
+
+.terminal-window .tok-type {
+  color: var(--syn-type);
+}
+
+.terminal-window .tok-string {
+  color: var(--syn-string);
+}
+
+.terminal-window .tok-number {
+  color: var(--syn-number);
+}
+
+.terminal-window .tok-comment {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+.terminal-window .tok-punct {
+  color: var(--syn-punct);
+}
+
+.terminal-window .tok-fn {
+  color: var(--syn-fn);
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.56em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--code-ink);
+  animation: terminal-blink 1.05s steps(2, start) infinite;
+}
+
+@keyframes terminal-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media print {
+  .terminal-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

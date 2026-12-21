@@ -16,6 +16,133 @@ const escapeHtml = (value) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
+const WIN_DOTS =
+  '<span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
+
+const CODE_KEYWORDS = new Set([
+  "type", "interface", "class", "const", "let", "var", "function", "return",
+  "if", "else", "for", "while", "do", "import", "export", "from", "as",
+  "extends", "implements", "new", "async", "await", "true", "false", "null",
+  "undefined", "readonly", "public", "private", "protected", "enum",
+  "switch", "case", "break", "continue", "default", "throw", "try", "catch",
+  "finally", "typeof", "instanceof", "in", "of", "void", "this", "super",
+  "static", "yield", "delete", "keyof", "infer", "is", "satisfies",
+]);
+
+const CODE_BUILTIN_TYPES = new Set([
+  "string", "number", "boolean", "any", "unknown", "never", "object", "symbol", "bigint",
+]);
+
+const escapeCodeHtml = (value) =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+const highlightCode = (code, language) => {
+  const lang = String(language || "").toLowerCase();
+  if (!["ts", "tsx", "js", "jsx", "typescript", "javascript", "json"].includes(lang)) {
+    return escapeCodeHtml(code);
+  }
+
+  let out = "";
+  let index = 0;
+  const length = code.length;
+  const isIdentStart = (ch) => /[A-Za-z_$]/.test(ch);
+  const isIdentPart = (ch) => /[A-Za-z0-9_$]/.test(ch);
+  const isNumberPart = (ch) => /[0-9a-fA-FxX._]/.test(ch);
+  const isPunct = (ch) => /[{}()[\].,;:?=+\-*/<>!|&%^~]/.test(ch);
+
+  while (index < length) {
+    const ch = code[index];
+
+    if (/\s/.test(ch)) {
+      let end = index + 1;
+      while (end < length && /\s/.test(code[end])) end += 1;
+      out += escapeCodeHtml(code.slice(index, end));
+      index = end;
+      continue;
+    }
+
+    // comments
+    if (ch === "/" && code[index + 1] === "/") {
+      let end = code.indexOf("\n", index);
+      if (end === -1) end = length;
+      out += `<span class="tok-comment">${escapeCodeHtml(code.slice(index, end))}</span>`;
+      index = end;
+      continue;
+    }
+    if (ch === "/" && code[index + 1] === "*") {
+      let end = code.indexOf("*/", index + 2);
+      end = end === -1 ? length : end + 2;
+      out += `<span class="tok-comment">${escapeCodeHtml(code.slice(index, end))}</span>`;
+      index = end;
+      continue;
+    }
+
+    // strings
+    if (ch === '"' || ch === "'" || ch === "`") {
+      const quote = ch;
+      let end = index + 1;
+      while (end < length) {
+        if (code[end] === "\\") {
+          end += 2;
+          continue;
+        }
+        if (code[end] === quote) {
+          end += 1;
+          break;
+        }
+        end += 1;
+      }
+      out += `<span class="tok-string">${escapeCodeHtml(code.slice(index, end))}</span>`;
+      index = end;
+      continue;
+    }
+
+    // numbers
+    if (/[0-9]/.test(ch)) {
+      let end = index + 1;
+      while (end < length && isNumberPart(code[end])) end += 1;
+      out += `<span class="tok-number">${escapeCodeHtml(code.slice(index, end))}</span>`;
+      index = end;
+      continue;
+    }
+
+    // identifiers
+    if (isIdentStart(ch)) {
+      let end = index + 1;
+      while (end < length && isIdentPart(code[end])) end += 1;
+      const word = code.slice(index, end);
+      const after = code.slice(end);
+      let tokenClass = "";
+      if (CODE_KEYWORDS.has(word)) tokenClass = "tok-keyword";
+      else if (CODE_BUILTIN_TYPES.has(word)) tokenClass = "tok-type";
+      else if (/^[A-Z]/.test(word)) tokenClass = "tok-type";
+      else if (/^\s*\(/.test(after)) tokenClass = "tok-fn";
+      out += tokenClass
+        ? `<span class="${tokenClass}">${escapeCodeHtml(word)}</span>`
+        : escapeCodeHtml(word);
+      index = end;
+      continue;
+    }
+
+    // punctuation / operators
+    if (isPunct(ch)) {
+      let end = index + 1;
+      while (end < length && isPunct(code[end])) end += 1;
+      out += `<span class="tok-punct">${escapeCodeHtml(code.slice(index, end))}</span>`;
+      index = end;
+      continue;
+    }
+
+    out += escapeCodeHtml(ch);
+    index += 1;
+  }
+
+  return out;
+};
+
 /* ----------------------------- Front matter ------------------------------- */
 
 const parseFrontMatter = (source) => {
@@ -174,16 +301,22 @@ const customDirectives = (md) => {
       }
       if (!attrs.term) throw new Error("У :::definition нужен атрибут term");
       const en = attrs.en ? ` <span class="term-en">${esc(attrs.en)}</span>` : "";
-      return `<div class="callout callout--definition" id="${esc(attrs.id)}">
-<p class="callout-label">${esc(attrs.label || "Определение")}</p>
+      return `<div class="callout callout--definition os-window" id="${esc(attrs.id)}">
+<div class="win-bar">
+<p class="callout-label">${esc(attrs.label || "Определение")}</p>${WIN_DOTS}
+</div>
+<div class="win-body">
 <p class="term">${esc(attrs.term)}${en}</p>
 `;
     }
 
     if (CALLOUT_NAMES[name]) {
       const cfg = CALLOUT_NAMES[name];
-      return `<div class="callout ${cfg.cls}">
-<p class="callout-label">${esc(attrs.label || cfg.label)}</p>
+      return `<div class="callout ${cfg.cls} os-window">
+<div class="win-bar">
+<p class="callout-label">${esc(attrs.label || cfg.label)}</p>${WIN_DOTS}
+</div>
+<div class="win-body">
 `;
     }
 
@@ -234,7 +367,7 @@ const customDirectives = (md) => {
     const { name, attrs } = tokens[idx].meta;
     const esc = md.utils.escapeHtml;
 
-    if (name === "definition" || CALLOUT_NAMES[name]) return "</div>\n";
+    if (name === "definition" || CALLOUT_NAMES[name]) return "</div>\n</div>\n";
     if (name === "notebook" || name === "next-steps" || name === "sources") return "</section>\n";
     if (name === "check") return "</div>\n</details>\n";
     if (name === "figure") {
@@ -270,8 +403,13 @@ const customDirectives = (md) => {
   });
 
   // Таблицы в обёртке для адаптивной прокрутки
-  md.renderer.rules.table_open = () => '<div class="table-wrap">\n<table>\n';
-  md.renderer.rules.table_close = () => "</table>\n</div>\n";
+  md.renderer.rules.table_open = () =>
+    `<div class="table-wrap os-window">
+<div class="win-bar"><span class="win-title">Таблица</span>${WIN_DOTS}</div>
+<div class="table-scroll">
+<table>
+`;
+  md.renderer.rules.table_close = () => "</table>\n</div>\n</div>\n";
 
   // Код в едином оформлении .code-block
   md.renderer.rules.fence = (tokens, idx) => {
@@ -285,7 +423,12 @@ const customDirectives = (md) => {
       .split(/\s+/)[0];
     const label = title || language || "код";
     const classAttr = language ? ` class="language-${escapeHtml(language)}"` : "";
-    return `<div class="code-block">\n<div class="code-title">${escapeHtml(label)}</div>\n<pre><code${classAttr}>${md.utils.escapeHtml(token.content)}</code></pre>\n</div>\n`;
+    const highlighted = highlightCode(token.content, language);
+    return `<div class="code-block os-window terminal-window">
+<div class="win-bar code-title"><span class="win-title">${escapeHtml(label)}</span>${WIN_DOTS}</div>
+<pre><code${classAttr}>${highlighted}<span class="terminal-cursor" aria-hidden="true"></span></code></pre>
+</div>
+`;
   };
 };
 

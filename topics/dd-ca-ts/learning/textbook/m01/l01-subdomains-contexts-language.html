@@ -90,10 +90,14 @@
 <p>Стратегическое проектирование предлагает не бороться с этим героически, а разделить два вопроса: <strong>что есть в бизнесе</strong> и <strong>как мы это моделируем в решении</strong>. Начнём с первого.</p>
 <h2 id="subdomains">Пространство задачи: субдомены</h2>
 <p>Бизнес состоит из областей деятельности. В «Семейной книге рецептов» одна область — хранение и ведение семейных рецептов, другая — планирование меню, третья — списки покупок, четвёртая — учёт того, что реально приготовили, пятая — пользователи, семьи, членство и роли. В стратегическом DDD такие области называют <strong>субдоменами</strong>. Они существуют в реальности независимо от кода: это пространство задачи.</p>
-<div class="callout callout--definition" id="term-subdomain">
-<p class="callout-label">Определение</p>
+<div class="callout callout--definition os-window" id="term-subdomain">
+<div class="win-bar">
+<p class="callout-label">Определение</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
 <p class="term">Субдомен <span class="term-en">subdomain</span></p>
 <p>Область бизнеса, часть пространства задачи. Отвечает на вопрос «что за деятельность мы поддерживаем», а не «из каких классов состоит код».</p>
+</div>
 </div>
 <p>Не все субдомены равны по значимости. Один из них — тот, ради которого существует продукт, — даёт главную ценность и конкурентное преимущество. Для «Семейной книги рецептов» это <strong>рецепты</strong>: именно семейный способ хранить, масштабировать и готовить рецепты отличает продукт от стопки текстовых файлов. Здесь стоит вкладывать лучшие силы и особенно тщательно прорабатывать модель.</p>
 <p>Остальные области делятся ещё на два вида. <strong>Поддерживающие</strong> субдомены нужны для работы основного, но сами по себе не являются главной ценностью: планирование меню, списки покупок, журнал приготовлений и идентификация с доступом. Их приходится проектировать под себя, но не обязательно делать источником архитектурных инноваций. <strong>Общие</strong> субдомены — типовые задачи, которые решают почти все: аутентификация, платежи, рассылки. Их обычно выгоднее взять готовыми или делегировать инфраструктуре, а не писать с нуля.</p>
@@ -153,37 +157,55 @@
 </div>
 <figcaption>Субдомены — это области бизнеса в пространстве задачи. В пространстве решения им соответствуют ограниченные контексты, внутри которых живут конкретные модели и единый язык. Соответствие не обязано быть один к одному.</figcaption>
 </figure>
-<div class="callout callout--why">
-<p class="callout-label">Зачем это важно</p>
+<div class="callout callout--why os-window">
+<div class="win-bar">
+<p class="callout-label">Зачем это важно</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
 <p>Разделение на основной, поддерживающие и общие субдомены помогает распределять усилия. Основной субдомен требует лучших людей и тщательной модели; поддерживающие можно делать проще; общие — покупать или брать готовыми. Без этой сортировки команда часто одинаково героически пишет и собственный платёжный шлюз, и ядро продукта.</p>
+</div>
 </div>
 <h2 id="bounded-context">Пространство решения: ограниченный контекст</h2>
 <p>Зная субдомены, мы ещё не получили код. Нужно решить, где пролягут границы моделей. Для этого и существует <strong>ограниченный контекст</strong>.</p>
-<div class="callout callout--definition" id="term-bounded-context">
-<p class="callout-label">Определение</p>
+<div class="callout callout--definition os-window" id="term-bounded-context">
+<div class="win-bar">
+<p class="callout-label">Определение</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
 <p class="term">Ограниченный контекст <span class="term-en">bounded context</span></p>
 <p>Явная граница, внутри которой модель, термины и правила согласованы. На практике проявляется как граница модуля, пакета, команды и — главное — граница единого языка.</p>
+</div>
 </div>
 <p>Внутри контекста <code>recipes</code> слово «рецепт» означает документ с ингредиентами, шагами и базовым числом порций. В контексте <code>meal-planning</code> «рецепт» — это уже не документ, а ссылка по идентификатору и число порций, запланированных на конкретный день. Это два разных контекста, потому что за одним словом стоят разные модели и разные правила.</p>
 <p>Важно не путать контекст с <a class="term-link" href="#term-subdomain">субдоменом</a>. Субдомен — область бизнеса; контекст — граница модели в решении. <mark class="hl hl--green">Один субдомен может быть реализован несколькими контекстами, а один контекст может покрывать части нескольких субдоменов.</mark> И контекст — это не обязательно микросервис или отдельная база данных: в монолите это может быть модуль или пакет. Граница проводится там, где меняется язык и правила, а не там, где удобно расставить сетевые вызовы.</p>
 <h2 id="ubiquitous-language">Единый язык: словарь, который живёт в коде</h2>
 <p>Если у контекста есть граница, внутри неё должен быть один способ называть вещи. Это и есть <strong>единый язык</strong> предметной области.</p>
-<div class="callout callout--definition" id="term-ubiquitous-language">
-<p class="callout-label">Определение</p>
+<div class="callout callout--definition os-window" id="term-ubiquitous-language">
+<div class="win-bar">
+<p class="callout-label">Определение</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
 <p class="term">Единый язык <span class="term-en">ubiquitous language</span></p>
 <p>Общий язык предметной области внутри одного ограниченного контекста: одинаковые термины в разговоре, документации, коде и именах классов, причём каждый термин имеет один смысл именно в этом контексте.</p>
+</div>
 </div>
 <p>Единый язык — не просто глянцевый словарь, который лежит в вики и устаревает через месяц. Это договорённость, которая должна быть видна в коде. Если в контексте <code>recipes</code> «порция» — это базовое число порций, на которое рассчитан рецепт, то в разговоре мы говорим «рецепт на четыре порции», в документации используем то же слово, в коде — поле <code>servings</code>, а не безликое <code>qty</code> или <code>amount</code>. Когда язык расходится с моделью, разработчики перестают понимать бизнес, а бизнес — код.</p>
 <p>Единый язык не высекается в камне. Он уточняется вместе с моделью: если выяснилось, что «порция» в рецепте и «порция» в журнале — разные вещи, это не повод объявить одно слово запрещённым. Это сигнал, что перед нами разные контексты со своими языками.</p>
 <h2 id="polysemy">Полисемия: одно слово — разные смыслы</h2>
 <p>Явление, с которого мы начали главу, называется полисемией.</p>
-<div class="callout callout--definition" id="term-polysemy">
-<p class="callout-label">Определение</p>
+<div class="callout callout--definition os-window" id="term-polysemy">
+<div class="win-bar">
+<p class="callout-label">Определение</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
 <p class="term">Полисемия <span class="term-en">polysemy</span></p>
 <p>Ситуация, когда одно и то же слово имеет разные смыслы в разных <a class="term-link" href="#term-bounded-context">ограниченных контекстах</a>.</p>
 </div>
+</div>
 <p>Сама по себе полисемия нормальна — так устроен язык. Проблема начинается, когда мы пытаемся назначить слову единственный смысл на всю систему. Посмотрим, как живут одни и те же слова в контекстах «Семейной книги рецептов».</p>
-<div class="table-wrap">
+<div class="table-wrap os-window">
+<div class="win-bar"><span class="win-title">Таблица</span><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+<div class="table-scroll">
 <table>
 <thead>
 <tr>
@@ -231,66 +253,75 @@
 </tbody>
 </table>
 </div>
+</div>
 <p class="table-caption">Одно слово — разные смыслы — разные контексты. Это не дублирование, а честное описание того, как устроен бизнес.</p>
 <h2 id="code">Как это выглядит в коде</h2>
 <p>Покажем разницу на небольшом псевдокоде. Так выглядит соблазн «одной модели на всё»: тип обрастает необязательными полями, которые относятся к разным контекстам, и перестаёт иметь ясный смысл.</p>
-<div class="code-block">
-<div class="code-title">псевдокод · одна модель пытается уместить все контексты</div>
-<pre><code class="language-ts">// Так делать не надо: в одном типе смешаны языки разных контекстов
-type Recipe = {
-  id: string
-  title: string
-  servings: number          // базовые порции? план? факт? непонятно
-  plannedServings?: number  // нужно только плану меню
-  actualServings?: number   // нужно только журналу
-  cookedAt?: string         // нужно только журналу
-  ownerRole?: 'owner' | 'editor' | 'viewer' // а это про семью
-}
-</code></pre>
+<div class="code-block os-window terminal-window">
+<div class="win-bar code-title"><span class="win-title">псевдокод · одна модель пытается уместить все контексты</span><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+<pre><code class="language-ts"><span class="tok-comment">// Так делать не надо: в одном типе смешаны языки разных контекстов</span>
+<span class="tok-keyword">type</span> <span class="tok-type">Recipe</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
+  id<span class="tok-punct">:</span> <span class="tok-type">string</span>
+  title<span class="tok-punct">:</span> <span class="tok-type">string</span>
+  servings<span class="tok-punct">:</span> <span class="tok-type">number</span>          <span class="tok-comment">// базовые порции? план? факт? непонятно</span>
+  plannedServings<span class="tok-punct">?:</span> <span class="tok-type">number</span>  <span class="tok-comment">// нужно только плану меню</span>
+  actualServings<span class="tok-punct">?:</span> <span class="tok-type">number</span>   <span class="tok-comment">// нужно только журналу</span>
+  cookedAt<span class="tok-punct">?:</span> <span class="tok-type">string</span>         <span class="tok-comment">// нужно только журналу</span>
+  ownerRole<span class="tok-punct">?:</span> <span class="tok-string">'owner'</span> <span class="tok-punct">|</span> <span class="tok-string">'editor'</span> <span class="tok-punct">|</span> <span class="tok-string">'viewer'</span> <span class="tok-comment">// а это про семью</span>
+<span class="tok-punct">}</span>
+<span class="terminal-cursor" aria-hidden="true"></span></code></pre>
 </div>
 <p>Теперь посмотрим на наброски моделей по контекстам. Здесь нет тактического дизайна — ни объектов-значений, ни агрегатов; это только иллюстрация того, как один и тот же термин получает в каждом <a class="term-link" href="#term-bounded-context">контексте</a> собственный, однозначный смысл.</p>
-<div class="code-block">
-<div class="code-title">псевдокод · один термин в разных контекстах</div>
-<pre><code class="language-ts">// recipes: рецепт — документ
-type Recipe = {
-  id: string
-  title: string
-  servings: number   // на сколько порций рассчитан рецепт
-  ingredients: Ingredient[]
-  steps: string[]
-}
+<div class="code-block os-window terminal-window">
+<div class="win-bar code-title"><span class="win-title">псевдокод · один термин в разных контекстах</span><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+<pre><code class="language-ts"><span class="tok-comment">// recipes: рецепт — документ</span>
+<span class="tok-keyword">type</span> <span class="tok-type">Recipe</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
+  id<span class="tok-punct">:</span> <span class="tok-type">string</span>
+  title<span class="tok-punct">:</span> <span class="tok-type">string</span>
+  servings<span class="tok-punct">:</span> <span class="tok-type">number</span>   <span class="tok-comment">// на сколько порций рассчитан рецепт</span>
+  ingredients<span class="tok-punct">:</span> <span class="tok-type">Ingredient</span><span class="tok-punct">[]</span>
+  steps<span class="tok-punct">:</span> <span class="tok-type">string</span><span class="tok-punct">[]</span>
+<span class="tok-punct">}</span>
 
-// meal-planning: строка плана ссылается на рецепт
-type MealPlanEntry = {
-  recipeId: string
-  date: string
-  plannedServings: number // сколько порций планируем приготовить
-}
+<span class="tok-comment">// meal-planning: строка плана ссылается на рецепт</span>
+<span class="tok-keyword">type</span> <span class="tok-type">MealPlanEntry</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
+  recipeId<span class="tok-punct">:</span> <span class="tok-type">string</span>
+  date<span class="tok-punct">:</span> <span class="tok-type">string</span>
+  plannedServings<span class="tok-punct">:</span> <span class="tok-type">number</span> <span class="tok-comment">// сколько порций планируем приготовить</span>
+<span class="tok-punct">}</span>
 
-// cooking-journal: запись о факте приготовления
-type CookingEntry = {
-  recipeId: string
-  cookedAt: string
-  actualServings: number // сколько порций получилось на самом деле
-}
-</code></pre>
+<span class="tok-comment">// cooking-journal: запись о факте приготовления</span>
+<span class="tok-keyword">type</span> <span class="tok-type">CookingEntry</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
+  recipeId<span class="tok-punct">:</span> <span class="tok-type">string</span>
+  cookedAt<span class="tok-punct">:</span> <span class="tok-type">string</span>
+  actualServings<span class="tok-punct">:</span> <span class="tok-type">number</span> <span class="tok-comment">// сколько порций получилось на самом деле</span>
+<span class="tok-punct">}</span>
+<span class="terminal-cursor" aria-hidden="true"></span></code></pre>
 </div>
 <p>Обрати внимание: контексты не обязаны хранить копии чужих данных. План меню хранит <code>recipeId</code>, а не весь документ рецепта. Каждый контекст отвечает за свою часть модели, и границы между ними мы подробно разберём в следующих уроках.</p>
 <h2 id="identity-access">Граница identity/access и PocketBase Auth</h2>
 <p>Отдельный важный пример проходит через весь наш проект. В «Семейной книге рецептов» есть аутентификация и есть правила пользователей, семей и ролей. Это не одно и то же, и граница между ними проходит не по кнопке «Войти».</p>
 <p>Учётные данные, пароли, токены и сессии — типовая инфраструктурная задача. Мы делегируем её PocketBase Auth: он регистрирует учётную запись, проверяет пароль, выдаёт и обновляет токен. Это общий субдомен, и писать его самим смысла нет.</p>
 <p>А вот правила того, что происходит с пользователями в продукте, — уже домен <code>identity/access</code>, поддерживающий контекст. Именно здесь живут понятия «член семьи», «роль», «владелец», «системный администратор», правила создания семьи, приглашения по email, выхода и передачи владения. Аутентификация отвечает на вопрос «кто это», а домен — «что ему можно и как устроены семейные отношения».</p>
-<div class="callout callout--project">
-<p class="callout-label">В проекте</p>
+<div class="callout callout--project os-window">
+<div class="win-bar">
+<p class="callout-label">В проекте</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
 <p>PocketBase Auth хранит учётные данные и выдаёт токены. Домен <code>identity/access</code> хранит пользователей, семьи, членство и роли и проверяет инварианты: первый зарегистрированный становится системным администратором; пользователь без семьи может создать семью и стать <code>owner</code>; член семьи не может создать другую, пока не выйдет; последний владелец не может выйти или быть понижен без передачи владения. <mark class="hl hl--red">Если завтра мы заменим PocketBase Auth на другой провайдер, эти правила не должны измениться.</mark></p>
 </div>
+</div>
 <h2 id="mistakes">Частые ошибки</h2>
-<div class="callout callout--warning">
-<p class="callout-label">Обрати внимание</p>
+<div class="callout callout--warning os-window">
+<div class="win-bar">
+<p class="callout-label">Обрати внимание</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
 <p><strong>Контекст — не микросервис.</strong> <a class="term-link" href="#term-bounded-context">Ограниченный контекст</a> задаёт границу модели и языка, а не способ развёртывания. В монолите он может быть модулем или пакетом.</p>
 <p><strong>Субдомен и контекст — не одно и то же.</strong> Не стоит механически рисовать по одному контексту на каждый субдомен: один <a class="term-link" href="#term-subdomain">субдомен</a> может реализовываться несколькими контекстами, и наоборот.</p>
 <p><strong>Не режь по сущностям.</strong> Контексты выделяют по вопросу «какой язык и какие правила меняются на границе», а не по списку таблиц или типов.</p>
 <p><strong>Словарь — ещё не единый язык.</strong> Документ с терминами, который не совпадает с именами в коде и речью команды, не считается единым языком.</p>
+</div>
 </div>
 <section class="notebook" aria-labelledby="notebook-title">
 <h2 id="notebook-title">Что записать в тетрадь</h2>
