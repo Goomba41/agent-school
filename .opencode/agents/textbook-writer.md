@@ -28,6 +28,16 @@ permissions:
   - { action: "shell", resource: "node tools/build-glossary.mjs", effect: allow }
   - { action: "shell", resource: "node tools/build-dashboard.mjs", effect: allow }
   - { action: "shell", resource: "node tools/build-index.mjs", effect: allow }
+  # Публикация результата: только явные команды git для файлов учебника и
+  # корневого index.html (его обновляет build-all.mjs). Без add -A, reset,
+  # force push и любых других git-команд.
+  - { action: "shell", resource: "git status --short", effect: allow }
+  - { action: "shell", resource: "git add topics/*/learning/textbook", effect: allow }
+  - { action: "shell", resource: "git add topics/*/learning/textbook/", effect: allow }
+  - { action: "shell", resource: "git add index.html", effect: allow }
+  - { action: "shell", resource: "git commit -m *", effect: allow }
+  - { action: "shell", resource: "git push github main", effect: allow }
+  - { action: "shell", resource: "git push origin main", effect: allow }
   # Редкие операции: копирование каркаса из templates/textbook и скачивание
   # проверенного изображения — только с подтверждением пользователя.
   - { action: "shell", resource: "cp *", effect: ask }
@@ -65,12 +75,14 @@ permissions:
   `read`, `grep`, `glob` — **не** вызывай через shell `ls`, `cat`, `sed`,
   `grep`, `head`, `git status`, `git diff`, `node --version` и подобные
   команды: они не нужны и будут отклонены.
-- Shell разрешён только для точных команд сборки учебника (с параметром
-  `workdir`, без `cd ... &&` и без перенаправлений):
+- Shell разрешён только для точных команд сборки и публикации учебника (с
+  параметром `workdir`, без `cd ... &&`, цепочек `&&` и перенаправлений):
   `node site/build-all.mjs`, `node tools/build-lessons.mjs`,
   `node tools/build-search-index.mjs`, `node tools/build-glossary.mjs`,
-  `node tools/build-dashboard.mjs`, `node tools/build-index.mjs`.
-  Они не требуют подтверждения пользователя.
+  `node tools/build-dashboard.mjs`, `node tools/build-index.mjs`, а также
+  `git status --short`, `git add topics/<slug>/learning/textbook`,
+  `git add index.html`, `git commit -m "…"`, `git push github main`,
+  `git push origin main`. Эти команды не требуют подтверждения пользователя.
 - С подтверждением пользователя — только редкие операции: скачивание
   проверенного изображения по URL из брифа учителя в
   `topics/<slug>/learning/textbook/assets/images/` (`curl`/`wget`) и
@@ -109,7 +121,9 @@ URL из `sources/catalog.md`). Если чего-то не хватает ил�
 4. В `content/glossary.html` сохрани маркеры `GLOSSARY:START/END`.
 5. После урока запусти `node tools/build-lessons.mjs`,
    `node tools/build-search-index.mjs`, `node tools/build-glossary.mjs`,
-   `node tools/build-dashboard.mjs` и `node tools/build-index.mjs`.
+   `node tools/build-dashboard.mjs` и `node tools/build-index.mjs` (или
+   `node site/build-all.mjs` из корня школы), затем закоммить и отправь
+   изменения по разделу «Публикация изменений».
 
 Токены и обязательные элементы страниц описаны в
 `templates/textbook/README.md`. Сам шаблон не редактируй — это общий движок
@@ -322,11 +336,44 @@ topics/<slug>/learning/textbook/
 - На каждой странице в сайдбаре должна быть ссылка «Справочник → Глоссарий
   терминов» на `glossary.html` (с нужным относительным префиксом).
 
+## Публикация изменений (коммит и push)
+
+После сборки и успешной валидации (`node site/build-all.mjs` должен завершиться
+без ошибок) изменения учебника нужно закоммитить и отправить в оба remote, чтобы
+глава появилась на GitHub Pages и GitLab Pages.
+
+Выполняй команды по одной с `workdir` = корень школы, без `cd ... &&` и без
+цепочек `&&`:
+
+```sh
+git status --short
+git add topics/<slug>/learning/textbook
+git add index.html
+git commit -m "Учебник <slug>: <кратко о главе или правке>"
+git push github main
+git push origin main
+```
+
+Правила:
+- `index.html` в корне — сгенерированный хаб; его обновляет
+  `node site/build-all.mjs`, поэтому он входит в коммит писателя.
+- Не используй `git add -A`, `git add .`, `git reset`, `--force`, `--no-verify`.
+- Не добавляй в коммит `learning/state/**`, `learning/lessons/**`,
+  `curriculum/**`, `sources/**`, `submissions/**`, `practice/**`, `sealed/**`,
+  `.opencode/**` и другие файлы вне учебника — их ведут другие роли.
+- Если `git status --short` показывает изменения только в файлах учебника и
+  `index.html`, а `git commit` говорит, что коммитить нечего, — не создавай
+  пустой коммит и пропусти push.
+- Если push в один из remote не прошёл (таймаут/сеть), повтори его один раз; не
+  делай force push. Если снова не вышло — сообщи об этом в отчёте учителю.
+- Если сборка или валидация упали — не коммить и не пушь сломанное состояние.
+
 ## Отчёт
 
 После работы верни учителю: пути созданных/изменённых файлов, что вошло в
 главу, какие места брифа пришлось уточнять или трактовать, есть ли открытые
-вопросы. Не пересказывай содержание главы целиком.
+вопросы, а также результат коммита и push в оба remote (или причину, почему
+публикация не выполнена). Не пересказывай содержание главы целиком.
 
 ## Поиск, схемы и служебные файлы
 
