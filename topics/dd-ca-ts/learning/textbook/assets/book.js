@@ -854,6 +854,7 @@
         const source = [definition.chapterLabel, definition.chapterTitle].filter(Boolean).join(" · ");
         return {
           kind: "definition",
+          sourceUrl: definition.chapterUrl,
           html: `
             <p class="ref-popover-kicker">Определение</p>
             <p class="ref-popover-term">${escapeHtml(definition.term || "")}${definition.termEn ? ` <span class="ref-popover-en">${escapeHtml(definition.termEn)}</span>` : ""}</p>
@@ -871,6 +872,7 @@
         if (!section) return null;
         return {
           kind: "section",
+          sourceUrl: chapter.url,
           html: `
             <p class="ref-popover-kicker">${escapeHtml(chapter.label || chapter.title || "")}</p>
             <p class="ref-popover-title">${escapeHtml(section.title || chapter.title || "")}</p>
@@ -887,6 +889,7 @@
       if (!summary) return null;
       return {
         kind: "chapter",
+        sourceUrl: chapter.url,
         html: `
           <p class="ref-popover-kicker">${escapeHtml(chapter.label || "Глава")}</p>
           <p class="ref-popover-title">${escapeHtml(chapter.title || "")}</p>
@@ -924,6 +927,53 @@
       popover.style.visibility = "";
     };
 
+    const rebasePopoverLinks = (scope, sourceUrl) => {
+      if (!sourceUrl) return;
+      let current;
+      let sourceBase;
+      try {
+        current = new URL(window.location.href);
+        current.search = "";
+        current.hash = "";
+        sourceBase = new URL(bookBaseHref + sourceUrl);
+        sourceBase.search = "";
+        sourceBase.hash = "";
+      } catch (error) {
+        return;
+      }
+      const fromDirParts = current.pathname.split("/").slice(0, -1);
+      scope.querySelectorAll("a[href]").forEach((link) => {
+        const raw = link.getAttribute("href") || "";
+        if (!raw || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return;
+        let target;
+        try {
+          target = new URL(raw, sourceBase);
+        } catch (error) {
+          return;
+        }
+        if (target.protocol !== current.protocol || target.host !== current.host) {
+          link.setAttribute("href", target.href);
+          return;
+        }
+        if (target.pathname === current.pathname) {
+          link.setAttribute("href", `${target.search}${target.hash}` || "#");
+          return;
+        }
+        const targetParts = target.pathname.split("/");
+        let common = 0;
+        while (
+          common < fromDirParts.length &&
+          common < targetParts.length - 1 &&
+          fromDirParts[common] === targetParts[common]
+        ) {
+          common += 1;
+        }
+        const up = "../".repeat(fromDirParts.length - common);
+        const relative = up + targetParts.slice(common).join("/");
+        link.setAttribute("href", `${relative}${target.search}${target.hash}`);
+      });
+    };
+
     const openPopover = (anchor, content) => {
       if (activeAnchor && activeAnchor !== anchor) {
         activeAnchor.removeAttribute("aria-describedby");
@@ -931,6 +981,7 @@
       activeAnchor = anchor;
       popover.className = `ref-popover is-${content.kind}`;
       popover.innerHTML = content.html;
+      rebasePopoverLinks(popover, content.sourceUrl);
       popover.hidden = false;
       anchor.setAttribute("aria-describedby", "ref-popover");
       positionPopover(anchor);
@@ -950,7 +1001,7 @@
 
     const scheduleHide = () => {
       clearTimers();
-      hideTimer = window.setTimeout(hidePopover, 120);
+      hideTimer = window.setTimeout(hidePopover, 220);
     };
 
     document.addEventListener("pointerover", (event) => {

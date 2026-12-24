@@ -4138,6 +4138,22 @@ body.nav-open .reading-tools {
   border-top: 0;
 }
 
+.ref-popover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.ref-popover[data-placement="bottom"]::after {
+  top: -11px;
+}
+
+.ref-popover[data-placement="top"]::after {
+  bottom: -11px;
+}
+
 .ref-popover.is-definition {
   border-left: 3px solid var(--accent);
 }

@@ -1561,7 +1561,7 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-popover {
 }
 
 html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-popover.is-definition {
-  border-left: 8px solid var(--ink);
+  border-left: 2px solid var(--ink);
 }
 
 html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-popover::before {
