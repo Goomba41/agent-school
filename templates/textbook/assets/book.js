@@ -732,6 +732,299 @@
     if (next) anchor.setAttribute("href", next);
   }, true);
 
+  /* --- Поповеры для определений и перекрёстных ссылок -------------------- */
+
+  const popoverDefinitions =
+    (window.BOOK_POPOVERS && window.BOOK_POPOVERS.definitions) || {};
+  const definitionById = new Map();
+  Object.entries(popoverDefinitions).forEach(([key, value]) => {
+    const id = key.split("#")[1];
+    if (id && !definitionById.has(id)) definitionById.set(id, value);
+  });
+
+  const bookScript = document.querySelector('script[src*="assets/book.js"]');
+  let bookBaseHref = "";
+  if (bookScript) {
+    try {
+      const scriptUrl = new URL(bookScript.getAttribute("src"), window.location.href);
+      scriptUrl.search = "";
+      scriptUrl.hash = "";
+      bookBaseHref = scriptUrl.href.replace(/assets\/book\.js$/, "");
+    } catch (error) {
+      bookBaseHref = "";
+    }
+  }
+
+  if (bookBaseHref) {
+    const popover = document.createElement("div");
+    popover.className = "ref-popover";
+    popover.id = "ref-popover";
+    popover.setAttribute("role", "tooltip");
+    popover.hidden = true;
+    document.body.appendChild(popover);
+
+    let activeAnchor = null;
+    let showTimer = null;
+    let hideTimer = null;
+
+    const clearTimers = () => {
+      if (showTimer) {
+        window.clearTimeout(showTimer);
+        showTimer = null;
+      }
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    };
+
+    const hidePopover = () => {
+      clearTimers();
+      if (!popover.hidden) {
+        popover.hidden = true;
+        popover.innerHTML = "";
+      }
+      if (activeAnchor) {
+        activeAnchor.removeAttribute("aria-describedby");
+        activeAnchor = null;
+      }
+    };
+
+    const triggerFromEvent = (target) => {
+      if (!(target instanceof Element)) return null;
+      const anchor = target.closest("a[href]");
+      if (!anchor) return null;
+      if (!anchor.closest("main.content")) return null;
+      if (
+        anchor.closest(
+          ".chapter-card, .chapter-nav, .ref-grid, .ref-popover, .reading-tools, .search-result, .glossary-index, a[download]",
+        )
+      ) {
+        return null;
+      }
+      return anchor;
+    };
+
+    const resolveReference = (anchor) => {
+      const raw = anchor.getAttribute("href") || "";
+      if (!raw || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return null;
+      let url;
+      try {
+        url = new URL(raw, window.location.href);
+      } catch (error) {
+        return null;
+      }
+      let hash = "";
+      if (url.hash) {
+        try {
+          hash = decodeURIComponent(url.hash.slice(1));
+        } catch (error) {
+          hash = url.hash.slice(1);
+        }
+      }
+      url.search = "";
+      url.hash = "";
+      if (!url.href.startsWith(bookBaseHref)) return null;
+      let rel = url.href.slice(bookBaseHref.length);
+      try {
+        rel = decodeURIComponent(rel);
+      } catch (error) {
+        // оставляем как есть, если путь не декодируется
+      }
+      return { rel, hash };
+    };
+
+    const excerpt = (text, limit = 230) => {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (clean.length <= limit) return clean;
+      const cut = clean.slice(0, limit);
+      const lastSpace = cut.lastIndexOf(" ");
+      return `${(lastSpace > limit * 0.6 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+    };
+
+    const buildPopoverContent = (anchor) => {
+      const reference = resolveReference(anchor);
+      if (!reference) return null;
+
+      if (reference.hash.startsWith("term-")) {
+        const definition =
+          popoverDefinitions[`${reference.rel}#${reference.hash}`] ||
+          definitionById.get(reference.hash);
+        if (!definition) return null;
+        const source = [definition.chapterLabel, definition.chapterTitle].filter(Boolean).join(" · ");
+        return {
+          kind: "definition",
+          html: `
+            <p class="ref-popover-kicker">Определение</p>
+            <p class="ref-popover-term">${escapeHtml(definition.term || "")}${definition.termEn ? ` <span class="ref-popover-en">${escapeHtml(definition.termEn)}</span>` : ""}</p>
+            <div class="ref-popover-body">${definition.bodyHtml || `<p>${escapeHtml(definition.definition || "")}</p>`}</div>
+            ${source ? `<p class="ref-popover-source">${escapeHtml(source)}</p>` : ""}
+          `,
+        };
+      }
+
+      const chapter = searchIndex.find((item) => item.url === reference.rel);
+      if (!chapter) return null;
+
+      if (reference.hash) {
+        const section = (chapter.sections || []).find((item) => item.id === reference.hash);
+        if (!section) return null;
+        return {
+          kind: "section",
+          html: `
+            <p class="ref-popover-kicker">${escapeHtml(chapter.label || chapter.title || "")}</p>
+            <p class="ref-popover-title">${escapeHtml(section.title || chapter.title || "")}</p>
+            <p class="ref-popover-text">${escapeHtml(excerpt(section.text))}</p>
+            <p class="ref-popover-source">${escapeHtml(chapter.title || "")}</p>
+          `,
+        };
+      }
+
+      const summary =
+        chapter.lede ||
+        (chapter.sections && chapter.sections[0] && chapter.sections[0].text) ||
+        "";
+      if (!summary) return null;
+      return {
+        kind: "chapter",
+        html: `
+          <p class="ref-popover-kicker">${escapeHtml(chapter.label || "Глава")}</p>
+          <p class="ref-popover-title">${escapeHtml(chapter.title || "")}</p>
+          <p class="ref-popover-text">${escapeHtml(excerpt(summary))}</p>
+        `,
+      };
+    };
+
+    const positionPopover = (anchor) => {
+      const rect = anchor.getBoundingClientRect();
+      const margin = 12;
+      const gap = 10;
+      popover.style.left = "0px";
+      popover.style.top = "0px";
+      popover.style.visibility = "hidden";
+      popover.hidden = false;
+      const width = popover.offsetWidth;
+      const height = popover.offsetHeight;
+      let left = rect.left + rect.width / 2 - width / 2;
+      left = Math.min(Math.max(margin, left), Math.max(margin, window.innerWidth - width - margin));
+      let top = rect.bottom + gap;
+      let placement = "bottom";
+      if (top + height > window.innerHeight - margin && rect.top - gap - height >= margin) {
+        top = rect.top - gap - height;
+        placement = "top";
+      } else if (top + height > window.innerHeight - margin) {
+        top = Math.max(margin, window.innerHeight - height - margin);
+        placement = "top";
+      }
+      const arrowX = Math.min(Math.max(12, rect.left + rect.width / 2 - left), Math.max(12, width - 12));
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.top = `${Math.round(top)}px`;
+      popover.style.setProperty("--popover-arrow-x", `${Math.round(arrowX)}px`);
+      popover.dataset.placement = placement;
+      popover.style.visibility = "";
+    };
+
+    const openPopover = (anchor, content) => {
+      if (activeAnchor && activeAnchor !== anchor) {
+        activeAnchor.removeAttribute("aria-describedby");
+      }
+      activeAnchor = anchor;
+      popover.className = `ref-popover is-${content.kind}`;
+      popover.innerHTML = content.html;
+      popover.hidden = false;
+      anchor.setAttribute("aria-describedby", "ref-popover");
+      positionPopover(anchor);
+    };
+
+    const scheduleShow = (anchor) => {
+      clearTimers();
+      if (activeAnchor === anchor && !popover.hidden) return;
+      if (activeAnchor && activeAnchor !== anchor) hidePopover();
+      const content = buildPopoverContent(anchor);
+      if (!content) return;
+      showTimer = window.setTimeout(() => {
+        showTimer = null;
+        if (anchor.isConnected) openPopover(anchor, content);
+      }, 140);
+    };
+
+    const scheduleHide = () => {
+      clearTimers();
+      hideTimer = window.setTimeout(hidePopover, 120);
+    };
+
+    document.addEventListener("pointerover", (event) => {
+      if (event.pointerType === "touch") return;
+      const anchor = triggerFromEvent(event.target);
+      if (!anchor) return;
+      if (activeAnchor === anchor && !popover.hidden) {
+        clearTimers();
+        return;
+      }
+      scheduleShow(anchor);
+    });
+
+    document.addEventListener("pointerout", (event) => {
+      const anchor = triggerFromEvent(event.target);
+      if (!anchor) return;
+      if (activeAnchor !== anchor) {
+        if (showTimer) {
+          window.clearTimeout(showTimer);
+          showTimer = null;
+        }
+        return;
+      }
+      const related = event.relatedTarget;
+      if (related instanceof Node && popover.contains(related)) return;
+      scheduleHide();
+    });
+
+    popover.addEventListener("pointerenter", () => {
+      clearTimers();
+    });
+    popover.addEventListener("pointerleave", () => {
+      scheduleHide();
+    });
+
+    document.addEventListener("focusin", (event) => {
+      const anchor = triggerFromEvent(event.target);
+      if (!anchor) return;
+      const content = buildPopoverContent(anchor);
+      if (!content) return;
+      clearTimers();
+      openPopover(anchor, content);
+    });
+
+    document.addEventListener("focusout", (event) => {
+      const anchor = triggerFromEvent(event.target);
+      if (!anchor || activeAnchor !== anchor) return;
+      const related = event.relatedTarget;
+      if (related instanceof Node && popover.contains(related)) return;
+      scheduleHide();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !popover.hidden) hidePopover();
+    });
+
+    document.addEventListener(
+      "scroll",
+      () => {
+        if (popover.hidden || !activeAnchor) return;
+        const rect = activeAnchor.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) {
+          if (document.activeElement !== activeAnchor) hidePopover();
+          return;
+        }
+        positionPopover(activeAnchor);
+      },
+      true,
+    );
+    window.addEventListener("resize", () => {
+      if (!popover.hidden && activeAnchor) positionPopover(activeAnchor);
+    });
+  }
+
   /* --- Интерактивные схемы: перемещение и масштаб ------------------------ */
 
   const clampNumber = (value, min, max) => Math.min(max, Math.max(min, value));

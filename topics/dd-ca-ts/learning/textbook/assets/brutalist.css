@@ -1553,3 +1553,38 @@ html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .hub-link:hover
 html[data-style="soft-brutalist"] .hub-link {
   border-radius: 9px;
 }
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-popover {
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-popover.is-definition {
+  border-left: 8px solid var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-popover::before {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-popover-kicker {
+  font-family: var(--font-mono);
+  letter-spacing: 0.07em;
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-popover.is-definition .ref-popover-kicker {
+  color: var(--ink);
+}
+
+html:is([data-style="brutalist"], [data-style="soft-brutalist"]) .ref-popover-en {
+  border: 2px solid var(--ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+html[data-style="soft-brutalist"] .ref-popover {
+  border-radius: 14px;
+}

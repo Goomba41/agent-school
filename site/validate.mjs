@@ -125,6 +125,7 @@ for (const textbookDir of topicTextbooks) {
     "content/glossary.html",
     "tools/lib/shell.mjs",
     "tools/lib/manifest.mjs",
+    "tools/lib/definitions.mjs",
     "tools/lib/cache-bust.mjs",
   ]) {
     if (!fs.existsSync(path.join(textbookDir, asset))) {

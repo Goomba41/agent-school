@@ -4092,3 +4092,142 @@ body.nav-open .reading-tools {
   background: var(--accent-soft);
   color: var(--accent-strong);
 }
+
+/* --- Поповеры определений и перекрёстных ссылок -------------------------- */
+
+.ref-popover {
+  position: fixed;
+  z-index: 120;
+  width: max-content;
+  max-width: min(380px, calc(100vw - 24px));
+  padding: 14px 16px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.ref-popover[hidden] {
+  display: none;
+}
+
+.ref-popover::before {
+  content: "";
+  position: absolute;
+  left: var(--popover-arrow-x, 50%);
+  width: 10px;
+  height: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ref-popover[data-placement="bottom"]::before {
+  top: -6px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.ref-popover[data-placement="top"]::before {
+  bottom: -6px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.ref-popover.is-definition {
+  border-left: 3px solid var(--accent);
+}
+
+.ref-popover-kicker {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ref-popover.is-definition .ref-popover-kicker {
+  color: var(--accent);
+}
+
+.ref-popover-term {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 730;
+  line-height: 1.35;
+}
+
+.ref-popover-en {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-muted);
+}
+
+.ref-popover-title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ref-popover-body {
+  color: var(--ink-soft);
+}
+
+.ref-popover-body > :first-child {
+  margin-top: 0;
+}
+
+.ref-popover-body > :last-child {
+  margin-bottom: 0;
+}
+
+.ref-popover-body p {
+  margin: 0 0 8px;
+}
+
+.ref-popover-body ul,
+.ref-popover-body ol {
+  margin: 0 0 8px;
+  padding-left: 1.2em;
+}
+
+.ref-popover-body li {
+  margin-bottom: 4px;
+}
+
+.ref-popover-body code {
+  font-size: 0.82em;
+}
+
+.ref-popover-body a {
+  color: var(--accent);
+}
+
+.ref-popover-text {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.ref-popover-source {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}

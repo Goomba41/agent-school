@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import MiniSearch from "./vendor/minisearch.mjs";
+import { extractDefinitions } from "./lib/definitions.mjs";
 import { stampBookAssets } from "./lib/cache-bust.mjs";
 
 const bookRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -61,17 +62,33 @@ const walk = (dir) => {
 
 const toPosix = (file) => path.relative(bookRoot, file).split(path.sep).join("/");
 
+const definitions = {};
 const chapters = walk(bookRoot)
   .map((file) => {
     const html = fs.readFileSync(file, "utf8");
     const articleMatch = html.match(/<article class="chapter">([\s\S]*?)<\/article>/i);
     if (!articleMatch) return null;
+    const headerHtml = (articleMatch[1].match(/<header class="chapter-header">[\s\S]*?<\/header>/i) || [])[0] || "";
     const article = articleMatch[1].replace(
       /<header class="chapter-header">[\s\S]*?<\/header>/i,
       "",
     );
-    const label = stripHtml((articleMatch[1].match(/<p class="eyebrow">([\s\S]*?)<\/p>/i) || [])[1] || "");
-    const title = stripHtml((articleMatch[1].match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "");
+    const label = stripHtml((headerHtml.match(/<p class="eyebrow">([\s\S]*?)<\/p>/i) || [])[1] || "");
+    const title = stripHtml((headerHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "");
+    const lede = stripHtml((headerHtml.match(/<p class="lede">([\s\S]*?)<\/p>/i) || [])[1] || "");
+    const url = toPosix(file);
+    for (const def of extractDefinitions(articleMatch[1], path.relative(bookRoot, file))) {
+      definitions[`${url}#${def.id}`] = {
+        id: def.id,
+        term: def.term,
+        termEn: def.termEn,
+        definition: def.definition,
+        bodyHtml: def.bodyHtml,
+        chapterUrl: url,
+        chapterLabel: label,
+        chapterTitle: title,
+      };
+    }
 
     const headings = [...article.matchAll(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi)];
     const sections = [];
@@ -93,7 +110,7 @@ const chapters = walk(bookRoot)
       if (text) sections.push({ id, title: headingTitle, text });
     });
 
-    return { url: toPosix(file), label, title, sections };
+    return { url, label, title, lede, sections };
   })
   .filter(Boolean)
   .sort((a, b) => a.url.localeCompare(b.url, "en"));
@@ -129,13 +146,14 @@ mini.addAll(miniDocs);
 const out = path.join(bookRoot, "assets", "search-index.js");
 const fallbackJson = JSON.stringify(chapters);
 const miniJson = JSON.stringify(mini);
+const popoversJson = JSON.stringify({ definitions });
 fs.writeFileSync(
   out,
-  `window.BOOK_SEARCH_INDEX = ${fallbackJson};\nwindow.BOOK_SEARCH_MINI = ${JSON.stringify(miniJson)};\n`,
+  `window.BOOK_SEARCH_INDEX = ${fallbackJson};\nwindow.BOOK_SEARCH_MINI = ${JSON.stringify(miniJson)};\nwindow.BOOK_POPOVERS = ${popoversJson};\n`,
   "utf8",
 );
 stampBookAssets(bookRoot);
 
 console.log(
-  `search-index: ${chapters.length} chapters, ${miniDocs.length} sections, MiniSearch ${Math.round(miniJson.length / 1024)} KB + fallback ${Math.round(fallbackJson.length / 1024)} KB -> ${path.relative(process.cwd(), out)}`,
+  `search-index: ${chapters.length} chapters, ${miniDocs.length} sections, ${Object.keys(definitions).length} definitions, MiniSearch ${Math.round(miniJson.length / 1024)} KB + fallback ${Math.round(fallbackJson.length / 1024)} KB -> ${path.relative(process.cwd(), out)}`,
 );
