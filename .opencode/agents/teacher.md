@@ -20,6 +20,10 @@ permissions:
   - { action: "webfetch", resource: "*", effect: allow }
   - { action: "websearch", resource: "*", effect: allow }
 
+  # Учителю shell не нужен: чтение и запись идут через read/grep/glob/edit,
+  # сборку учебника выполняет субагент textbook-writer.
+  - { action: "shell", resource: "*", effect: deny }
+
   - { action: "subagent", resource: "*", effect: deny }
   - { action: "subagent", resource: "examiner", effect: allow }
   - { action: "subagent", resource: "textbook-writer", effect: allow }
