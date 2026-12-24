@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Повторение — Учебник</title>
   <script src="assets/theme-init.js?v=a54eae44e0"></script>
-  <link rel="stylesheet" href="assets/book.css?v=aa811c9ca0">
+  <link rel="stylesheet" href="assets/book.css?v=b441f0fad0">
   <link rel="stylesheet" href="assets/brutalist.css?v=a789e72d50">
 </head>
 <body>
@@ -55,7 +55,7 @@
           <p class="nav-module-label">M01 · Стратегический DDD</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
-            <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
+            <li><a class="nav-link" href="m01/l02-context-map-integration.html"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></a></li>
             <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование «Семейной книги рецептов»</span></span></li>
             <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и требования к архитектуре</span></span></li>
           </ul>
@@ -76,75 +76,89 @@
           <h1>Повторение</h1>
           <p class="lede">Темы для интервального повторения: что уже пора спросить и когда вернуться к остальным.</p>
           <ul class="meta-row">
-            <li class="meta-pill">Обновлено: 2026-12-24 14:37</li>
-            <li class="meta-pill">4 тем</li>
+            <li class="meta-pill">Обновлено: 2026-12-24 16:24</li>
+            <li class="meta-pill">5 тем</li>
           </ul>
         </header>
 
 <section class="dash-section" aria-label="Очередь повторения">
         <div class="review-list">
-          <article class="review-item is-due">
+          <article class="review-item">
             <div class="review-head">
               <h2 class="review-title">TypeScript: сужение <code>unknown</code>, <code>never</code>, exhaustive-проверка</h2>
-              <span class="status-badge is-warn">пора повторить</span>
+              <span class="status-badge is-progress">ожидает</span>
             </div>
             <div class="review-meta">
               <span>M00.L02</span>
-              <span>Следующее: 2026-12-18</span>
+              <span>Следующее: 2026-12-25</span>
               <span>Интервал: 1 дн.</span>
               
             </div>
-            <p class="review-result"><strong>Последний результат:</strong> 2026-12-17: неверно (<code>instanceof</code> назван, <code>as</code> ошибочно; нет <code>typeof</code>/<code>in</code>/type guard)</p>
-            <p class="dash-note">возврат: &lt;80%, интервал не растёт; спросить снова</p>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-24: <code>typeof</code> верно; <code>instanceof</code> не сужает примитивную строку; нет <code>in</code>/type guard/<code>Array.isArray</code>; <code>as</code> больше не назван</p>
+            <p class="dash-note">&lt;80%: вернуть <code>typeof</code>/<code>in</code>/type guard; <code>instanceof</code> — только для объектов/классов</p>
           </article>
-          <article class="review-item is-due">
-            <div class="review-head">
-              <h2 class="review-title">DDD: VO vs сущность, защита инвариантов, тесты VO</h2>
-              <span class="status-badge is-warn">пора повторить</span>
-            </div>
-            <div class="review-meta">
-              <span>M00.L03</span>
-              <span>Следующее: 2026-12-18</span>
-              <span>Интервал: 1 дн.</span>
-              
-            </div>
-            <p class="review-result"><strong>Последний результат:</strong> 2026-12-17: частично (инварианты/фабрика — верно, тесты VO не проверялись)</p>
-            <p class="dash-note">повторить тесты VO и равенство</p>
-          </article>
-          <article class="review-item is-due">
+          <article class="review-item">
             <div class="review-head">
               <h2 class="review-title">DDD/CA: агрегат, доменные события, порт репозитория, bounded context</h2>
-              <span class="status-badge is-warn">пора повторить</span>
+              <span class="status-badge is-progress">ожидает</span>
             </div>
             <div class="review-meta">
               <span>M00.L03</span>
-              <span>Следующее: 2026-12-19</span>
+              <span>Следующее: 2026-12-25</span>
+              <span>Интервал: 1 дн.</span>
+              
+            </div>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-24: ссылки по ID — верно; граница согласованности — не помнил; события/контекст не проверялись</p>
+            <p class="dash-note">&lt;80%: вернуть границу согласованности агрегата; события/контекст закрепить в M01/M03</p>
+          </article>
+          <article class="review-item">
+            <div class="review-head">
+              <h2 class="review-title">M01.L01: стратегический DDD (субдомен vs контекст, единый язык, полисемия, граница identity/access)</h2>
+              <span class="status-badge is-progress">ожидает</span>
+            </div>
+            <div class="review-meta">
+              <span>M01.L01</span>
+              <span>Следующее: 2026-12-25</span>
+              <span>Интервал: 1 дн.</span>
+              <span><a href="m01/l01-subdomains-contexts-language.html">Глава M01.L01 →</a></span>
+            </div>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-24: 4/5 по сути; неточно: <code>servings</code> в <code>recipes</code> — базовое число порций, а не «получается из ингредиентов»; <code>actualServings</code> — за конкретное приготовление; авторизация отнесена к PocketBase Auth; пример полисемии «бокал» удачный</p>
+            <p class="dash-note">первое повторение: закрепить формулировки; Q1 дополнить «не 1:1» и «контекст не микросервис»</p>
+          </article>
+          <article class="review-item">
+            <div class="review-head">
+              <h2 class="review-title">DDD: VO vs сущность, защита инвариантов, тесты VO</h2>
+              <span class="status-badge is-progress">ожидает</span>
+            </div>
+            <div class="review-meta">
+              <span>M00.L03</span>
+              <span>Следующее: 2026-12-26</span>
               <span>Интервал: 2 дн.</span>
               
             </div>
-            <p class="review-result"><strong>Последний результат:</strong> 2026-12-17: репозиторий — верно; агрегат — в целом верно, но неуверенно; события/контекст не проверялись</p>
-            <p class="dash-note">закрепить в M01/M03/M04</p>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-24: VO vs сущность и равенство — верно; тесты VO/инварианты не проверялись</p>
+            <p class="dash-note">проверить тесты VO и защиту инвариантов отдельно</p>
           </article>
-          <article class="review-item is-due">
+          <article class="review-item">
             <div class="review-head">
               <h2 class="review-title">TypeScript: branded types, <code>as const</code>, <code>private constructor</code>/фабрики</h2>
-              <span class="status-badge is-warn">пора повторить</span>
+              <span class="status-badge is-progress">ожидает</span>
             </div>
             <div class="review-meta">
               <span>M00.L02</span>
-              <span>Следующее: 2026-12-20</span>
-              <span>Интервал: 3 дн.</span>
+              <span>Следующее: 2026-12-31</span>
+              <span>Интервал: 7 дн.</span>
               
             </div>
-            <p class="review-result"><strong>Последний результат:</strong> 2026-12-17: верно (2/2), мелкая неточность про branded-тип</p>
-            <p class="dash-note">интервал увеличен 1→3</p>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-24: верно (2/2); уточнение: <code>as const</code> даёт литеральные типы и <code>readonly</code></p>
+            <p class="dash-note">≥80%: интервал увеличен 3→7</p>
           </article>
         </div>
         <p class="dash-note">Повторение — формирующая проверка в начале занятия, а не оценка в дневнике.</p>
       </section>
 
         <footer class="book-footer">
-          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-24 14:37. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-24 16:24. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
         </footer>
       </div>
     </main>
@@ -152,7 +166,7 @@
 
   <script src="assets/reading-state.js"></script>
   <script src="assets/vendor/minisearch.js?v=03c27931eb"></script>
-  <script src="assets/search-index.js?v=f128d85601"></script>
+  <script src="assets/search-index.js?v=43083dd466"></script>
   <script src="assets/book.js?v=eb99e8a012"></script>
 </body>
 </html>

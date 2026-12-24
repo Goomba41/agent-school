@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <title>M01.L02 · Карта контекстов и интеграция</title>
+  <script src="../assets/theme-init.js?v=a54eae44e0"></script>
+  <link rel="stylesheet" href="../assets/book.css?v=b441f0fad0">
+  <link rel="stylesheet" href="../assets/brutalist.css?v=a789e72d50">
+</head>
+<body>
+  <!-- Сгенерировано из src/m01/l02-context-map-integration.md. Не редактируйте вручную; правьте Markdown-источник и пересоберите: node tools/build-lessons.mjs -->
+  <a class="skip-link" href="#content">К содержанию</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+  <header class="mobile-bar">
+    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar">
+      <span aria-hidden="true">☰</span> Оглавление
+    </button>
+    <span class="mobile-bar-title">M01.L02 · Карта контекстов</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Оглавление учебника">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">DDD</span>
+        <span>
+          <span class="brand-title">DDD + Clean Architecture</span>
+          <span class="brand-sub">Учебник · TypeScript</span>
+        </span>
+      </a>
+      <a class="hub-link" href="../../../../../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        <span>Все учебники</span>
+      </a>
+        <div class="ref-grid" role="group" aria-label="Справочник и прогресс">
+          <a class="ref-tile" href="../progress.html" title="Обзор обучения" aria-label="Обзор обучения"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg><span>Обзор</span></a>
+          <a class="ref-tile" href="../course.html" title="Курс и главы" aria-label="Курс и главы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span>Курс</span></a>
+          <a class="ref-tile" href="../grades.html" title="Дневник успеваемости" aria-label="Дневник успеваемости"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 12 2 2 4-4"/></svg><span>Дневник</span></a>
+          <a class="ref-tile" href="../journal.html" title="Журнал занятий" aria-label="Журнал занятий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Журнал</span></a>
+          <a class="ref-tile" href="../review.html" title="Повторение" aria-label="Повторение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Повторение</span></a>
+          <a class="ref-tile" href="../glossary.html" title="Глоссарий терминов" aria-label="Глоссарий терминов"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h12"/><path d="M9 8h6M9 12h6"/></svg><span>Глоссарий</span></a>
+        </div>
+
+      <nav>
+        <div class="nav-module">
+          <p class="nav-module-label">Введение</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../m00/intro.html"><span class="nav-id">M00</span><span>Как устроен курс</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-module">
+          <p class="nav-module-label">M01 · Стратегический DDD</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
+            <li><a class="nav-link is-active" aria-current="page" href="../m01/l02-context-map-integration.html"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></a></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование «Семейной книги рецептов»</span></span></li>
+            <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и требования к архитектуре</span></span></li>
+          </ul>
+        </div>
+      </nav>
+
+      <p class="sidebar-foot">
+        Главы добавляются по мере прохождения уроков. Предыдущие главы сохраняются.
+      </p>
+    </aside>
+
+    <div class="sidebar-backdrop" data-close-sidebar aria-hidden="true"></div>
+
+    <main class="content" id="content">
+<article class="chapter">
+        <header class="chapter-header">
+          <p class="eyebrow">M01 · Урок 2</p>
+          <h1>Карта контекстов и интеграция</h1>
+          <p class="lede">Границы контекстов становятся полезными, когда видно, как они общаются: кто от кого зависит, где язык переводится и что это значит для пакетов и контрактов.</p>
+          <ul class="meta-row">
+            <li class="meta-pill">≈ 25 минут чтения</li>
+            <li class="meta-pill">5 определений в тетрадь</li>
+            <li class="meta-pill">M01.L02</li>
+          </ul>
+        </header>
+
+<h2 id="why-map">Зачем нужна карта контекстов</h2>
+<p>В прошлом уроке мы выделили <a class="term-link" href="../m01/l01-subdomains-contexts-language.html#term-bounded-context">контексты</a> по языку и правилам: <code>recipes</code>, <code>meal-planning</code>, <code>shopping</code>, <code>cooking-journal</code>, <code>identity/access</code>. Но контексты не живут островами. <code>meal-planning</code> ссылается на рецепт, <code>shopping</code> вырастает из плана меню, <code>cooking-journal</code> записывает факт приготовления, а правила доступа нужны почти каждому сценарию.</p>
+<p>Если связи не описаны явно, границы начинают течь. Один контекст импортирует сущности другого, «общая» таблица обрастает полями из разных областей, изменение в <code>recipes</code> неожиданно ломает план меню, а антикоррупционный слой появляется слишком поздно — когда чужой язык уже проник в модель. Чтобы этого избежать, стратегический DDD вводит карту контекстов.</p>
+<div class="callout callout--definition os-window" id="term-context-map">
+<div class="win-bar">
+<p class="callout-label">Определение</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
+<p class="term">Карта контекстов <span class="term-en">context map</span></p>
+<p>Схема ограниченных контекстов и явно описанных связей между ними: кто на кого влияет, в какую сторону идут зависимости, какие контракты пересекают границы и как модели переводятся друг в друга.</p>
+</div>
+</div>
+<p>Карта отвечает не на вопрос «какие у нас есть классы», а на вопросы: кто от кого зависит, кто владеет данными, где язык одного контекста переводится в язык другого и что произойдёт с соседями, если изменить модель. <mark class="hl hl--green">Карта контекстов показывает, кто от кого зависит, где переводится язык и какие данные кому принадлежат.</mark> Это не организационная схема и не схема развёртывания: в монолите контексты могут быть модулями одного процесса, но связи и границы языка всё равно нужно описать.</p>
+<div class="callout callout--why os-window">
+<div class="win-bar">
+<p class="callout-label">Почему это важно</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
+<p>Без карты интеграция складывается случайно: появляются общие таблицы, прямые импорты внутренних классов и необъявленные зависимости. Карта заставляет явно выбрать, что контекст публикует наружу, где ставить переводчик и где интеграция вообще не нужна.</p>
+</div>
+</div>
+<h2 id="upstream-downstream">Восходящий и нисходящий контекст</h2>
+<p>У связи двух контекстов есть направление влияния. Если один контекст поставляет другому модель, API или события и своими изменениями вынуждает второго адаптироваться, он называется восходящим (upstream). Второй, который зависит и приспосабливается, — нисходящий (downstream).</p>
+<div class="callout callout--definition os-window" id="term-upstream-downstream">
+<div class="win-bar">
+<p class="callout-label">Определение</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
+<p class="term">Восходящий и нисходящий контекст <span class="term-en">upstream / downstream</span></p>
+<p>Восходящий контекст (upstream) поставляет модель, контракт или события и влияет на изменения; нисходящий (downstream) зависит от него и приспосабливается к его изменениям.</p>
+</div>
+</div>
+<p>Направление не говорит о ценности или важности. Основной субдомен может быть нисходящим, если он потребляет данные чужого контекста. <mark class="hl hl--green">Восходящий контекст поставляет модель и влияет на изменения, нисходящий зависит и адаптируется.</mark> Пример вне кулинарии: в интернет-магазине новый отдел продаж работает с legacy-складом. Склад поставляет API остатков и резервов — он upstream; продажи — downstream. <mark class="hl hl--orange">Если склад меняет коды или структуру остатка, продажи вынуждены подстраиваться.</mark> Без защитного слоя чужие складские понятия быстро расползутся по модели продаж.</p>
+<h2 id="relationship-patterns">Спектр отношений</h2>
+<p>Одного направления мало: важно, как команды договариваются и насколько сильно модели зависят друг от друга. В стратегическом DDD есть набор типовых отношений.</p>
+<div class="table-wrap os-window">
+<div class="win-bar"><span class="win-title">Таблица</span><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Отношение</th>
+<th>Направление и власть</th>
+<th>Что происходит</th>
+<th>Когда уместно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Партнёрство (partnership)</td>
+<td>Двусторонняя зависимость</td>
+<td>Команды согласуют изменения; провал или смена модели у одного больно бьёт по другому</td>
+<td>Когда успех контекстов тесно связан и без координации не обойтись; требует много общения</td>
+</tr>
+<tr>
+<td>Заказчик–поставщик (customer/supplier)</td>
+<td>Upstream поставляет, downstream заказывает</td>
+<td>Downstream формулирует потребности и может влиять на приоритеты upstream; отношения явно согласованы</td>
+<td>Когда downstream зависит от upstream, но у него есть голос в планировании изменений</td>
+</tr>
+<tr>
+<td>Конформист (conformist)</td>
+<td>Upstream диктует модель</td>
+<td>Downstream принимает чужую модель без перевода</td>
+<td>Когда upstream стабилен или стандартен, а перевод не окупается</td>
+</tr>
+<tr>
+<td>Общее ядро (shared kernel)</td>
+<td>Совместное владение</td>
+<td>Небольшой общий кусок модели/кода, изменения только по согласованию</td>
+<td>Когда дублировать дороже, чем координировать; ядро должно быть маленьким</td>
+</tr>
+<tr>
+<td>Открытый хост-сервис + опубликованный язык (open host service / published language)</td>
+<td>Upstream публикует контракт</td>
+<td>Много потребителей подключаются по стабильному документированному API/языку</td>
+<td>Когда потребителей много или они внешние; контракт версионируется</td>
+</tr>
+<tr>
+<td>Антикоррупционный слой (anticorruption layer)</td>
+<td>Downstream защищает свою модель</td>
+<td>Между чужой моделью и своей ставится переводчик/адаптер</td>
+<td>Когда чужой язык конфликтует с вашим, это legacy/внешний провайдер или изменения непредсказуемы</td>
+</tr>
+<tr>
+<td>Разные пути (separate ways)</td>
+<td>Связи нет</td>
+<td>Контексты независимы, знание иногда дублируется</td>
+<td>Когда выгода интеграции меньше стоимости связи</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="callout callout--definition os-window" id="term-customer-supplier">
+<div class="win-bar">
+<p class="callout-label">Определение</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
+<p class="term">Отношение заказчик–поставщик <span class="term-en">customer / supplier</span></p>
+<p>Связь, в которой восходящий контекст-поставщик обязуется удовлетворять потребности нисходящего контекста-заказчика; заказчик может влиять на приоритеты и контракт, но остаётся зависимым от поставщика.</p>
+</div>
+</div>
+<div class="callout callout--definition os-window" id="term-anticorruption-layer">
+<div class="win-bar">
+<p class="callout-label">Определение</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
+<p class="term">Антикоррупционный слой <span class="term-en">anticorruption layer</span></p>
+<p>Защитный слой-переводчик на стороне нисходящего контекста: он преобразует чужую модель и API в собственные понятия, не пуская язык и правила внешнего контекста в свою модель.</p>
+</div>
+</div>
+<p><mark class="hl hl--green">Антикоррупционный слой ставит принимающая сторона, то есть downstream.</mark> Он защищает её модель от чужой: адаптер переводит <code>StockItem</code> legacy-склада в собственное <code>ProductAvailability</code> продаж, а ошибки и ограничения внешней системы не становятся правилами домена. Цена — дополнительный код, маппинг и тесты. <mark class="hl hl--red">Конформист без осознанного решения — это не «быстро», а утечка чужого языка в ваш домен.</mark></p>
+<div class="callout callout--definition os-window" id="term-open-host-published-language">
+<div class="win-bar">
+<p class="callout-label">Определение</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
+<p class="term">Открытый хост-сервис и опубликованный язык <span class="term-en">open host service / published language</span></p>
+<p>Пара приёмов на стороне восходящего контекста: стабильный публичный сервис или API (open host service) и документированный контрактный язык (published language), по которому с ним интегрируются многие потребители, не зная внутренностей.</p>
+</div>
+</div>
+<p>Общее ядро — не лазейка для «общих сущностей». Это маленький явно согласованный кусок, который тестируется и меняется вместе; если ядро разрастается, границы контекстов уже не помогают.</p>
+<h2 id="integration-mechanisms">Где переводить язык и как интегрировать</h2>
+<p>Тип отношения отвечает на вопрос «кто главнее и как договариваются», а способ интеграции — на вопрос «что технически пересекает границу». В монолите это важно не меньше, чем в микросервисах.</p>
+<ul>
+<li><strong>Синхронный вызов (запрос/команда)</strong> — один контекст вызывает публичный метод или API другого и сразу получает ответ. Просто и понятно, но появляется зависимость по доступности и времени; изменение контракта сразу ломает потребителя.</li>
+<li><strong>Асинхронные события/сообщения</strong> — контекст публикует событие, потребители реагируют, когда смогут. Временная развязка и независимость, но нужны идемпотентность, порядок, повторные доставки и осознание eventual consistency.</li>
+<li><strong>Общая база/таблица между контекстами</strong> — скрытая связность; обычно избегается. Каждый контекст владеет своими данными, а наружу отдаёт контракт или события.</li>
+<li><strong>Общее ядро</strong> — только осознанный небольшой общий код с совместным владением.</li>
+</ul>
+<p><mark class="hl hl--green">Контекст владеет своими данными и публикует контракт, а не внутренние сущности.</mark> Выбор способа зависит от потребности в немедленной согласованности, числа потребителей, требований к доступности и стоимости изменений. В любом случае публичный контракт должен быть стабильным и понятным: идентификаторы, DTO/схемы, версии, а не ссылки на внутренние классы. Если модель источника чужда нашей, между контрактом и доменом ставится антикоррупционный слой.</p>
+<div class="code-block os-window terminal-window">
+<div class="win-bar code-title"><span class="win-title">псевдокод · публичный контракт контекста recipes</span><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+<pre><code class="language-ts"><span class="tok-keyword">export</span> <span class="tok-keyword">type</span> <span class="tok-type">RecipeId</span> <span class="tok-punct">=</span> <span class="tok-type">string</span>
+
+<span class="tok-keyword">export</span> <span class="tok-keyword">type</span> <span class="tok-type">RecipeSummary</span> <span class="tok-punct">=</span> <span class="tok-punct">{</span>
+  id<span class="tok-punct">: </span><span class="tok-type">RecipeId</span>
+  title<span class="tok-punct">: </span><span class="tok-type">string</span>
+  servings<span class="tok-punct">: </span><span class="tok-type">number</span>
+<span class="tok-punct">}</span>
+
+<span class="tok-keyword">export</span> <span class="tok-keyword">interface</span> <span class="tok-type">RecipeCatalog</span> <span class="tok-punct">{</span>
+  <span class="tok-fn">getSummary</span><span class="tok-punct">(</span>id<span class="tok-punct">: </span><span class="tok-type">RecipeId</span><span class="tok-punct">):</span> <span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">RecipeSummary</span> <span class="tok-punct">|</span> <span class="tok-type">null</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">}</span>
+<span class="terminal-cursor" aria-hidden="true"></span></code></pre>
+</div>
+<h2 id="project-map">Карта «Семейной книги рецептов»</h2>
+<p>Для нашего проекта рабочий набросок карты такой. Это именно набросок для <code>M01-PROJ01</code>: его нужно проверить сценариями и обосновать в ADR.</p>
+<div class="table-wrap os-window">
+<div class="win-bar"><span class="win-title">Таблица</span><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Связь</th>
+<th>Направление</th>
+<th>Отношение</th>
+<th>Способ интеграции</th>
+<th>Что не пересекает границу</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>meal-planning</code> → <code>recipes</code></td>
+<td><code>recipes</code> upstream, план downstream</td>
+<td>Заказчик–поставщик / опубликованный язык</td>
+<td>Публичный контракт <code>RecipeSummary</code> и события об изменении рецепта</td>
+<td>Внутренние сущности <code>Recipe</code>, ингредиенты и шаги</td>
+</tr>
+<tr>
+<td><code>cooking-journal</code> → <code>recipes</code></td>
+<td><code>recipes</code> upstream, журнал downstream</td>
+<td>Заказчик–поставщик</td>
+<td>Ссылка по <code>RecipeId</code> и краткий контракт; факт приготовления хранится в журнале</td>
+<td>Мутация рецепта из журнала; запись факта в <code>recipes</code></td>
+</tr>
+<tr>
+<td><code>shopping</code> → <code>meal-planning</code></td>
+<td><code>meal-planning</code> upstream, покупки downstream</td>
+<td>Заказчик–поставщик</td>
+<td>Публичный контракт/события о потребностях плана</td>
+<td>Внутренние строки плана и его инварианты</td>
+</tr>
+<tr>
+<td><code>identity/access</code> → контексты</td>
+<td><code>identity/access</code> upstream для проверки прав</td>
+<td>Открытый хост-сервис / опубликованный контракт</td>
+<td>Доменный контракт актора, роли, членства и решения о доступе</td>
+<td>Учётные данные, токены, пароли, типы PocketBase</td>
+</tr>
+<tr>
+<td><code>identity/access</code> → <code>PocketBase Auth</code></td>
+<td>PocketBase Auth внешний upstream; домен downstream</td>
+<td>Антикоррупционный слой (адаптер <code>AuthProvider</code>)</td>
+<td>Порт <code>AuthProvider</code> и адаптер в <code>back</code></td>
+<td>Типы и сессии PocketBase не попадают в домен</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><mark class="hl hl--orange">В проекте <code>meal-planning</code> хранит <code>recipeId</code> и запрашивает краткий контракт рецепта, а не импортирует сущность <code>Recipe</code>.</mark> <code>shopping</code> не читает таблицы плана напрямую: он получает потребности через контракт или событие и ведёт собственные правила (позиция списка, количество, отметка «куплено»). <code>cooking-journal</code> фиксирует исторический факт и не переписывает рецепт.</p>
+<figure class="diagram os-window">
+<div class="win-bar"><span class="win-title">Схема</span><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+<div class="diagram-inner">
+<svg class="context-map" viewBox="0 0 760 480" width="760" height="480" role="img" aria-label="Карта контекстов «Семейной книги рецептов»: meal-planning, cooking-journal и shopping зависят от recipes и meal-planning; identity/access предоставляет решения о доступе четырём контекстам; PocketBase Auth подключён через адаптер AuthProvider">
+  <defs>
+    <marker id="cm-arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="cm-arrowhead" d="M0 0 L10 4 L0 8 Z"></path>
+    </marker>
+    <marker id="cm-arrow-access" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="cm-arrowhead cm-arrowhead--access" d="M0 0 L10 4 L0 8 Z"></path>
+    </marker>
+  </defs>
+  <!-- Внешняя инфраструктура и домен доступа -->
+  <rect class="cm-box cm-box--external" x="255" y="10" width="250" height="60" rx="10"></rect>
+  <text class="cm-title" x="380" y="36" text-anchor="middle">PocketBase Auth</text>
+  <text class="cm-sub" x="380" y="55" text-anchor="middle">внешняя инфраструктура аутентификации</text>
+  <rect class="cm-box" x="220" y="104" width="320" height="60" rx="10"></rect>
+  <text class="cm-title" x="380" y="130" text-anchor="middle">identity/access</text>
+  <text class="cm-sub" x="380" y="149" text-anchor="middle">пользователи · семьи · роли · доступ</text>
+  <path class="cm-arrow" d="M380 104 V70" marker-end="url(#cm-arrow)"></path>
+  <text class="cm-note" x="392" y="90">AuthProvider / ACL</text>
+  <!-- Пунктир: предоставление правил доступа -->
+  <path class="cm-arrow--access" d="M380 164 V190 M95 190 H670"></path>
+  <path class="cm-arrow--access" d="M95 190 V236" marker-end="url(#cm-arrow-access)"></path>
+  <path class="cm-arrow--access" d="M285 190 V236" marker-end="url(#cm-arrow-access)"></path>
+  <path class="cm-arrow--access" d="M480 190 V236" marker-end="url(#cm-arrow-access)"></path>
+  <path class="cm-arrow--access" d="M670 190 V236" marker-end="url(#cm-arrow-access)"></path>
+  <text class="cm-note cm-note--access" x="382" y="214" text-anchor="middle">решения о доступе / актор</text>
+  <!-- Ограниченные контексты -->
+  <rect class="cm-box cm-box--core" x="15" y="236" width="160" height="66" rx="10"></rect>
+  <text class="cm-title" x="95" y="263" text-anchor="middle">recipes</text>
+  <text class="cm-sub" x="95" y="282" text-anchor="middle">основной контекст</text>
+  <rect class="cm-box" x="200" y="236" width="170" height="66" rx="10"></rect>
+  <text class="cm-title" x="285" y="263" text-anchor="middle">meal-planning</text>
+  <text class="cm-sub" x="285" y="282" text-anchor="middle">план меню</text>
+  <rect class="cm-box" x="400" y="236" width="160" height="66" rx="10"></rect>
+  <text class="cm-title" x="480" y="263" text-anchor="middle">shopping</text>
+  <text class="cm-sub" x="480" y="282" text-anchor="middle">списки покупок</text>
+  <rect class="cm-box" x="590" y="236" width="160" height="66" rx="10"></rect>
+  <text class="cm-title" x="670" y="263" text-anchor="middle">cooking-journal</text>
+  <text class="cm-sub" x="670" y="282" text-anchor="middle">журнал приготовлений</text>
+  <!-- Зависимости: downstream → upstream -->
+  <path class="cm-arrow" d="M270 302 V344 Q270 352 262 352 H83 Q75 352 75 344 V302" marker-end="url(#cm-arrow)"></path>
+  <text class="cm-label" x="173" y="340" text-anchor="middle">контракт RecipeSummary / события</text>
+  <path class="cm-arrow" d="M480 302 V392 Q480 400 472 400 H318 Q310 400 310 392 V302" marker-end="url(#cm-arrow)"></path>
+  <text class="cm-label" x="395" y="388" text-anchor="middle">потребности плана</text>
+  <path class="cm-arrow" d="M670 302 V442 Q670 450 662 450 H123 Q115 450 115 442 V302" marker-end="url(#cm-arrow)"></path>
+  <text class="cm-label" x="392" y="438" text-anchor="middle">RecipeId / краткий контракт</text>
+</svg>
+</div>
+<figcaption>Карта контекстов: стрелки показывают направление зависимости от downstream к upstream; пунктир — предоставление правил доступа. PocketBase Auth — внешняя инфраструктура за адаптером AuthProvider.</figcaption>
+</figure>
+<div class="callout callout--project os-window">
+<div class="win-bar">
+<p class="callout-label">В проекте</p><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+</div>
+<div class="win-body">
+<p>Контексты живут в <code>packages/domain/src/contexts/…</code>; у каждого есть публичная часть и внутренние сущности. Другие контексты не импортируют внутренности — только публичные контракты и события. Инфраструктурные адаптеры (PocketBase Auth, HTTP, хранилище) находятся в <code>packages/back</code>; домен не знает о них. <mark class="hl hl--red">PocketBase Auth остаётся за адаптером <code>AuthProvider</code>: его типы и сессии не входят в домен.</mark> Контрактные тесты портов и тесты сценариев проверяют, что замена адаптера не меняет правила.</p>
+</div>
+</div>
+<h2 id="mistakes">Частые ошибки</h2>
+<ul>
+<li><strong>Считать карту схемой развёртывания.</strong> В монолите контексты — модули/пакеты, но направление зависимостей и перевод языка всё равно важны.</li>
+<li><strong>Импортировать чужие сущности или читать чужую таблицу.</strong> Это скрытая связность; контекст должен публиковать контракт и владеть своими данными.</li>
+<li><strong>Ставить ACL везде или нигде.</strong> Везде — лишняя сложность; нигде — чужой язык протекает в домен. ACL нужен там, где модели действительно конфликтуют.</li>
+<li><strong>Раздувать общее ядро.</strong> Общий код должен быть маленьким и совместно управляемым.</li>
+<li><strong>Путать «upstream» с «главным».</strong> Upstream — источник влияния на модель, а не оценка важности.</li>
+<li><strong>Протаскивать внутренние события/сущности через границу.</strong> Наружу идёт стабильный контракт, а не внутреннее устройство.</li>
+</ul>
+<p><mark class="hl hl--red">Общая таблица или импорт сущностей чужого контекста — не интеграция, а скрытая связность.</mark></p>
+<section class="notebook os-window" aria-labelledby="notebook-title">
+<div class="win-bar"><h2 id="notebook-title" class="win-title">Что записать в тетрадь</h2><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+<div class="win-body notebook-body">
+<p>Выпиши определения своими словами, не подглядывая в главу. Они понадобятся для карты контекстов и ADR этапа <code>M01-PROJ01</code>.</p>
+<ul>
+<li>
+<p><strong>Карта контекстов</strong></p>
+<p>Что показывает карта и чем она не является? Какие вопросы помогает задать?</p>
+</li>
+<li>
+<p><strong>Восходящий и нисходящий контекст</strong></p>
+<p>Кто такой upstream и downstream? Почему upstream — не «главный» контекст? Приведи пример.</p>
+</li>
+<li>
+<p><strong>Заказчик–поставщик</strong></p>
+<p>Чем это отношение отличается от партнёрства, конформиста и общих путей? Кто может влиять на изменения?</p>
+</li>
+<li>
+<p><strong>Антикоррупционный слой</strong></p>
+<p>Кто ставит ACL, от чего он защищает и какова его цена? Приведи пример из проекта.</p>
+</li>
+<li>
+<p><strong>Открытый хост-сервис и опубликованный язык</strong></p>
+<p>Когда выбирают этот приём? Что именно публикует upstream и чего не должен отдавать наружу?</p>
+</li>
+</ul>
+</div>
+</section>
+<h2 id="check-yourself">Проверь себя</h2>
+<p><mark class="hl hl--blue">Сначала ответь своими словами — устно или в тетради, — и только потом раскрывай ответ для сверки.</mark></p>
+<details class="self-check">
+<summary>Чем карта контекстов отличается от схемы развёртывания?</summary>
+<div class="answer">
+<p>Карта показывает контексты, направления зависимостей, контракты и переводы языка между моделями. Схема развёртывания показывает, где запущены сервисы и процессы. В монолите контексты могут быть модулями/пакетами одного процесса, но карта всё равно нужна.</p>
+</div>
+</details>
+<details class="self-check">
+<summary>Чем upstream отличается от downstream и почему upstream — не «главный»?</summary>
+<div class="answer">
+<p>Upstream поставляет модель/контракт/события и своими изменениями влияет на downstream; downstream зависит и адаптируется. «Главный» — про ценность и приоритеты, а не про направление влияния: основной субдомен может быть downstream. Например, legacy-склад может быть upstream для нового отдела продаж.</p>
+</div>
+</details>
+<details class="self-check">
+<summary>Когда достаточно conformist, а когда нужен антикоррупционный слой?</summary>
+<div class="answer">
+<p>Conformist уместен, когда модель upstream стабильна или стандартна и перевод не окупается; downstream сознательно принимает чужой язык. ACL нужен, когда чужой язык конфликтует с нашей моделью, upstream — legacy/внешний и меняется непредсказуемо, а утечка его понятий в домен опасна.</p>
+</div>
+</details>
+<details class="self-check">
+<summary>Как связаны recipes → meal-planning → shopping и что хранит каждый контекст?</summary>
+<div class="answer">
+<p><code>recipes</code> — upstream для <code>meal-planning</code>: план хранит <code>recipeId</code> и получает краткий контракт <code>RecipeSummary</code> и события, не импортируя <code>Recipe</code>. <code>meal-planning</code> — upstream для <code>shopping</code>: список покупок получает потребности плана через контракт или событие и ведёт свои позиции, количество и отметку «куплено». Каждый владеет своими данными; общих таблиц нет.</p>
+</div>
+</details>
+<details class="self-check">
+<summary>Где проходит граница identity/access и PocketBase Auth и кто защищает домен?</summary>
+<div class="answer">
+<p>PocketBase Auth — внешняя инфраструктура: учётные данные, пароли, токены, сессии. Домен <code>identity/access</code> хранит пользователей, семьи, членство, роли и правила доступа. Границу защищает адаптер <code>AuthProvider</code>, реализующий порт домена; типы и сессии PocketBase не попадают в домен. Аутентификация отвечает «кто это», авторизация — «что ему можно» — и живёт в домене.</p>
+</div>
+</details>
+<section class="next-steps os-window" aria-labelledby="next-title">
+<div class="win-bar"><h2 id="next-title" class="win-title">Что сделать до следующей сессии</h2><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+<div class="win-body">
+<ol>
+<li>Выпиши в бумажную тетрадь пять определений из блока «Что записать в тетрадь» своими словами.</li>
+<li>Письменно ответь на пять вопросов «Проверь себя» и пришли ответы в чат — разберём неточности.</li>
+<li>Набросай от руки карту контекстов «Семейной книги рецептов»: пять контекстов, стрелки направления, тип связи и способ интеграции; отметь, где нужен ACL.</li>
+<li>Перечитай таблицу типов отношений и раздел про <code>identity/access</code> и PocketBase Auth — они понадобятся на M01.L03.</li>
+</ol>
+<p>Это формирующая проверка для разбора с преподавателем, а не оцениваемое задание. Оценку за этап проекта <code>M01-PROJ01</code> выставляет экзаменатор после отдельной сдачи.</p>
+</div>
+</section>
+<section class="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">Источники</h2>
+<ul>
+<li>SRC-30 — Martin Fowler, «Bounded Context»: <a href="https://martinfowler.com/bliki/BoundedContext.html">martinfowler.com/bliki/BoundedContext.html</a></li>
+<li>SRC-32 — Martin Fowler, «Domain Driven Design»: <a href="https://martinfowler.com/bliki/DomainDrivenDesign.html">martinfowler.com/bliki/DomainDrivenDesign.html</a></li>
+<li>SRC-03 / SRC-03-RU — Vlad Khononov, «Learning Domain-Driven Design» (дополнительно, покупка/библиотека)</li>
+<li>SRC-04 — Vaughn Vernon, «Implementing Domain-Driven Design» (дополнительно, покупка/библиотека)</li>
+<li>SRC-05 — Vaughn Vernon, «Domain Driven Design Distilled» (дополнительно, покупка/библиотека)</li>
+</ul>
+</section>
+
+        <nav class="chapter-nav" aria-label="Навигация по главам">
+          <a href="../m01/l01-subdomains-contexts-language.html">
+            <span class="nav-dir">← Предыдущая глава</span>
+            <span class="nav-title">M01.L01 · Субдомены, ограниченные контексты, единый язык</span>
+          </a>
+          <span class="is-next is-disabled">
+            <span class="nav-dir">Следующая глава →</span>
+            <span class="nav-title">M01.L03 · Стратегическое моделирование «Семейной книги рецептов» (скоро)</span>
+          </span>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <div class="reading-tools">
+    <div class="keys-hint" aria-label="Горячие клавиши чтения">
+      <span><kbd>J</kbd><kbd>K</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> вверх / вниз</span>
+      <div class="keys-hint-row">
+        <span><kbd>&lt;</kbd><kbd>&gt;</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> заголовки</span>
+        <span><kbd>[</kbd><kbd>]</kbd> <span class="keys-hint-sep" aria-hidden="true">·</span> главы</span>
+      </div>
+    </div>
+    <a class="md-download" href="../src/m01/l02-context-map-integration.md" download="l02-context-map-integration.md" title="Скачать главу в Markdown" aria-label="Скачать главу в Markdown">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M7 15V9l2.5 3L12 9v6"/><path d="M16 9v5m0 0-2-2m2 2 2-2"/></svg>
+      <span>markdown</span>
+    </a>
+  </div>
+
+  <script src="../assets/reading-state.js"></script>
+  <script src="../assets/vendor/minisearch.js?v=03c27931eb"></script>
+  <script src="../assets/search-index.js?v=43083dd466"></script>
+  <script src="../assets/book.js?v=eb99e8a012"></script>
+</body>
+</html>

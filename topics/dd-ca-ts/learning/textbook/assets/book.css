@@ -763,6 +763,82 @@ code {
   }
 }
 
+.context-map {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.context-map .cm-box {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1.4;
+}
+
+.context-map .cm-box--core {
+  fill: var(--accent-soft);
+  stroke: var(--accent-border);
+}
+
+.context-map .cm-box--external {
+  fill: var(--surface-muted);
+  stroke: var(--border-strong);
+  stroke-dasharray: 4 4;
+}
+
+.context-map .cm-title {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.context-map .cm-sub {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.context-map .cm-label {
+  fill: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.context-map .cm-note {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.context-map .cm-note--access {
+  fill: var(--accent);
+  font-weight: 600;
+}
+
+.context-map .cm-arrow {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.context-map .cm-arrow--access {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+}
+
+.context-map .cm-arrowhead {
+  fill: var(--ink-soft);
+}
+
+.context-map .cm-arrowhead--access {
+  fill: var(--accent);
+}
+
 .table-wrap {
   margin: 26px 0;
   border: 1px solid var(--border);

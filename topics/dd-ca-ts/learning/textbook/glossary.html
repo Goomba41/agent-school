@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Глоссарий терминов — DDD + Clean Architecture</title>
   <script src="assets/theme-init.js?v=a54eae44e0"></script>
-  <link rel="stylesheet" href="assets/book.css?v=aa811c9ca0">
+  <link rel="stylesheet" href="assets/book.css?v=b441f0fad0">
   <link rel="stylesheet" href="assets/brutalist.css?v=a789e72d50">
 </head>
 <body>
@@ -55,7 +55,7 @@
           <p class="nav-module-label">M01 · Стратегический DDD</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
-            <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
+            <li><a class="nav-link" href="m01/l02-context-map-integration.html"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></a></li>
             <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование «Семейной книги рецептов»</span></span></li>
             <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и требования к архитектуре</span></span></li>
           </ul>
@@ -81,9 +81,29 @@
         </header>
 
         <!-- GLOSSARY:START -->
-        <p class="glossary-summary">Терминов в глоссарии: 4</p>
-        <nav class="glossary-index" aria-label="Перейти к букве"><a href="#letter-е">Е</a><a href="#letter-о">О</a><a href="#letter-п">П</a><a href="#letter-с">С</a></nav>
+        <p class="glossary-summary">Терминов в глоссарии: 9</p>
+        <nav class="glossary-index" aria-label="Перейти к букве"><a href="#letter-а">А</a><a href="#letter-в">В</a><a href="#letter-е">Е</a><a href="#letter-к">К</a><a href="#letter-о">О</a><a href="#letter-п">П</a><a href="#letter-с">С</a></nav>
         <div class="glossary-list">
+      <section class="glossary-group" aria-label="Буква А">
+        <h2 class="glossary-letter" id="letter-а">А</h2>
+        <div class="glossary-entries">
+        <article class="glossary-entry" id="term-anticorruption-layer">
+          <h3 class="glossary-term"><a href="m01/l02-context-map-integration.html#term-anticorruption-layer">Антикоррупционный слой</a> <span class="glossary-term-en">anticorruption layer</span></h3>
+          <p class="glossary-def">Защитный слой-переводчик на стороне нисходящего контекста: он преобразует чужую модель и API в собственные понятия, не пуская язык и правила внешнего контекста в свою модель.</p>
+          <p class="glossary-source">Глава: <a href="m01/l02-context-map-integration.html#term-anticorruption-layer">M01 · Урок 2 · Карта контекстов и интеграция</a></p>
+        </article>
+        </div>
+      </section>
+      <section class="glossary-group" aria-label="Буква В">
+        <h2 class="glossary-letter" id="letter-в">В</h2>
+        <div class="glossary-entries">
+        <article class="glossary-entry" id="term-upstream-downstream">
+          <h3 class="glossary-term"><a href="m01/l02-context-map-integration.html#term-upstream-downstream">Восходящий и нисходящий контекст</a> <span class="glossary-term-en">upstream / downstream</span></h3>
+          <p class="glossary-def">Восходящий контекст (upstream) поставляет модель, контракт или события и влияет на изменения; нисходящий (downstream) зависит от него и приспосабливается к его изменениям.</p>
+          <p class="glossary-source">Глава: <a href="m01/l02-context-map-integration.html#term-upstream-downstream">M01 · Урок 2 · Карта контекстов и интеграция</a></p>
+        </article>
+        </div>
+      </section>
       <section class="glossary-group" aria-label="Буква Е">
         <h2 class="glossary-letter" id="letter-е">Е</h2>
         <div class="glossary-entries">
@@ -94,6 +114,16 @@
         </article>
         </div>
       </section>
+      <section class="glossary-group" aria-label="Буква К">
+        <h2 class="glossary-letter" id="letter-к">К</h2>
+        <div class="glossary-entries">
+        <article class="glossary-entry" id="term-context-map">
+          <h3 class="glossary-term"><a href="m01/l02-context-map-integration.html#term-context-map">Карта контекстов</a> <span class="glossary-term-en">context map</span></h3>
+          <p class="glossary-def">Схема ограниченных контекстов и явно описанных связей между ними: кто на кого влияет, в какую сторону идут зависимости, какие контракты пересекают границы и как модели переводятся друг в друга.</p>
+          <p class="glossary-source">Глава: <a href="m01/l02-context-map-integration.html#term-context-map">M01 · Урок 2 · Карта контекстов и интеграция</a></p>
+        </article>
+        </div>
+      </section>
       <section class="glossary-group" aria-label="Буква О">
         <h2 class="glossary-letter" id="letter-о">О</h2>
         <div class="glossary-entries">
@@ -101,6 +131,16 @@
           <h3 class="glossary-term"><a href="m01/l01-subdomains-contexts-language.html#term-bounded-context">Ограниченный контекст</a> <span class="glossary-term-en">bounded context</span></h3>
           <p class="glossary-def">Явная граница, внутри которой модель, термины и правила согласованы. На практике проявляется как граница модуля, пакета, команды и — главное — граница единого языка.</p>
           <p class="glossary-source">Глава: <a href="m01/l01-subdomains-contexts-language.html#term-bounded-context">M01 · Урок 1 · Субдомены, ограниченные контексты, единый язык</a></p>
+        </article>
+        <article class="glossary-entry" id="term-open-host-published-language">
+          <h3 class="glossary-term"><a href="m01/l02-context-map-integration.html#term-open-host-published-language">Открытый хост-сервис и опубликованный язык</a> <span class="glossary-term-en">open host service / published language</span></h3>
+          <p class="glossary-def">Пара приёмов на стороне восходящего контекста: стабильный публичный сервис или API (open host service) и документированный контрактный язык (published language), по которому с ним интегрируются многие потребители, не зная внутренностей.</p>
+          <p class="glossary-source">Глава: <a href="m01/l02-context-map-integration.html#term-open-host-published-language">M01 · Урок 2 · Карта контекстов и интеграция</a></p>
+        </article>
+        <article class="glossary-entry" id="term-customer-supplier">
+          <h3 class="glossary-term"><a href="m01/l02-context-map-integration.html#term-customer-supplier">Отношение заказчик–поставщик</a> <span class="glossary-term-en">customer / supplier</span></h3>
+          <p class="glossary-def">Связь, в которой восходящий контекст-поставщик обязуется удовлетворять потребности нисходящего контекста-заказчика; заказчик может влиять на приоритеты и контракт, но остаётся зависимым от поставщика.</p>
+          <p class="glossary-source">Глава: <a href="m01/l02-context-map-integration.html#term-customer-supplier">M01 · Урок 2 · Карта контекстов и интеграция</a></p>
         </article>
         </div>
       </section>
@@ -137,7 +177,7 @@
 
   <script src="assets/reading-state.js"></script>
   <script src="assets/vendor/minisearch.js?v=03c27931eb"></script>
-  <script src="assets/search-index.js?v=f128d85601"></script>
+  <script src="assets/search-index.js?v=43083dd466"></script>
   <script src="assets/book.js?v=eb99e8a012"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Обзор обучения — Учебник</title>
   <script src="assets/theme-init.js?v=a54eae44e0"></script>
-  <link rel="stylesheet" href="assets/book.css?v=aa811c9ca0">
+  <link rel="stylesheet" href="assets/book.css?v=b441f0fad0">
   <link rel="stylesheet" href="assets/brutalist.css?v=a789e72d50">
 </head>
 <body>
@@ -55,7 +55,7 @@
           <p class="nav-module-label">M01 · Стратегический DDD</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="m01/l01-subdomains-contexts-language.html"><span class="nav-id">L01</span><span>Субдомены, контексты, единый язык</span></a></li>
-            <li><span class="nav-link is-planned"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></span></li>
+            <li><a class="nav-link" href="m01/l02-context-map-integration.html"><span class="nav-id">L02</span><span>Карта контекстов и интеграция</span></a></li>
             <li><span class="nav-link is-planned"><span class="nav-id">L03</span><span>Стратегическое моделирование «Семейной книги рецептов»</span></span></li>
             <li><span class="nav-link is-planned"><span class="nav-id">L04</span><span>Решения, ADR и требования к архитектуре</span></span></li>
           </ul>
@@ -76,7 +76,7 @@
           <h1>Обзор обучения</h1>
           <p class="lede">Коротко о том, где ты сейчас и что делать дальше. Данные — снимок из файлов школы.</p>
           <ul class="meta-row">
-            <li class="meta-pill">Обновлено: 2026-12-24 14:37</li>
+            <li class="meta-pill">Обновлено: 2026-12-24 16:24</li>
             <li class="meta-pill">Модуль M01</li>
           </ul>
         </header>
@@ -84,13 +84,13 @@
 <section class="dash-grid" aria-label="Сейчас">
         <article class="dash-card dash-card--wide">
           <p class="dash-label">Сейчас · M01 · Стратегический DDD и границы предметной области</p>
-          <p class="next-step-text">разобрать письменные ответы ученика по главе M01.L01 (5 вопросов «Проверь себя» + свой пример полисемии) и выписанные определения; затем M01.L02 (карта контекстов и интеграция); проект модуля <code>M01-PROJ01</code> назначить после L01–L04</p>
+          <p class="next-step-text">M01.L02 (карта контекстов и интеграция) — глава готова (<code>learning/textbook/m01/l02-context-map-integration.html</code>); ученику выдано чтение, 5 определений в тетрадь, 5 вопросов «Проверь себя» и набросок карты контекстов; затем разбор и M01.L03 (стратегическое моделирование «Семейной книги рецептов»); проект модуля <code>M01-PROJ01</code> назначить после L01–L04</p>
           <ul class="meta-row">
             <li class="meta-pill">Модуль: M01</li>
             <span class="status-badge is-progress">в работе</span>
           </ul>
-          <p class="dash-note"><strong>Последнее занятие:</strong> 2026-12-17 — M00 закрыт; M01.L01 перезапущен по новому HTML-учебнику (<code>learning/textbook/m01/l01-subdomains-contexts-language.html</code>); старая устная проверка считается черновиком и не учитывается</p>
-          <p class="dash-note"><strong>План следующей сессии:</strong> разбор ответов M01.L01 → подготовка главы и чтение M01.L02 (через <code>textbook-writer</code>) → разбор; далее M01.L03 (стратегическое моделирование «Семейной книги рецептов») → подготовка к <code>M01-PROJ01</code></p>
+          <p class="dash-note"><strong>Последнее занятие:</strong> 2026-12-24 — разобраны вопросы ученика и ответы на «Проверь себя» по главе M01.L01; пример полисемии «бокал» принят с уточнением; разминка проверена; тема M01.L01 добавлена в <code>review-queue.md</code></p>
+          <p class="dash-note"><strong>План следующей сессии:</strong> разбор главы M01.L02 и «Проверь себя» → M01.L03 → подготовка к <code>M01-PROJ01</code></p>
         </article>
 
         <article class="dash-card">
@@ -116,16 +116,16 @@
           <p class="dash-label">Ближайшее повторение</p>
                     <p class="next-step-text">TypeScript: сужение <code>unknown</code>, <code>never</code>, exhaustive-проверка</p>
           <ul class="meta-row">
-            <li class="meta-pill">2026-12-18</li>
+            <li class="meta-pill">2026-12-25</li>
             <li class="meta-pill">M00.L02</li>
-            <li class="meta-pill">пора повторить</li>
+            <li class="meta-pill">запланировано</li>
           </ul>
           <p class="dash-note"><a href="review.html">Вся очередь повторения →</a></p>
         </article>
       </section>
 
         <footer class="book-footer">
-          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-24 14:37. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-24 16:24. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
         </footer>
       </div>
     </main>
@@ -133,7 +133,7 @@
 
   <script src="assets/reading-state.js"></script>
   <script src="assets/vendor/minisearch.js?v=03c27931eb"></script>
-  <script src="assets/search-index.js?v=f128d85601"></script>
+  <script src="assets/search-index.js?v=43083dd466"></script>
   <script src="assets/book.js?v=eb99e8a012"></script>
 </body>
 </html>
