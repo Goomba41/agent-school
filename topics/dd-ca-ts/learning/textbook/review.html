@@ -76,55 +76,13 @@
           <h1>Повторение</h1>
           <p class="lede">Темы для интервального повторения: что уже пора спросить и когда вернуться к остальным.</p>
           <ul class="meta-row">
-            <li class="meta-pill">Обновлено: 2026-12-24 16:24</li>
+            <li class="meta-pill">Обновлено: 2026-12-25 15:23</li>
             <li class="meta-pill">5 тем</li>
           </ul>
         </header>
 
 <section class="dash-section" aria-label="Очередь повторения">
         <div class="review-list">
-          <article class="review-item">
-            <div class="review-head">
-              <h2 class="review-title">TypeScript: сужение <code>unknown</code>, <code>never</code>, exhaustive-проверка</h2>
-              <span class="status-badge is-progress">ожидает</span>
-            </div>
-            <div class="review-meta">
-              <span>M00.L02</span>
-              <span>Следующее: 2026-12-25</span>
-              <span>Интервал: 1 дн.</span>
-              
-            </div>
-            <p class="review-result"><strong>Последний результат:</strong> 2026-12-24: <code>typeof</code> верно; <code>instanceof</code> не сужает примитивную строку; нет <code>in</code>/type guard/<code>Array.isArray</code>; <code>as</code> больше не назван</p>
-            <p class="dash-note">&lt;80%: вернуть <code>typeof</code>/<code>in</code>/type guard; <code>instanceof</code> — только для объектов/классов</p>
-          </article>
-          <article class="review-item">
-            <div class="review-head">
-              <h2 class="review-title">DDD/CA: агрегат, доменные события, порт репозитория, bounded context</h2>
-              <span class="status-badge is-progress">ожидает</span>
-            </div>
-            <div class="review-meta">
-              <span>M00.L03</span>
-              <span>Следующее: 2026-12-25</span>
-              <span>Интервал: 1 дн.</span>
-              
-            </div>
-            <p class="review-result"><strong>Последний результат:</strong> 2026-12-24: ссылки по ID — верно; граница согласованности — не помнил; события/контекст не проверялись</p>
-            <p class="dash-note">&lt;80%: вернуть границу согласованности агрегата; события/контекст закрепить в M01/M03</p>
-          </article>
-          <article class="review-item">
-            <div class="review-head">
-              <h2 class="review-title">M01.L01: стратегический DDD (субдомен vs контекст, единый язык, полисемия, граница identity/access)</h2>
-              <span class="status-badge is-progress">ожидает</span>
-            </div>
-            <div class="review-meta">
-              <span>M01.L01</span>
-              <span>Следующее: 2026-12-25</span>
-              <span>Интервал: 1 дн.</span>
-              <span><a href="m01/l01-subdomains-contexts-language.html">Глава M01.L01 →</a></span>
-            </div>
-            <p class="review-result"><strong>Последний результат:</strong> 2026-12-24: 4/5 по сути; неточно: <code>servings</code> в <code>recipes</code> — базовое число порций, а не «получается из ингредиентов»; <code>actualServings</code> — за конкретное приготовление; авторизация отнесена к PocketBase Auth; пример полисемии «бокал» удачный</p>
-            <p class="dash-note">первое повторение: закрепить формулировки; Q1 дополнить «не 1:1» и «контекст не микросервис»</p>
-          </article>
           <article class="review-item">
             <div class="review-head">
               <h2 class="review-title">DDD: VO vs сущность, защита инвариантов, тесты VO</h2>
@@ -138,6 +96,48 @@
             </div>
             <p class="review-result"><strong>Последний результат:</strong> 2026-12-24: VO vs сущность и равенство — верно; тесты VO/инварианты не проверялись</p>
             <p class="dash-note">проверить тесты VO и защиту инвариантов отдельно</p>
+          </article>
+          <article class="review-item">
+            <div class="review-head">
+              <h2 class="review-title">DDD/CA: агрегат, доменные события, порт репозитория, bounded context</h2>
+              <span class="status-badge is-progress">ожидает</span>
+            </div>
+            <div class="review-meta">
+              <span>M00.L03</span>
+              <span>Следующее: 2026-12-26</span>
+              <span>Интервал: 1 дн.</span>
+              
+            </div>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-25: ссылки по ID и события — верно; «один агрегат = одна транзакция» помнит, но определение границы согласованности не вспомнил</p>
+            <p class="dash-note">&lt;80%: вернуть определение (инварианты внутри границы, доступ через корень) и пример</p>
+          </article>
+          <article class="review-item">
+            <div class="review-head">
+              <h2 class="review-title">M01.L01: стратегический DDD (субдомен vs контекст, единый язык, полисемия, граница identity/access)</h2>
+              <span class="status-badge is-progress">ожидает</span>
+            </div>
+            <div class="review-meta">
+              <span>M01.L01</span>
+              <span>Следующее: 2026-12-26</span>
+              <span>Интервал: 1 дн.</span>
+              <span><a href="m01/l01-subdomains-contexts-language.html">Глава M01.L01 →</a></span>
+            </div>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-25: authentication/authorization — верно; <code>servings</code> снова неточно («получаемых за одну готовку»); остальное усвоено</p>
+            <p class="dash-note">&lt;80%: закрепить <code>servings</code> в <code>recipes</code> — базовое число порций рецепта; <code>actualServings</code> — факт за приготовление</p>
+          </article>
+          <article class="review-item">
+            <div class="review-head">
+              <h2 class="review-title">TypeScript: сужение <code>unknown</code>, <code>never</code>, exhaustive-проверка</h2>
+              <span class="status-badge is-progress">ожидает</span>
+            </div>
+            <div class="review-meta">
+              <span>M00.L02</span>
+              <span>Следующее: 2026-12-28</span>
+              <span>Интервал: 3 дн.</span>
+              
+            </div>
+            <p class="review-result"><strong>Последний результат:</strong> 2026-12-25: верно (<code>typeof</code> + пользовательский type guard; <code>instanceof</code> не для примитивной строки); <code>Array.isArray</code>/<code>in</code> — для других целей</p>
+            <p class="dash-note">≥80%: интервал 1→3; помнить, что <code>in</code>/<code>Array.isArray</code> не сужают до <code>string</code></p>
           </article>
           <article class="review-item">
             <div class="review-head">
@@ -158,7 +158,7 @@
       </section>
 
         <footer class="book-footer">
-          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-24 16:24. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
+          <p>Учебник темы <code>dd-ca-ts</code>. Данные собраны из файлов школы на 2026-12-25 15:23. Шрифты Medeo Sans и Medeo Mono — DNF Studio, лицензия SIL OFL 1.1.</p>
         </footer>
       </div>
     </main>
@@ -166,7 +166,7 @@
 
   <script src="assets/reading-state.js"></script>
   <script src="assets/vendor/minisearch.js?v=03c27931eb"></script>
-  <script src="assets/search-index.js?v=43083dd466"></script>
+  <script src="assets/search-index.js?v=0375cbd0a6"></script>
   <script src="assets/book.js?v=eb99e8a012"></script>
 </body>
 </html>
